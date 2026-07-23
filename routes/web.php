@@ -1,0 +1,77 @@
+<?php
+
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\InvitationController as AdminInvitation;
+use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Dashboard\HomeController;
+use App\Http\Controllers\Dashboard\InvitationController;
+use App\Http\Controllers\Dashboard\GuestController;
+use App\Http\Controllers\Dashboard\RsvpController;
+use App\Http\Controllers\PublicController;
+use Illuminate\Support\Facades\Route;
+
+// ── Public Routes ──────────────────────────────────────────────────────────
+Route::get('/',         [PublicController::class, 'index'])->name('home');
+Route::get('/templates',[PublicController::class, 'templates'])->name('templates');
+Route::get('/faq',      [PublicController::class, 'faq'])->name('faq');
+
+// ── Auth Routes ────────────────────────────────────────────────────────────
+Route::middleware('guest')->group(function () {
+    Route::get('/login',    [LoginController::class,    'showForm'])->name('login');
+    Route::post('/login',   [LoginController::class,    'login']);
+    Route::get('/register', [RegisterController::class, 'showForm'])->name('register');
+    Route::post('/register',[RegisterController::class, 'register']);
+});
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
+
+// ── Customer Dashboard ─────────────────────────────────────────────────────
+Route::middleware(['auth', 'customer'])->prefix('dashboard')->name('dashboard.')->group(function () {
+
+    Route::get('/',                             [HomeController::class,       'index'])->name('index');
+
+    // Invitations
+    Route::get('/invitations',                  [InvitationController::class, 'index'])->name('invitations.index');
+    Route::get('/invitations/create',           [InvitationController::class, 'create'])->name('invitations.create');
+    Route::post('/invitations',                 [InvitationController::class, 'store'])->name('invitations.store');
+    Route::get('/invitations/{invitation}/edit',[InvitationController::class, 'edit'])->name('invitations.edit');
+    Route::put('/invitations/{invitation}',     [InvitationController::class, 'update'])->name('invitations.update');
+    Route::delete('/invitations/{invitation}',  [InvitationController::class, 'destroy'])->name('invitations.destroy');
+
+    // Guests
+    Route::get('/invitations/{invitation}/guests',        [GuestController::class, 'index'])->name('guests.index');
+    Route::post('/invitations/{invitation}/guests',       [GuestController::class, 'store'])->name('guests.store');
+    Route::put('/invitations/{invitation}/guests/{guest}',[GuestController::class, 'update'])->name('guests.update');
+    Route::delete('/guests/{guest}',                      [GuestController::class, 'destroy'])->name('guests.destroy');
+
+    // RSVP
+    Route::get('/rsvp',                         [RsvpController::class,       'index'])->name('rsvp.index');
+    Route::put('/rsvp/{guest}',                 [RsvpController::class,       'update'])->name('rsvp.update');
+});
+
+// ── Admin Panel ────────────────────────────────────────────────────────────
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+
+    Route::get('/', [AdminDashboard::class, 'index'])->name('dashboard');
+
+    // Users
+    Route::get('/users',           [UserController::class, 'index'])->name('users.index');
+    Route::get('/users/{user}',    [UserController::class, 'show'])->name('users.show');
+    Route::put('/users/{user}',    [UserController::class, 'update'])->name('users.update');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+
+    // Invitations
+    Route::get('/invitations',                    [AdminInvitation::class, 'index'])->name('invitations.index');
+    Route::get('/invitations/{invitation}',       [AdminInvitation::class, 'show'])->name('invitations.show');
+    Route::delete('/invitations/{invitation}',    [AdminInvitation::class, 'destroy'])->name('invitations.destroy');
+
+    // Themes
+    Route::get('/themes',          [ThemeController::class, 'index'])->name('themes.index');
+    Route::get('/themes/create',   [ThemeController::class, 'create'])->name('themes.create');
+    Route::post('/themes',         [ThemeController::class, 'store'])->name('themes.store');
+    Route::get('/themes/{theme}/edit', [ThemeController::class, 'edit'])->name('themes.edit');
+    Route::put('/themes/{theme}',  [ThemeController::class, 'update'])->name('themes.update');
+    Route::delete('/themes/{theme}',[ThemeController::class,'destroy'])->name('themes.destroy');
+});

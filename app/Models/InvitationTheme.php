@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class InvitationTheme extends Model
+{
+    protected $fillable = [
+        'name', 'slug', 'description', 'thumbnail', 'template_file',
+        'category', 'is_premium', 'is_active', 'price',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_premium' => 'boolean',
+            'is_active'  => 'boolean',
+            'price'      => 'decimal:2',
+        ];
+    }
+
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(WeddingInvitation::class, 'theme_id');
+    }
+
+    public function scopeActive($query) { return $query->where('is_active', true); }
+    public function scopeFree($query)   { return $query->where('is_premium', false); }
+    public function scopePremium($query){ return $query->where('is_premium', true); }
+
+    public function getCategoryLabelAttribute(): string
+    {
+        return ucfirst($this->category);
+    }
+}

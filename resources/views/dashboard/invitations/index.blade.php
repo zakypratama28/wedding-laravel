@@ -1,0 +1,67 @@
+@extends('layouts.dashboard')
+@section('title', 'Undangan Saya')
+@section('page_title', 'Undangan Saya')
+
+@section('content')
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Undangan Saya</h2>
+        <p class="page-subtitle">Kelola semua undangan pernikahan Anda</p>
+    </div>
+    <a href="{{ route('dashboard.invitations.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Buat Undangan
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        @if($invitations->isEmpty())
+            <div class="empty-state">
+                <i class="fas fa-envelope-open-text"></i>
+                <h4>Belum Ada Undangan</h4>
+                <p>Mulai buat undangan pernikahan digital pertama Anda!</p>
+                <a href="{{ route('dashboard.invitations.create') }}" class="btn btn-primary">Buat Sekarang</a>
+            </div>
+        @else
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kode</th><th>Mempelai</th><th>Tanggal</th><th>Tema</th><th>Status</th><th>Views</th><th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($invitations as $inv)
+                        <tr>
+                            <td><code style="background:var(--gray-100);padding:.2rem .5rem;border-radius:4px">{{ $inv->invitation_code }}</code></td>
+                            <td>
+                                <div style="font-weight:600">{{ $inv->couple_title }}</div>
+                            </td>
+                            <td>{{ $inv->wedding_date?->format('d M Y') ?? '-' }}</td>
+                            <td>{{ $inv->theme?->name ?? '-' }}</td>
+                            <td>
+                                <span class="badge badge-{{ $inv->status === 'published' ? 'success' : ($inv->status === 'expired' ? 'danger' : 'warning') }}">
+                                    {{ ucfirst($inv->status) }}
+                                </span>
+                            </td>
+                            <td>{{ number_format($inv->views_count) }}</td>
+                            <td>
+                                <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                                    <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit"><i class="fas fa-edit"></i></a>
+                                    <a href="{{ route('dashboard.guests.index', $inv) }}" class="btn btn-sm btn-outline" title="Tamu"><i class="fas fa-users"></i></a>
+                                    <form method="POST" action="{{ route('dashboard.invitations.destroy', $inv) }}" onsubmit="return confirm('Hapus undangan ini?')">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff" title="Hapus"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div style="padding:1rem">{{ $invitations->links() }}</div>
+        @endif
+    </div>
+</div>
+@endsection

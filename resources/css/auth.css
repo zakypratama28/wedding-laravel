@@ -1,0 +1,63 @@
+/* ============================================================
+   auth.css — Halaman Login & Register
+   ============================================================ */
+
+.auth-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0d9488 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.floating-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+}
+.floating-shape.shape-1 { width:400px; height:400px; background:var(--primary-light); top:-100px; right:-100px; animation-delay:0s; }
+.floating-shape.shape-2 { width:250px; height:250px; background:var(--accent); bottom:-80px; left:-80px; animation-delay:2s; }
+.floating-shape.shape-3 { width:180px; height:180px; background:#fff; top:50%; left:10%; animation-delay:4s; }
+
+.auth-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 30px 60px rgba(0,0,0,.35);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.6s ease;
+}
+
+.auth-card-header { text-align: center; margin-bottom: 2rem; }
+.auth-logo {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.75rem; color: #fff;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 24px rgba(13,148,136,.4);
+}
+.auth-card-header h1 { font-size: 1.75rem; margin-bottom: .5rem; color: var(--gray-900); }
+.auth-card-header p  { color: var(--gray-500); font-size: .9375rem; margin: 0; }
+
+.auth-form { }
+.auth-footer { text-align: center; margin-top: 1.5rem; font-size: .9rem; color: var(--gray-500); }
+.auth-footer a { color: var(--primary); font-weight: 500; }
+.auth-footer a:hover { text-decoration: underline; }
+
+.remember-me { display:flex; align-items:center; gap:.5rem; font-size:.9rem; color:var(--gray-600); cursor:pointer; }
+
+.auth-options { display: flex; justify-content: flex-end; margin-bottom: 1.25rem; }
+
+@keyframes float {
+    0%,100%{ transform:translateY(0); }
+    50%    { transform:translateY(-15px); }
+}
