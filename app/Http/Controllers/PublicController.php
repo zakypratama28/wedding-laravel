@@ -28,27 +28,9 @@ class PublicController extends Controller
         return view('public.faq');
     }
 
-    public function invitation(string $code)
-    {
-        $invitation = WeddingInvitation::where('invitation_code', $code)
-            ->with(['theme', 'wishes' => fn($q) => $q->latest()->limit(50)])
-            ->firstOrFail();
-
-        $invitation->incrementViews();
-
-        $theme = $invitation->theme;
-        $templateView = $theme ? 'invitation-templates.' . $theme->slug : 'invitation-templates.elegant-gold';
-
-        if (!view()->exists($templateView)) {
-            $templateView = 'invitation-templates.elegant-gold';
-        }
-
-        return view($templateView, compact('invitation'));
-    }
-
     public function rsvp(Request $request, string $code)
     {
-        $invitation = WeddingInvitation::where('invitation_code', $code)->firstOrFail();
+        $invitation = $this->findVisibleInvitation($code);
 
         $data = $request->validate([
             'name'           => 'required|string|max:100',
@@ -90,9 +72,8 @@ class PublicController extends Controller
 
     public function showInvitation(string $code)
     {
-        $invitation = WeddingInvitation::where('invitation_code', $code)
-            ->with(['theme', 'wishes' => fn($q) => $q->latest()->limit(50)])
-            ->firstOrFail();
+        $invitation = $this->findVisibleInvitation($code)
+            ->load(['theme', 'wishes' => fn($q) => $q->latest()->limit(50)]);
 
         $invitation->incrementViews();
 
@@ -115,7 +96,7 @@ class PublicController extends Controller
 
     public function submitWish(Request $request, string $code)
     {
-        $invitation = WeddingInvitation::where('invitation_code', $code)->firstOrFail();
+        $invitation = $this->findVisibleInvitation($code);
 
         $data = $request->validate([
             'guest_name' => 'required|string|max:100',
@@ -131,6 +112,18 @@ class PublicController extends Controller
 
         return redirect()->route('invitation.show', $code)
             ->with('wish_success', 'Ucapan Anda telah terkirim! Terima kasih, ' . $data['guest_name'] . ' 💕');
+    }
+
+    private function findVisibleInvitation(string $code): WeddingInvitation
+    {
+        $invitation = WeddingInvitation::where('invitation_code', $code)->firstOrFail();
+
+        abort_unless(
+            $invitation->status === 'published' || auth()->id() === $invitation->user_id,
+            404
+        );
+
+        return $invitation;
     }
 }
 

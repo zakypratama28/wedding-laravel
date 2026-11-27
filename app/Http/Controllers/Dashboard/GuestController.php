@@ -46,6 +46,7 @@ class GuestController extends Controller
     public function update(Request $request, WeddingInvitation $invitation, Guest $guest)
     {
         $this->authorizeInvitation($invitation);
+        abort_unless($guest->invitation_id === $invitation->id, 404);
 
         $data = $request->validate([
             'name'    => 'required|string|max:100',

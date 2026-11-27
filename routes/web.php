@@ -22,15 +22,15 @@ Route::get('/faq',      [PublicController::class, 'faq'])->name('faq');
 
 // ── Live Invitation Routes ────────────────────────────────────────────────
 Route::get('/v/{code}',         [PublicController::class, 'showInvitation'])->name('invitation.show');
-Route::post('/v/{code}/rsvp',   [PublicController::class, 'submitRsvp'])->name('invitation.rsvp');
-Route::post('/v/{code}/wish',   [PublicController::class, 'submitWish'])->name('invitation.wish');
+Route::post('/v/{code}/rsvp',   [PublicController::class, 'submitRsvp'])->name('invitation.rsvp')->middleware('throttle:rsvp');
+Route::post('/v/{code}/wish',   [PublicController::class, 'submitWish'])->name('invitation.wish')->middleware('throttle:wish');
 
 // ── Auth Routes ────────────────────────────────────────────────────────────
 Route::middleware('guest')->group(function () {
     Route::get('/login',    [LoginController::class,    'showForm'])->name('login');
-    Route::post('/login',   [LoginController::class,    'login']);
+    Route::post('/login',   [LoginController::class,    'login'])->middleware('throttle:login');
     Route::get('/register', [RegisterController::class, 'showForm'])->name('register');
-    Route::post('/register',[RegisterController::class, 'register']);
+    Route::post('/register',[RegisterController::class, 'register'])->middleware('throttle:register');
 });
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
