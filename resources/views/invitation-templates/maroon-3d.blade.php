@@ -910,10 +910,10 @@
     <div class="cover" id="cover">
         <div class="cover-bg" style="background-image:url('{{ asset('assets/img/themes/maroon-3d/background.webp') }}')" aria-hidden="true"></div>
 
-        <div class="cover-art" aria-hidden="true">
+        <div class="cover-art">
             <img class="cover-frame-img" src="{{ asset('assets/img/themes/maroon-3d/frame.webp') }}" alt="">
             <div class="cover-photo">
-                <img src="{{ asset('assets/img/themes/maroon-3d/photo.webp') }}" alt="">
+                <img src="{{ $invitation->cover_photo_url }}" alt="Foto pengantin {{ $invitation->couple_title }}">
             </div>
             <img class="cover-floral left" src="{{ asset('assets/img/themes/maroon-3d/floral.webp') }}" alt="">
             <img class="cover-floral right" src="{{ asset('assets/img/themes/maroon-3d/floral.webp') }}" alt="">
