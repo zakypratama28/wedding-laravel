@@ -141,6 +141,8 @@ php artisan serve
 Jika menggunakan WAMP secara langsung, akses melalui:
 👉 **URL Utama**: `http://localhost/wedding-laravel/public/`
 
+> **Keamanan:** jangan membuka root proyek (`/wedding-laravel/`) di browser. File `.htaccess` di root memblokir akses ke `.env`, `.git`, `storage`, dan database. Untuk produksi, arahkan `DocumentRoot` Apache ke folder `public/`.
+
 Gunakan kredensial berikut untuk menguji sistem (hasil dari *Database Seeder*):
 
 **Akses Admin Panel:**
