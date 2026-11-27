@@ -14,6 +14,14 @@ class InvitationDemoTest extends TestCase
         }
     }
 
+    public function test_maroon_3d_uses_bottom_navigation(): void
+    {
+        $this->get(route('invitation.demo', 'maroon-3d'))
+            ->assertOk()
+            ->assertSee('class="bottom-nav"', false)
+            ->assertDontSee('class="nav"', false);
+    }
+
     public function test_demo_renders_selected_template(): void
     {
         $this->get(route('invitation.demo', 'rustic-garden'))

@@ -231,50 +231,55 @@
 
         .cover-hint { position: absolute; bottom: 22px; z-index: 2; font-size: .58rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(247, 239, 232, .42); }
 
-        /* ── Navigation ────────────────────────────────── */
-        .nav {
+        /* ── Bottom Navigation ─────────────────────────── */
+        .bottom-nav {
             position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 900;
-            padding: 18px 0;
-            transition: background .35s ease, padding .35s ease, box-shadow .35s ease;
-        }
-        .nav.scrolled {
-            padding: 10px 0;
+            left: 50%;
+            bottom: calc(10px + env(safe-area-inset-bottom));
+            transform: translateX(-50%);
+            z-index: 950;
+            width: min(720px, calc(100% - 20px));
+            display: flex;
+            align-items: stretch;
+            gap: 2px;
+            padding: 6px;
+            border: 1px solid rgba(216, 176, 140, .28);
+            border-radius: 18px;
             background: rgba(43, 9, 16, .92);
             backdrop-filter: blur(14px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
         }
-        .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-        .nav-logo {
-            font-family: var(--display);
-            font-size: 1.65rem;
-            color: var(--cream);
+        .bottom-nav a {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 8px 2px 7px;
+            border-radius: 12px;
+            color: rgba(247, 239, 232, .62);
             text-decoration: none;
-            letter-spacing: .06em;
-        }
-        .nav-logo span { color: var(--rose-light); font-style: italic; }
-        .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
-        .nav-links a {
-            color: rgba(247, 239, 232, .82);
-            text-decoration: none;
-            font-size: .62rem;
+            font-size: .52rem;
             font-weight: 700;
-            letter-spacing: .2em;
+            letter-spacing: .02em;
             text-transform: uppercase;
-            transition: color .2s ease;
+            line-height: 1;
+            white-space: nowrap;
+            transition: color .2s ease, background .2s ease;
         }
-        .nav-links a:hover { color: var(--gold); }
-        .nav-toggle {
-            display: none;
-            width: 44px; height: 44px;
-            border-radius: 50%;
-            border: 1px solid rgba(247, 239, 232, .28);
-            background: transparent;
-            color: var(--cream);
-            font-size: 1.1rem;
-            cursor: pointer;
+        .bottom-nav a i { font-size: .95rem; }
+        .bottom-nav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+        .bottom-nav a:hover { color: var(--gold); }
+        .bottom-nav a.active {
+            color: var(--gold);
+            background: rgba(216, 176, 140, .12);
+            box-shadow: inset 0 0 0 1px rgba(216, 176, 140, .16);
         }
+
+        /* Notice demo digeser agar tidak menutupi bottom nav */
+        .preview-notice { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
 
         /* ── Hero ──────────────────────────────────────── */
         .hero {
@@ -282,7 +287,7 @@
             display: grid;
             place-items: center;
             text-align: center;
-            padding: 120px 20px 80px;
+            padding: 80px 20px 90px;
             color: var(--cream);
             background:
                 linear-gradient(180deg, rgba(43, 9, 16, .55), rgba(43, 9, 16, .72)),
@@ -582,14 +587,14 @@
         .wish-text { margin-top: 5px; font-size: .9rem; color: var(--muted); }
 
         /* ── Footer & Music ────────────────────────────── */
-        .footer { background: var(--maroon-3); color: rgba(247, 239, 232, .62); text-align: center; padding: 54px 20px 40px; }
+        .footer { background: var(--maroon-3); color: rgba(247, 239, 232, .62); text-align: center; padding: 54px 20px calc(104px + env(safe-area-inset-bottom)); }
         .footer-names { font-family: var(--display); font-size: clamp(2rem, 6vw, 3rem); color: var(--cream); }
         .footer-names span { color: var(--rose-light); font-style: italic; }
         .footer-note { margin-top: 10px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
 
         .music-btn {
             position: fixed;
-            right: 18px; bottom: 18px;
+            right: 18px; bottom: calc(88px + env(safe-area-inset-bottom));
             z-index: 950;
             width: 48px; height: 48px;
             border-radius: 50%;
@@ -608,24 +613,18 @@
         @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(7px) } }
 
         @media (max-width: 900px) {
-            .nav-links {
-                position: absolute;
-                top: calc(100% + 8px);
-                right: 20px;
-                left: 20px;
-                display: none;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0;
-                padding: 10px 18px;
+            .bottom-nav {
+                bottom: calc(8px + env(safe-area-inset-bottom));
+                width: calc(100% - 12px);
+                padding: 5px;
                 border-radius: 16px;
-                background: rgba(43, 9, 16, .96);
-                border: 1px solid rgba(216, 176, 140, .22);
             }
-            .nav-links.open { display: flex; }
-            .nav-links li { width: 100%; }
-            .nav-links a { display: block; padding: 11px 0; }
-            .nav-toggle { display: grid; place-items: center; }
+            .bottom-nav a {
+                gap: 2px;
+                padding: 7px 1px 6px;
+                font-size: .46rem;
+            }
+            .bottom-nav a i { font-size: .85rem; }
             .couple-grid, .event-grid, .story-item { grid-template-columns: 1fr; }
             .story-item:nth-child(even) .story-photo { order: 0; }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); }
@@ -679,24 +678,6 @@
     </div>
 
     <div class="site" id="site">
-        <nav class="nav" id="nav">
-            <div class="container nav-inner">
-                <a href="#home" class="nav-logo">{{ $brideInitial }} <span>&</span> {{ $groomInitial }}</a>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#couple">Mempelai</a></li>
-                    <li><a href="#events">Acara</a></li>
-                    <li><a href="#story">Cerita</a></li>
-                    <li><a href="#gallery">Galeri</a></li>
-                    @if($invitation->bank_name)<li><a href="#gift">Amplop</a></li>@endif
-                    <li><a href="#rsvp">RSVP</a></li>
-                </ul>
-                <button type="button" class="nav-toggle" onclick="toggleNav()" aria-label="Buka menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </nav>
-
         <header class="hero" id="home">
             <div class="hero-content">
                 <p class="hero-kicker">We Are Getting Married</p>
@@ -947,6 +928,20 @@
             <p class="footer-note">Terima kasih telah menjadi bagian dari hari bahagia kami</p>
         </footer>
 
+        <nav class="bottom-nav" aria-label="Navigasi undangan">
+            <a href="#home" class="active" aria-current="location"><i class="fas fa-house"></i><span>Home</span></a>
+            <a href="#couple"><i class="fas fa-heart"></i><span>Mempelai</span></a>
+            <a href="#events"><i class="fas fa-calendar-days"></i><span>Acara</span></a>
+            @if(($invitation->love_story_milestones && count($invitation->love_story_milestones) > 0) || $invitation->love_story)
+                <a href="#story"><i class="fas fa-book-open"></i><span>Cerita</span></a>
+            @endif
+            <a href="#gallery"><i class="fas fa-images"></i><span>Galeri</span></a>
+            @if($invitation->bank_name)
+                <a href="#gift"><i class="fas fa-gift"></i><span>Amplop</span></a>
+            @endif
+            <a href="#rsvp"><i class="fas fa-envelope-open-text"></i><span>RSVP</span></a>
+        </nav>
+
         @if($invitation->custom_music)
             @php $musicUrl = str_starts_with($invitation->custom_music, 'http') ? $invitation->custom_music : asset('storage/'.$invitation->custom_music); @endphp
             <audio id="bgMusic" loop preload="auto">
@@ -970,22 +965,40 @@
             const cover = document.getElementById('cover');
             cover.classList.add('is-open');
             document.body.classList.remove('locked');
+            setTimeout(updateActiveNav, 60);
             setTimeout(() => { cover.style.display = 'none'; }, 1000);
         }
 
-        function toggleNav() {
-            document.getElementById('navLinks').classList.toggle('open');
+        const bottomNav = document.querySelector('.bottom-nav');
+        const navLinks = bottomNav ? Array.from(bottomNav.querySelectorAll('a')) : [];
+        const navSections = navLinks
+            .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+            .filter(Boolean);
+
+        function updateActiveNav() {
+            if (!navLinks.length) return;
+
+            const marker = window.scrollY + 150;
+            let current = navSections[0];
+
+            navSections.forEach(function (section) {
+                if (section.offsetTop <= marker) current = section;
+            });
+
+            navLinks.forEach(function (link) {
+                const isActive = current && link.getAttribute('href') === '#' + current.id;
+                link.classList.toggle('active', isActive);
+                if (isActive) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
         }
 
-        document.querySelectorAll('#navLinks a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                document.getElementById('navLinks').classList.remove('open');
-            });
-        });
-
-        window.addEventListener('scroll', function () {
-            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-        }, { passive: true });
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        window.addEventListener('resize', updateActiveNav);
+        updateActiveNav();
 
         function updateCountdown() {
             @if($invitation->wedding_date)
