@@ -148,6 +148,15 @@ class DatabaseSeeder extends Seeder
                 'price' => 0,
                 'thumbnail' => 'themes/peony-floral.png',
             ],
+            [
+                'name' => 'Cinematic Story',
+                'slug' => 'cinematic-story',
+                'category' => 'modern',
+                'description' => 'Tata letak sinematik layar terbelah dengan foto penuh, tipografi klasik, dan alur cerita yang mengalir.',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/cinematic-story.png',
+            ],
         ];
 
         foreach ($themes as $theme) {
