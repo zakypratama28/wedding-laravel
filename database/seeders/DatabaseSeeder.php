@@ -103,6 +103,33 @@ class DatabaseSeeder extends Seeder
                 'price' => 149000,
                 'thumbnail' => 'themes/islamic-gold.jpg',
             ],
+            [
+                'name' => 'Modern Geometric',
+                'slug' => 'modern-geometric',
+                'category' => 'modern',
+                'description' => 'Tema modern dengan garis geometris tegas, aksen copper, dan tata letak kontemporer.',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/modern-geometric.jpg',
+            ],
+            [
+                'name' => 'Navy Elegance',
+                'slug' => 'navy-elegance',
+                'category' => 'elegant',
+                'description' => 'Nuansa biru dongker berpadu aksen champagne gold untuk kesan mewah dan tenang.',
+                'is_premium' => true,
+                'price' => 149000,
+                'thumbnail' => 'themes/navy-elegance.jpg',
+            ],
+            [
+                'name' => 'Sage Green',
+                'slug' => 'sage-green',
+                'category' => 'modern',
+                'description' => 'Warna sage green yang menenangkan dengan sentuhan botani dan tipografi bersih.',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/sage-green.jpg',
+            ],
         ];
 
         foreach ($themes as $theme) {

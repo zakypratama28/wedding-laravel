@@ -2,7 +2,7 @@
 
 return [
 
-    'enabled' => env('AI_ENABLED', true),
+    'enabled' => env('AI_ENABLED', false),
 
     'endpoint' => env('AI_ENDPOINT'),
 

@@ -16,6 +16,8 @@ class AIController extends Controller
 
     public function playground()
     {
+        abort_unless(config('ai.enabled'), 404);
+
         $defaultModel = config('ai.default_model', 'ag/gemini-3-flash');
         $models = $this->ai->models();
 
@@ -24,6 +26,8 @@ class AIController extends Controller
 
     public function chat(Request $request)
     {
+        abort_unless(config('ai.enabled'), 404);
+
         $request->validate([
             'model' => 'required|string',
             'message' => 'required|string',

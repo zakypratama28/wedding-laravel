@@ -73,6 +73,18 @@ class ManagementRegressionTest extends TestCase
         $this->actingAs($admin)->get(route('admin.themes.edit', $theme))->assertOk();
     }
 
+    public function test_ai_playground_is_disabled(): void
+    {
+        $adminRole = Role::create(['name' => 'admin']);
+        $admin = User::factory()->create(['role_id' => $adminRole->id]);
+
+        config(['ai.enabled' => false]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.ai.playground'))
+            ->assertNotFound();
+    }
+
     public function test_theme_template_mapping_is_used(): void
     {
         $owner = $this->customer();
