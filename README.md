@@ -139,9 +139,12 @@ php artisan serve
 ### 4. Akses Web & Kredensial Uji Coba
 
 Jika menggunakan WAMP secara langsung, akses melalui:
-👉 **URL Utama**: `http://localhost/wedding-laravel/public/`
+👉 **URL Utama**: `http://wedding-laravel.test/`
+👉 **Alternatif**: `http://localhost/wedding-laravel/public/`
 
 > **Keamanan:** jangan membuka root proyek (`/wedding-laravel/`) di browser. File `.htaccess` di root memblokir akses ke `.env`, `.git`, `storage`, dan database. Untuk produksi, arahkan `DocumentRoot` Apache ke folder `public/`.
+>
+> Virtual host `wedding-laravel.test` sudah ditambahkan di `httpd-vhosts.conf` dan hosts file. Jika memakai mesin lain, tambahkan `127.0.0.1 wedding-laravel.test` ke hosts lalu restart Apache.
 
 Gunakan kredensial berikut untuk menguji sistem (hasil dari *Database Seeder*):
 
