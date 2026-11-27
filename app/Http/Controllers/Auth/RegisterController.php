@@ -41,7 +41,7 @@ class RegisterController extends Controller
             'email'    => $request->email,
             'password' => Hash::make($request->password),
             'phone'    => $request->phone,
-            'role_id'  => $customerRole?->id ?? 2,
+            'role_id'  => $customerRole?->id,
         ]);
 
         ActivityLog::record($user->id, 'register', 'User registered successfully');
