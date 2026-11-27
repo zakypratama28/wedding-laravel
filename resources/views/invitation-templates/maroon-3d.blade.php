@@ -189,48 +189,131 @@
         }
         .ring::after { inset: 20%; border-style: solid; border-color: rgba(216, 176, 140, .14); }
 
+        .cover-frame {
+            position: absolute;
+            inset: 14px;
+            z-index: 1;
+            border: 1px solid rgba(216, 176, 140, .44);
+            border-radius: 22px;
+            pointer-events: none;
+        }
+        .cover-frame::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(216, 176, 140, .16);
+            border-radius: 16px;
+        }
+        .cover-frame::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            transform: translateX(-50%) rotate(45deg);
+            background: var(--gold);
+            box-shadow: 0 0 0 3px rgba(43, 9, 16, .9);
+        }
+        .cover-frame .corner {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-color: rgba(216, 176, 140, .9);
+            border-style: solid;
+        }
+        .cover-frame .tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 22px; }
+        .cover-frame .tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 22px; }
+        .cover-frame .bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 22px; }
+        .cover-frame .br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 22px; }
+
         .cover-card {
             position: relative;
             z-index: 2;
-            width: min(430px, 100%);
-            padding: 44px 30px 34px;
+            width: min(400px, 100%);
+            max-height: calc(100svh - 56px);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
             text-align: center;
-            border: 1px solid rgba(216, 176, 140, .38);
-            border-radius: 28px;
+            border: 1px solid rgba(216, 176, 140, .52);
+            border-radius: 26px;
             background: linear-gradient(160deg, rgba(247, 239, 232, .13), rgba(247, 239, 232, .035));
             backdrop-filter: blur(16px);
             box-shadow: 0 44px 90px rgba(0, 0, 0, .46), inset 0 1px 0 rgba(255, 255, 255, .16);
+            overflow: hidden;
         }
         .cover-card::before {
             content: '';
             position: absolute;
-            inset: 12px;
-            border: 1px solid rgba(216, 176, 140, .16);
-            border-radius: 20px;
+            inset: 6px;
+            border: 1px solid rgba(216, 176, 140, .22);
+            border-radius: 21px;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .cover-photo {
+            position: relative;
+            flex: 0 0 auto;
+            height: clamp(160px, 26vh, 250px);
+            border: 1px solid rgba(216, 176, 140, .48);
+            border-radius: 18px 18px 8px 8px;
+            overflow: hidden;
+            background: var(--maroon-3);
+        }
+        .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .cover-photo::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(216, 176, 140, .4);
+            border-radius: 13px 13px 4px 4px;
+            z-index: 2;
             pointer-events: none;
         }
-        .cover-eyebrow { font-size: .62rem; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+        .cover-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 55%, rgba(43, 9, 16, .55));
+            z-index: 1;
+        }
+        .cover-body {
+            position: relative;
+            z-index: 2;
+            padding: 18px 20px 22px;
+        }
+        .cover-body::before {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 1px;
+            margin: 0 auto 14px;
+            background: var(--gold);
+            opacity: .8;
+        }
+        .cover-eyebrow { font-size: .58rem; letter-spacing: .46em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
         .monogram {
             font-family: var(--display);
-            font-size: clamp(3.6rem, 13vw, 5.4rem);
+            font-size: clamp(2.8rem, 10vw, 4.2rem);
             font-weight: 500;
             line-height: .9;
             color: var(--cream);
             text-shadow: 0 2px 0 #2b0910, 0 12px 34px rgba(0, 0, 0, .45);
         }
         .monogram span { display: inline-block; margin: 0 8px; font-style: italic; color: var(--rose-light); font-size: .58em; vertical-align: middle; }
-        .cover-names { font-family: var(--display); font-size: 1.35rem; color: var(--cream); margin-top: 18px; letter-spacing: .02em; }
-        .cover-date { margin-top: 6px; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+        .cover-names { font-family: var(--display); font-size: 1.2rem; color: var(--cream); margin-top: 8px; letter-spacing: .02em; }
+        .cover-date { margin-top: 5px; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
         .guest-box {
-            margin: 24px auto 22px;
-            padding: 12px 16px;
+            margin: 14px auto;
+            padding: 9px 14px;
             border-top: 1px solid rgba(216, 176, 140, .26);
             border-bottom: 1px solid rgba(216, 176, 140, .26);
             display: inline-block;
             max-width: 100%;
         }
-        .guest-box span { display: block; font-size: .58rem; letter-spacing: .28em; text-transform: uppercase; color: rgba(247, 239, 232, .58); }
-        .guest-box strong { display: block; font-family: var(--display); font-size: 1.3rem; color: var(--cream); margin-top: 2px; overflow-wrap: anywhere; }
+        .guest-box span { display: block; font-size: .54rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(247, 239, 232, .58); }
+        .guest-box strong { display: block; font-family: var(--display); font-size: 1.2rem; color: var(--cream); margin-top: 2px; overflow-wrap: anywhere; }
 
         .btn-3d {
             display: inline-flex;
@@ -305,7 +388,7 @@
         }
 
         /* Notice demo digeser agar tidak menutupi bottom nav */
-        .preview-notice { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+        .preview-notice { top: 16px !important; bottom: auto !important; }
 
         /* ── Hero ──────────────────────────────────────── */
         .hero {
@@ -668,9 +751,23 @@
             .gallery-grid { gap: 9px; }
             .gallery-item { border-width: 3px; border-radius: 13px; }
             .couple-photo { width: 148px; height: 148px; }
-            .cover-card { padding: 38px 22px 30px; }
+            .cover-card { padding: 8px; }
+            .cover-frame { inset: 10px; }
+            .cover-photo { height: 190px; }
+            .cover-body { padding: 16px 16px 20px; }
             .orb-1 { width: 120px; height: 120px; }
             .orb-3 { width: 90px; height: 90px; }
+        }
+
+        @media (max-height: 720px) {
+            .cover-photo { height: 150px; }
+            .monogram { font-size: 2.6rem; }
+            .cover-body { padding: 14px 16px 18px; }
+            .cover-body::before { margin-bottom: 10px; }
+            .cover-eyebrow { margin-bottom: 8px; }
+            .cover-names { margin-top: 6px; }
+            .guest-box { margin: 10px auto; padding: 7px 12px; }
+            .btn-3d { padding: 12px 22px; }
         }
     </style>
 </head>
@@ -684,20 +781,33 @@
         <div class="orb orb-5"></div>
         <div class="ring"></div>
 
-        <div class="cover-card">
-            <p class="cover-eyebrow">The Wedding Of</p>
-            <div class="monogram">{{ $brideInitial }}<span>&</span>{{ $groomInitial }}</div>
-            <p class="cover-names">{{ $invitation->couple_title }}</p>
-            <p class="cover-date">{{ $invitation->wedding_date_formatted ?? 'Tanggal Bahagia' }}</p>
+        <div class="cover-frame" aria-hidden="true">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+        </div>
 
-            <div class="guest-box">
-                <span>Kepada Yth.</span>
-                <strong>{{ $guestName }}</strong>
+        <div class="cover-card">
+            <div class="cover-photo">
+                <img src="{{ $invitation->cover_photo_url }}" alt="{{ $invitation->couple_title }}">
             </div>
 
-            <button type="button" class="btn-3d" onclick="openInvitation()">
-                Buka Undangan <i class="fas fa-arrow-down"></i>
-            </button>
+            <div class="cover-body">
+                <p class="cover-eyebrow">The Wedding Of</p>
+                <div class="monogram">{{ $brideInitial }}<span>&</span>{{ $groomInitial }}</div>
+                <p class="cover-names">{{ $invitation->couple_title }}</p>
+                <p class="cover-date">{{ $invitation->wedding_date_formatted ?? 'Tanggal Bahagia' }}</p>
+
+                <div class="guest-box">
+                    <span>Kepada Yth.</span>
+                    <strong>{{ $guestName }}</strong>
+                </div>
+
+                <button type="button" class="btn-3d" onclick="openInvitation()">
+                    Buka Undangan <i class="fas fa-arrow-down"></i>
+                </button>
+            </div>
         </div>
 
         <p class="cover-hint">Sebuah perayaan cinta</p>
