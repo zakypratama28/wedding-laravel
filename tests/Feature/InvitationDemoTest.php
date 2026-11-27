@@ -1,0 +1,29 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\InvitationTheme;
+use Tests\TestCase;
+
+class InvitationDemoTest extends TestCase
+{
+    public function test_all_demo_templates_render(): void
+    {
+        foreach (InvitationTheme::availableTemplates() as $template) {
+            $this->get(route('invitation.demo', $template))->assertOk();
+        }
+    }
+
+    public function test_demo_renders_selected_template(): void
+    {
+        $this->get(route('invitation.demo', 'rustic-garden'))
+            ->assertOk()
+            ->assertSee('Ayu Lestari')
+            ->assertSee('Mode Pratinjau');
+    }
+
+    public function test_unknown_demo_template_returns_404(): void
+    {
+        $this->get(route('invitation.demo', 'tidak-ada'))->assertNotFound();
+    }
+}

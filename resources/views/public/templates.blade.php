@@ -209,13 +209,7 @@
                         
                         <div class="template-overlay">
                             <div style="display:flex;gap:0.75rem;width:100%">
-                                @php
-                                    $previewPath = 'template-files/' . ($theme->template_file ?: $theme->slug) . '/index.html';
-                                    $previewUrl = file_exists(public_path($previewPath))
-                                        ? asset($previewPath)
-                                        : asset('template-files/elegant-gold/index.html');
-                                @endphp
-                                <a href="{{ $previewUrl }}" target="_blank" class="btn btn-outline" style="flex:1; text-align:center; padding:0.6rem; border-radius:8px; background:#fff; color:#0f172a; font-weight:600; text-decoration:none">
+                                <a href="{{ route('invitation.demo', $theme->template_file ?: $theme->slug) }}" target="_blank" class="btn btn-outline" style="flex:1; text-align:center; padding:0.6rem; border-radius:8px; background:#fff; color:#0f172a; font-weight:600; text-decoration:none">
                                     <i class="fas fa-eye"></i> Demo
                                 </a>
                                 @auth

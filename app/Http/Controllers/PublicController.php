@@ -31,6 +31,75 @@ class PublicController extends Controller
         return view('public.faq');
     }
 
+    public function demo(string $template)
+    {
+        abort_unless(in_array($template, InvitationTheme::availableTemplates(), true), 404);
+
+        $invitation = new WeddingInvitation([
+            'invitation_code' => 'DEMO0001',
+            'bride_name' => 'Ayu Lestari',
+            'bride_father' => 'Bapak Sutrisno',
+            'bride_mother' => 'Ibu Ratna',
+            'groom_name' => 'Raka Pratama',
+            'groom_father' => 'Bapak Hartono',
+            'groom_mother' => 'Ibu Dewi',
+            'wedding_date' => now()->addMonths(3),
+            'wedding_time' => '10:00',
+            'akad_date' => now()->addMonths(3),
+            'akad_time' => '08:00',
+            'venue_name' => 'The Grand Ballroom',
+            'venue_address' => 'Jl. Contoh No. 123, Jakarta',
+            'venue_map_link' => 'https://maps.google.com/?q=Monas',
+            'reception_venue' => 'The Grand Ballroom',
+            'reception_address' => 'Jl. Contoh No. 123, Jakarta',
+            'love_story' => 'Kami bertemu di bangku kuliah, tumbuh bersama, dan memilih untuk melangkah bersama.',
+            'love_story_milestones' => [
+                [
+                    'title' => 'Pertama Bertemu',
+                    'date' => '2019',
+                    'description' => 'Bertemu di kampus.',
+                    'photo' => 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600',
+                ],
+                [
+                    'title' => 'Mulai Menjalin',
+                    'date' => '2021',
+                    'description' => 'Memutuskan untuk bersama.',
+                    'photo' => 'https://images.unsplash.com/photo-1529636798458-92182e662485?w=600',
+                ],
+                [
+                    'title' => 'Lamaran',
+                    'date' => '2025',
+                    'description' => 'Melamar di depan keluarga.',
+                    'photo' => 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600',
+                ],
+            ],
+            'bank_name' => 'BCA',
+            'bank_account_number' => '1234567890',
+            'bank_account_name' => 'Ayu Lestari',
+            'gallery_photos' => [],
+            'status' => 'published',
+        ]);
+
+        $invitation->setRelation('wishes', collect());
+        $invitation->setRelation('guests', collect());
+
+        $guestName = 'Tamu Undangan';
+        $html = view('invitation-templates.'.$template, compact('invitation', 'guestName'))->render();
+        $notice = $this->previewNotice();
+
+        $html = str_contains($html, '</body>')
+            ? str_replace('</body>', $notice.'</body>', $html)
+            : $html.$notice;
+
+        return response($html);
+    }
+
+    private function previewNotice(): string
+    {
+        return '<div style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483647;max-width:calc(100% - 32px);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font:14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)">Mode Pratinjau — formulir dinonaktifkan</div>'
+            .'<script>document.querySelectorAll("form").forEach(function (form) { form.addEventListener("submit", function (event) { event.preventDefault(); }); });</script>';
+    }
+
     public function rsvp(Request $request, string $code)
     {
         $invitation = $this->findVisibleInvitation($code);
