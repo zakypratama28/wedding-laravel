@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class WeddingInvitation extends Model
@@ -39,6 +40,10 @@ class WeddingInvitation extends Model
             if (empty($invitation->invitation_code)) {
                 $invitation->invitation_code = static::generateCode();
             }
+        });
+
+        static::deleting(function (WeddingInvitation $invitation) {
+            $invitation->deleteUploadedFiles();
         });
     }
 
@@ -121,5 +126,31 @@ class WeddingInvitation extends Model
     public function incrementViews(): void
     {
         $this->increment('views_count');
+    }
+
+    public function deleteUploadedFiles(): void
+    {
+        $paths = [
+            $this->bride_photo,
+            $this->groom_photo,
+            $this->cover_photo,
+        ];
+
+        foreach ($this->gallery_photos ?? [] as $photo) {
+            $paths[] = $photo;
+        }
+
+        foreach ($this->love_story_milestones ?? [] as $milestone) {
+            $paths[] = is_array($milestone) ? ($milestone['photo'] ?? null) : null;
+        }
+
+        $paths = array_filter(
+            $paths,
+            fn ($path) => is_string($path) && str_starts_with($path, 'invitations/')
+        );
+
+        if ($paths) {
+            Storage::disk('public')->delete(array_values(array_unique($paths)));
+        }
     }
 }

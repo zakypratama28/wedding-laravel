@@ -7,6 +7,7 @@ use App\Models\WeddingInvitation;
 use App\Models\InvitationTheme;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class InvitationController extends Controller
 {
@@ -208,13 +209,18 @@ class InvitationController extends Controller
         $data['love_story_milestones'] = !empty($milestones) ? $milestones : null;
         unset($data['milestones'], $data['milestone_photos']);
 
+        $oldFiles = [];
+
         if ($request->hasFile('bride_photo')) {
+            $oldFiles[] = $invitation->bride_photo;
             $data['bride_photo'] = $request->file('bride_photo')->store('invitations/photos', 'public');
         }
         if ($request->hasFile('groom_photo')) {
+            $oldFiles[] = $invitation->groom_photo;
             $data['groom_photo'] = $request->file('groom_photo')->store('invitations/photos', 'public');
         }
         if ($request->hasFile('cover_photo')) {
+            $oldFiles[] = $invitation->cover_photo;
             $data['cover_photo'] = $request->file('cover_photo')->store('invitations/photos', 'public');
         }
         if ($request->hasFile('gallery_photos')) {
@@ -225,7 +231,19 @@ class InvitationController extends Controller
             $data['gallery_photos'] = $existingGallery;
         }
 
+        $oldMilestonePhotos = collect($invitation->love_story_milestones ?? [])
+            ->pluck('photo')
+            ->filter();
+
         $invitation->update($data);
+
+        foreach (array_filter($oldFiles) as $oldFile) {
+            $this->deleteOldFile($oldFile);
+        }
+
+        $oldMilestonePhotos
+            ->diff(collect($milestones)->pluck('photo')->filter())
+            ->each(fn ($photo) => $this->deleteOldFile($photo));
 
         return redirect()->route('dashboard.invitations.edit', $invitation)
             ->with('success', 'Undangan berhasil diperbarui!');
@@ -237,5 +255,12 @@ class InvitationController extends Controller
         $invitation->delete();
         return redirect()->route('dashboard.invitations.index')
             ->with('success', 'Undangan berhasil dihapus.');
+    }
+
+    private function deleteOldFile(?string $path): void
+    {
+        if ($path && str_starts_with($path, 'invitations/')) {
+            Storage::disk('public')->delete($path);
+        }
     }
 }

@@ -96,6 +96,7 @@ class UserController extends Controller
         if ($user->isAdmin()) {
             return back()->with('error', 'Admin tidak dapat dihapus.');
         }
+        $user->invitations()->get()->each(fn ($invitation) => $invitation->deleteUploadedFiles());
         $user->delete();
         return redirect()->route('admin.users.index')->with('success', 'User berhasil dihapus.');
     }
