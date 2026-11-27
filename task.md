@@ -1,0 +1,28 @@
+# Task Checklist
+
+- [x] Solved Apache directory collision error 403 on `/templates` by renaming public assets directory.
+- [x] Unified invitation creation & editing form with Google Maps Link & Love Story fields.
+- [x] Implemented `/v/{code}` dynamic live public invitation route.
+- [x] Built all invitation Blade templates:
+  - [x] `elegant-gold.blade.php` (Elegan Modern Gold)
+  - [x] `timeless-snapshot.blade.php` (Modern Photo-centric)
+  - [x] `basic-bugis.blade.php` (Adat Bugis-Makassar)
+  - [x] `traditional-javanese.blade.php` (Adat Jawa Kraton)
+  - [x] `floral-romance.blade.php` (Floral Romance Pastel)
+  - [x] `minimalist-white.blade.php` (Minimalist White)
+  - [x] `rustic-garden.blade.php` (Rustic Garden Nature)
+  - [x] `islamic-gold.blade.php` (Islamic Royal Gold)
+  - [x] `modern-geometric.blade.php` (Modern Geometric Charcoal-Copper)
+  - [x] `navy-elegance.blade.php` (Navy Elegance & Silver)
+  - [x] `sage-green.blade.php` (Sage Green Botanical)
+- [x] Fixed Amplop Digital missing from live invitation: added gift section with 1-click clipboard copy in all templates.
+- [x] Upgraded Cerita Cinta (Our Love Journey):
+  - [x] Added `love_story_milestones` (JSON) migration & model cast.
+  - [x] Added dynamic milestone manager with photo upload, title, date, & description to Create & Edit forms.
+  - [x] Implemented responsive zig-zag timeline layout with photos in all live templates.
+- [x] Enhanced Customer Features:
+  - [x] Customer Profile management (`/dashboard/profile`): update name, email, phone, and change password.
+  - [x] Guest management edit modal (`/dashboard/invitations/{id}/guests`): edit guest name, email, phone, and party size.
+- [x] Enhanced Admin Features:
+  - [x] Admin Create User (`/admin/users/create`): add new customer accounts directly.
+- [x] Assets built with Vite production build (`npm run build`).

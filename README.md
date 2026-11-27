@@ -1,59 +1,281 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💍 Wedding Invitation Digital
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Platform profesional untuk membuat, mengelola, dan membagikan undangan pernikahan digital secara elegan dan praktis. 
 
-## About Laravel
+Dibangun dengan standar pengembangan website modern menggunakan **Laravel 12**, platform ini mendukung sistem *multi-role* (Admin & Customer), kustomisasi tema, hingga manajemen tamu dan *RSVP Tracker*.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🎯 Visi & Tujuan
+Membantu calon pengantin membuat undangan pernikahan digital yang interaktif, profesional, dan ramah lingkungan tanpa memerlukan keahlian *coding*. Semua dapat dilakukan mandiri melalui *Dashboard Customer* yang intuitif.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🛠️ Teknologi yang Digunakan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Proyek ini dibangun menggunakan *stack* teknologi terkini untuk memastikan performa yang cepat, keamanan tingkat tinggi, dan *maintenance* yang mudah.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Backend Framework**: Laravel 12.x (PHP 8.3+)
+- **Database**: MySQL (Relational Database Management System)
+- **Frontend**: Blade Templating Engine
+- **Styling**: Vanilla CSS3 terstruktur (diproses via Vite)
+- **Icons**: FontAwesome 6
+- **Architecture**: MVC (Model-View-Controller)
+- **Authentication**: Laravel Session Auth Middleware
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 👥 Sistem Hak Akses (Roles)
 
-### Premium Partners
+Platform ini memiliki arsitektur *multi-role* dengan pembagian tugas yang jelas:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 1. 🛡️ Administrator (`admin`)
+Bertanggung jawab atas pengelolaan seluruh sistem dan data master.
+- **Dashboard Admin**: Melihat *overview* statistik keseluruhan (Total User, Total Undangan, Pendapatan, dll).
+- **Kelola Pengguna**: Menambah, mengedit, menghapus, atau memblokir pengguna (Customer).
+- **Kelola Tema (Themes)**: Mengunggah template baru, mengelompokkan kategori tema (Elegant, Minimalist, dll), dan mengatur harga (Premium/Free).
+- **Kelola Undangan**: Memantau seluruh undangan digital yang telah dibuat oleh Customer.
 
-## Contributing
+### 2. 👩‍❤️‍👨 Customer (`customer`)
+Pengguna akhir (calon pengantin) yang mendaftar untuk membuat undangan.
+- **Dashboard Customer**: Ringkasan undangan, *countdown* hari-H, dan statistik RSVP.
+- **Manajemen Undangan**: Mengisi data mempelai, detail acara (Akad & Resepsi), kisah cinta (*love story*), dan memilih tema.
+- **Manajemen Tamu**: Menambahkan daftar nama tamu yang akan diundang.
+- **RSVP Tracker**: Memantau konfirmasi kehadiran tamu secara *real-time*.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## ✨ Fitur Utama (Key Features)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 🌍 Area Publik (Public Area)
+1. **Landing Page**: Halaman utama yang responsif dengan *Hero Section*, *Features*, dan *Pricing*.
+2. **Template Gallery**: Katalog tema undangan yang bisa difilter berdasarkan kategori (Minimalist, Floral, Rustic, dll).
+3. **FAQ (Frequently Asked Questions)**: Halaman dinamis dengan *Accordion* berisi tanya-jawab seputar layanan.
+4. **Otentikasi**: Sistem *Login* dan *Register* yang aman dengan proteksi CSRF.
 
-## Security Vulnerabilities
+### 🖥️ Area Dashboard
+1. **Interactive Sidebar**: Navigasi responsif (menyusut di versi *mobile*) untuk perpindahan menu yang cepat.
+2. **Real-time Stats**: Kartu metrik (Jumlah Tamu, Konfirmasi Hadir, dll) yang dinamis.
+3. **Form Builder**: Formulir *multi-step* atau lengkap untuk memasukkan data acara pernikahan.
+4. **Theme Selection**: Memilih tema secara instan yang otomatis teraplikasi pada *link* undangan publik.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 🚀 Panduan Instalasi (Mulai dari Nol)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Bagi pengembang (Developer) yang ingin menjalankan proyek ini secara lokal, ikuti langkah-langkah standar berikut:
+
+### 1. Persyaratan Sistem (*Requirements*)
+- PHP >= 8.2 (Direkomendasikan PHP 8.3.x)
+- Composer 2.x
+- Node.js (>= 18.x) & NPM
+- MySQL Server (via XAMPP / WAMP / Laragon)
+- Git (Opsional)
+
+### 2. Langkah Instalasi
+**A. Clone atau Ekstrak Folder Proyek**
+Pastikan Anda berada di direktori server lokal (contoh: `c:\wamp64\www\` atau `htdocs`).
+```bash
+cd c:\wamp64\www\
+# Jika menggunakan git: git clone <url-repo> wedding-laravel
+cd wedding-laravel
+```
+
+**B. Install Dependensi PHP (Composer)**
+```bash
+composer install
+```
+
+**C. Install Dependensi Frontend (NPM)**
+```bash
+npm install
+```
+
+**D. Konfigurasi Environment**
+Gandakan file `.env.example` menjadi `.env`.
+```bash
+cp .env.example .env
+```
+Buka file `.env` dan sesuaikan koneksi database:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=wedding_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+**E. Generate Application Key**
+```bash
+php artisan key:generate
+```
+
+**F. Migrasi Database dan Seeding**
+Perintah ini akan membuat struktur tabel dan mengisi data awal (akun Admin, Customer dummy, dan Tema dummy).
+```bash
+php artisan migrate:fresh --seed
+```
+
+**G. Link Storage (Untuk Upload Gambar)**
+```bash
+php artisan storage:link
+```
+
+### 3. Menjalankan Aplikasi
+Buka dua terminal terpisah di direktori proyek:
+
+**Terminal 1 (Menjalankan Asset Bundler - Vite):**
+```bash
+npm run dev
+```
+
+**Terminal 2 (Menjalankan Server Laravel):**
+*Opsional jika tidak menggunakan WAMP/XAMPP virtual host.*
+```bash
+php artisan serve
+```
+
+### 4. Akses Web & Kredensial Uji Coba
+
+Jika menggunakan WAMP secara langsung, akses melalui:
+👉 **URL Utama**: `http://localhost/wedding-laravel/public/`
+
+Gunakan kredensial berikut untuk menguji sistem (hasil dari *Database Seeder*):
+
+**Akses Admin Panel:**
+- Email: `admin@wedding.com`
+- Password: `password`
+
+**Akses Customer Dashboard:**
+- Email: `customer@wedding.com`
+- Password: `password`
+
+---
+
+## 📁 Struktur Direktori Penting
+
+- `app/Http/Controllers/` : Logika bisnis dan pemrosesan data (dipisah per *namespace*: Admin, Dashboard, Public).
+- `app/Models/` : Representasi tabel database (Eloquent ORM).
+- `resources/views/` : File template antarmuka (*Blade HTML*).
+  - `/admin` : Halaman dashboard admin.
+  - `/dashboard` : Halaman dashboard customer.
+  - `/layouts` : Kerangka utama UI (sidebar, topbar, dll).
+  - `/public` : Halaman *landing page*, *template*, *faq*.
+  - `/invitation-templates` : 11 file template undangan digital mandiri.
+- `resources/css/` : Source file CSS utama yang diproses oleh Vite.
+- `routes/web.php` : Daftar seluruh rute (URL) yang diizinkan dalam aplikasi.
+
+---
+
+## 📋 Catatan Perubahan & Penambahan Modul (Changelog)
+
+Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bagian ini:
+
+### 1. 🎨 Modul 11 Template Undangan Digital Interaktif
+- **Lokasi Direktori**: `resources/views/invitation-templates/`
+- **Daftar Tema**:
+  1. `basic-bugis.blade.php` — Adat Bugis-Makassar dengan ornamen khas dan nuansa budaya.
+  2. `elegant-gold.blade.php` — Nuansa hitam dan emas mewah dengan tipografi premium.
+  3. `floral-romance.blade.php` — Nuansa lembut pastel dengan ornamen floral romantis.
+  4. `islamic-gold.blade.php` — Sentuhan Islami (Basmalah, ayat Ar-Rum, ornamen arabesque).
+  5. `minimalist-white.blade.php` — Desain clean, modern monokrom, dan tipografi rapi.
+  6. `modern-geometric.blade.php` — Garis-garis geometris modern beraksen emas.
+  7. `navy-elegance.blade.php` — Latar biru dongker (navy) berpadu aksen champagne gold.
+  8. `rustic-garden.blade.php` — Tema alam/garden party beraksen kayu dan dedaunan hangat.
+  9. `sage-green.blade.php` — Warna sage green menenangkan, modern, dan estetik.
+  10. `timeless-snapshot.blade.php` — Visual snapshot fotografi dengan layout polaroid/album.
+  11. `traditional-javanese.blade.php` — Ornamen batik dan aksen budaya Jawa tradisional.
+- **Fitur Standar Tiap Template**:
+  - Modal amplop buka undangan dengan animasi pembuka.
+  - Pemutar audio musik latar otomatis (*Background Music*) dengan tombol kontrol play/pause terapung.
+  - Hero Cover, Profil Lengkap Mempelai Pria & Wanita beserta Orang Tua.
+  - Detail Rangkaian Acara (Akad Nikah & Resepsi) beserta integrasi peta Google Maps.
+  - *Countdown Timer* hari-H pernikahan secara *real-time*.
+  - Bagian Cerita Cinta (*Our Love Journey*) berformat zig-zag dengan foto dan keterangan momen.
+  - Galeri Foto Berbahagia (Masonry / Flex Grid) yang responsif.
+  - Bagian Amplop Digital (Hadiah Pernikahan) dengan tombol salin instan.
+  - Form RSVP dan Buku Tamu interaktif yang tersimpan ke database.
+
+### 2. 💖 Modul Cerita Cinta (Our Love Journey — Zigzag Story)
+- **Migrasi Database**: `database/migrations/2024_01_01_000011_add_love_story_milestones_to_wedding_invitations_table.php` menambahkan kolom `love_story_milestones` bertipe `json` (nullable).
+- **Model**: Ditambahkan ke `$fillable` dan `$casts => ['love_story_milestones' => 'array']` pada `app/Models/WeddingInvitation.php`.
+- **Formulir Interaktif (Dashboard Customer)**:
+  - Menggunakan native array HTML inputs (`milestones[index][title]`, `date`, `description`, `photo`, `existing_photo`).
+  - Dinamis menambah momen dengan tombol `+ Tambah Momen` dan tombol `Hapus`.
+  - Preview thumbnail foto yang tersimpan dan fitur upload foto momen baru ke storage `invitations/milestones/`.
+- **Backend Controller**:
+  - `InvitationController@store` dan `InvitationController@update` memproses array momen dan upload file secara native, tanpa ketergantungan JavaScript transfer yang rentan gagal.
+- **Tampilan Live**:
+  - Ditampilkan dalam susunan zig-zag berselang-seling (foto kiri / teks kanan, lalu foto kanan / teks kiri) di semua 11 template undangan.
+
+### 3. 🎁 Modul Amplop Digital / Hadiah Pernikahan
+- **Migrasi Database**: `database/migrations/2024_01_01_000009_add_bank_details_to_wedding_invitations_table.php` menambahkan kolom:
+  - `bank_name` (string)
+  - `bank_account_number` (string)
+  - `bank_account_name` (string)
+- **Tampilan di Undangan Live**:
+  - Kartu rekening elegan dengan informasi nama bank, nomor rekening, dan nama pemilik.
+  - Tombol interaktif "Salin Nomor Rekening" yang menyalin langsung ke *clipboard* perangkat tamu dengan animasi feedback visual.
+- **Input Data**:
+  - Form isian Amplop Digital terintegrasi di form buat dan edit undangan pada Dashboard Customer.
+
+### 4. 👤 Modul Manajemen Pengguna & Profil (Admin & Customer CRUD)
+- **Admin**:
+  - Penambahan menu dan view Buat User Baru (`/admin/users/create` & `UserController@create / store`).
+  - Edit pengguna, ganti role (Admin/Customer), reset password, dan status aktif/nonaktif.
+  - Detail undangan lengkap per pengguna di `/admin/invitations/{id}`.
+- **Customer**:
+  - Modul Profil Saya di `/dashboard/profile` (`ProfileController@edit / update`) untuk mengganti nama, email, dan kata sandi mandiri.
+  - Edit data tamu via Modal interaktif di `/dashboard/guests` tanpa perlu meninggalkan halaman tabel.
+
+### 5. 🔔 Sistem Notifikasi & Feedback Validasi Error Terpusat
+- **File**: `resources/views/layouts/dashboard.blade.php` & `resources/views/layouts/admin.blade.php`
+- Penambahan kotak notifikasi kesalahan validasi `@if($errors->any())` dengan daftar error jelas dan spesifik, mencegah kegagalan simpan tanpa pesan yang membingungkan pengguna.
+- Perbaikan format waktu acara (`wedding_time` & `akad_time`) agar menerima input waktu dengan aman baik format `H:i` maupun format detik MySQL (`H:i:s`).
+
+### 6. 🤖 Modul AI Wedding Assistant (Gemini API)
+- **File**: `app/Services/GeminiAIService.php`, `app/Http/Controllers/AIController.php`, `config/ai.php`.
+- Fitur pembuatan ucapan doa pernikahan dan kata mutiara undangan secara cerdas menggunakan Google Gemini API.
+
+### 7. 🐛 Perbaikan Bug & Optimasi Kode (Bug Fixes)
+- **Fix Form Hijacking**: Menambahkan atribut `id="invitationForm"` pada form undangan di `create.blade.php` dan `edit.blade.php` agar tidak lagi tertukar dengan form logout di sidebar dashboard.
+- **Fix Path Gambar**: Penyeragaman pembacaan foto di seluruh template menggunakan helper `str_starts_with($path, 'http') ? $path : asset('storage/' . $path)` untuk mencegah tautan rusak (*broken image*).
+- **Vite & CSS**: Kompilasi aset frontend berjalan bersih tanpa *syntax error* pada `npm run build`.
+
+### 8. 📱 Perbaikan Responsivitas Mobile-First (Semua 11 Template)
+**Tanggal**: 2026-11-18
+
+**Dashboard CSS** (`resources/css/dashboard.css`):
+- Sistem grid responsif baru: class `.form-grid-2`, `.form-grid-3`, `.form-grid-span-2`, `.form-grid-span-3`, `.form-actions`.
+- Media query `@media (max-width: 992px)` — form grid jadi 1 kolom di tablet.
+- Media query `@media (max-width: 768px)` — sidebar slide dari kiri (`mobile-open`), page-header stack vertikal, stats-card 2 kolom.
+- Media query `@media (max-width: 576px)` — stats-grid 1 kolom, stat-card compact, header user minimal.
+- Form `create.blade.php` dan `edit.blade.php` undangan dimigrasi ke class responsif (tidak lagi `style="display:grid..."` hardcoded).
+
+**Template Undangan** (semua 11 file di `resources/views/invitation-templates/`):
+- **Countdown Timer**: Semua template diubah ke `display: grid; grid-template-columns: repeat(4, 1fr)` di mobile agar 4 blok hitungan mundur tampil dalam satu baris rapi (tidak overflow/terpotong).
+- **Navbar Mobile**: `.nav-menu` jadi dropdown slidedown (`position: absolute; mobile-open`), tombol hamburger terlihat, logo dibatasi lebar agar tidak overflow.
+- **Hero Section**: Gunakan `min-height: 100svh` untuk support viewport Android; font nama mempelai diperkecil (`2.2–2.8rem` di mobile).
+- **Layout Grid**: Couple, Events, Story, Gallery, RSVP — semua berubah dari multi-kolom ke 1-kolom di mobile.
+- **Story Zigzag**: Di mobile arah zigzag diratakan (`direction: ltr`), foto selalu di atas teks (`order: -1`).
+- **Amplop Digital**: Nomor rekening `word-break: break-all`, tombol salin full-width.
+- **Close Nav on Link Click**: JS `toggleNav()` menutup menu saat link diklik di mobile.
+
+**Template yang telah diperbaiki**:
+| Template | Countdown | Navbar | Hero | Grid 1-col | Story | Amplop |
+|---|---|---|---|---|---|---|
+| `basic-bugis` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `elegant-gold` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `floral-romance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `islamic-gold` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `minimalist-white` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `modern-geometric` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `navy-elegance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `rustic-garden` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `sage-green` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `timeless-snapshot` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `traditional-javanese` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+---
+*Dibuat untuk memberikan solusi elegan dalam merayakan hari bahagia.* 🥂

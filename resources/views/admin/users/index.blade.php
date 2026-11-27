@@ -4,6 +4,9 @@
 @section('content')
 <div class="page-header">
     <h2 class="page-title">Pengguna</h2>
+    <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Tambah User
+    </a>
 </div>
 <div class="card mb-3">
     <div class="card-body">

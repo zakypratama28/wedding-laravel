@@ -62,27 +62,52 @@
                     </thead>
                     <tbody>
                         @foreach($guests as $guest)
+                        @php
+                            $personalUrl = route('invitation.show', ['code' => $invitation->invitation_code, 'to' => $guest->name]);
+                            $waMessage = rawurlencode("Halo {$guest->name},\n\nTanpa mengurangi rasa hormat, kami mengundang Anda untuk dapat menghadiri acara pernikahan kami:\n\n*{$invitation->couple_title}*\n\nDetail acara & lokasi dapat diakses melalui link undangan berikut:\n{$personalUrl}\n\nMerupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu. Terima kasih. 🙏💕");
+                            $phoneClean = preg_replace('/[^0-9]/', '', $guest->phone ?? '');
+                            if (str_starts_with($phoneClean, '0')) { $phoneClean = '62' . substr($phoneClean, 1); }
+                            $waLink = $phoneClean ? "https://wa.me/{$phoneClean}?text={$waMessage}" : '#';
+                        @endphp
                         <tr>
                             <td>
                                 <div style="font-weight:600">{{ $guest->name }}</div>
                                 <div style="font-size:.8rem;color:var(--gray-500)">{{ $guest->email }}</div>
                             </td>
                             <td>
-                                @if($guest->phone)
-                                    <a href="{{ $guest->whatsapp_link }}" target="_blank" class="btn btn-sm" style="background:#25d366;color:#fff;padding:.25rem .6rem">
-                                        <i class="fab fa-whatsapp"></i>
-                                    </a>
-                                @else
-                                    <span style="color:var(--gray-400)">-</span>
-                                @endif
+                                <div style="display:flex;gap:.3rem;align-items:center">
+                                    @if($guest->phone)
+                                        <a href="{{ $waLink }}" target="_blank" class="btn btn-sm" style="background:#25d366;color:#fff;padding:.25rem .6rem;border-radius:4px" title="Kirim Undangan WhatsApp">
+                                            <i class="fab fa-whatsapp"></i> Kirim WA
+                                        </a>
+                                    @else
+                                        <span style="color:var(--gray-400)">-</span>
+                                    @endif
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="navigator.clipboard.writeText('{{ $personalUrl }}');alert('Link undangan untuk {{ $guest->name }} berhasil disalin!')" title="Salin Link Undangan">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
                             </td>
                             <td><span class="badge badge-{{ $guest->rsvp_badge }}">{{ $guest->rsvp_label }}</span></td>
                             <td>{{ $guest->attending_count }} orang</td>
                             <td>
-                                <form method="POST" action="{{ route('dashboard.guests.destroy', $guest) }}" onsubmit="return confirm('Hapus tamu ini?')">
-                                    @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff"><i class="fas fa-trash"></i></button>
-                                </form>
+                                <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+                                    <form method="POST" action="{{ route('dashboard.guests.destroy', $guest) }}" onsubmit="return confirm('Hapus tamu ini?')">
+                                        @csrf @method('DELETE')
+                                        <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff" title="Hapus"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline" title="Edit"
+                                        onclick="openEditModal({
+                                            id: {{ $guest->id }},
+                                            name: {{ json_encode($guest->name) }},
+                                            email: {{ json_encode($guest->email ?? '') }},
+                                            phone: {{ json_encode($guest->phone ?? '') }},
+                                            attending_count: {{ $guest->attending_count ?? 1 }},
+                                            url: {{ json_encode(route('dashboard.guests.update', [$invitation, $guest])) }}
+                                        })">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                         @endforeach
@@ -93,4 +118,61 @@
         @endif
     </div>
 </div>
+
+{{-- Edit Guest Modal --}}
+<div id="editGuestModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);align-items:center;justify-content:center">
+    <div style="background:#fff;border-radius:12px;padding:2rem;width:100%;max-width:480px;margin:1rem;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+            <h3 style="margin:0;font-size:1.1rem;font-weight:600"><i class="fas fa-user-edit" style="color:var(--primary)"></i> Edit Tamu</h3>
+            <button onclick="closeEditModal()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--gray-500)">&times;</button>
+        </div>
+
+        <form id="editGuestForm" method="POST">
+            @csrf
+            @method('PUT')
+
+            <div class="form-group">
+                <label class="form-label">Nama *</label>
+                <input type="text" id="edit_name" name="name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" id="edit_email" name="email" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">No. HP</label>
+                <input type="tel" id="edit_phone" name="phone" class="form-control" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Jumlah Hadir</label>
+                <input type="number" id="edit_attending_count" name="attending_count" class="form-control" min="1" max="20">
+            </div>
+
+            <div style="display:flex;gap:1rem;margin-top:1.5rem">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
+                <button type="button" onclick="closeEditModal()" class="btn btn-outline">Batal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+function openEditModal(guest) {
+    document.getElementById('edit_name').value           = guest.name;
+    document.getElementById('edit_email').value          = guest.email;
+    document.getElementById('edit_phone').value          = guest.phone;
+    document.getElementById('edit_attending_count').value = guest.attending_count;
+    document.getElementById('editGuestForm').action      = guest.url;
+    const modal = document.getElementById('editGuestModal');
+    modal.style.display = 'flex';
+}
+function closeEditModal() {
+    document.getElementById('editGuestModal').style.display = 'none';
+}
+document.getElementById('editGuestModal').addEventListener('click', function(e) {
+    if (e.target === this) closeEditModal();
+});
+</script>
+@endpush
 @endsection

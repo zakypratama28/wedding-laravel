@@ -11,21 +11,24 @@ class WeddingInvitation extends Model
 {
     protected $fillable = [
         'user_id', 'theme_id', 'invitation_code',
-        'bride_name', 'bride_father', 'bride_mother',
-        'groom_name', 'groom_father', 'groom_mother',
+        'bride_name', 'bride_father', 'bride_mother', 'bride_photo',
+        'groom_name', 'groom_father', 'groom_mother', 'groom_photo',
         'wedding_date', 'wedding_time', 'akad_date', 'akad_time',
         'venue_name', 'venue_address', 'venue_map_link',
         'reception_venue', 'reception_address', 'love_story',
+        'bank_name', 'bank_account_number', 'bank_account_name',
         'cover_photo', 'gallery_photos', 'custom_music', 'status', 'views_count',
+        'love_story_milestones',
     ];
 
     protected function casts(): array
     {
         return [
-            'wedding_date'  => 'date',
-            'akad_date'     => 'date',
-            'gallery_photos'=> 'array',
-            'views_count'   => 'integer',
+            'wedding_date'          => 'date',
+            'akad_date'             => 'date',
+            'gallery_photos'        => 'array',
+            'love_story_milestones' => 'array',
+            'views_count'           => 'integer',
         ];
     }
 
@@ -71,6 +74,48 @@ class WeddingInvitation extends Model
         $months = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
         $ts     = $this->wedding_date->timestamp;
         return $days[date('w', $ts)] . ', ' . date('d', $ts) . ' ' . $months[(int)date('m', $ts)] . ' ' . date('Y', $ts);
+    }
+
+    public function getBridePhotoUrlAttribute(): string
+    {
+        if ($this->bride_photo) {
+            return str_starts_with($this->bride_photo, 'http') ? $this->bride_photo : asset('storage/' . $this->bride_photo);
+        }
+        return 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600';
+    }
+
+    public function getGroomPhotoUrlAttribute(): string
+    {
+        if ($this->groom_photo) {
+            return str_starts_with($this->groom_photo, 'http') ? $this->groom_photo : asset('storage/' . $this->groom_photo);
+        }
+        return 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600';
+    }
+
+    public function getCoverPhotoUrlAttribute(): string
+    {
+        if ($this->cover_photo) {
+            return str_starts_with($this->cover_photo, 'http') ? $this->cover_photo : asset('storage/' . $this->cover_photo);
+        }
+        return 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1920';
+    }
+
+    public function getGalleryPhotoUrlsAttribute(): array
+    {
+        if (is_array($this->gallery_photos) && count($this->gallery_photos) > 0) {
+            return array_map(function ($path) {
+                return str_starts_with($path, 'http') ? $path : asset('storage/' . $path);
+            }, $this->gallery_photos);
+        }
+
+        return [
+            'https://images.unsplash.com/photo-1519741497674-611481863552?w=600',
+            'https://images.unsplash.com/photo-1529636798458-92182e662485?w=600',
+            'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600',
+            'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600',
+            'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600',
+            'https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600',
+        ];
     }
 
     public function incrementViews(): void

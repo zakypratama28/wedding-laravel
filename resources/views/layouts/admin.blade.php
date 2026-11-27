@@ -89,6 +89,18 @@
             @if(session('error'))
                 <div class="alert alert-danger animate-fade-in"><i class="fas fa-exclamation-circle"></i> <span>{{ session('error') }}</span></div>
             @endif
+            @if($errors->any())
+                <div class="alert alert-danger animate-fade-in" style="background:#fee2e2;border:1px solid #f87171;color:#b91c1c;padding:1rem 1.25rem;border-radius:10px;margin-bottom:1.5rem">
+                    <div style="font-weight:600;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem">
+                        <i class="fas fa-exclamation-triangle"></i> Terdapat kesalahan pada pengisian form:
+                    </div>
+                    <ul style="margin:0;padding-left:1.25rem;font-size:0.875rem">
+                        @foreach($errors->all() as $err)
+                            <li>{{ $err }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             @yield('content')
         </div>

@@ -9,6 +9,7 @@ export default defineConfig({
                 'resources/css/landing.css',
                 'resources/css/auth.css',
                 'resources/css/dashboard.css',
+                'resources/css/dashboard-extras.css',
                 'resources/css/admin.css',
                 'resources/js/app.js',
             ],

@@ -47,6 +47,7 @@
                             <td>{{ number_format($inv->views_count) }}</td>
                             <td>
                                 <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                                    <a href="{{ route('invitation.show', $inv->invitation_code) }}" target="_blank" class="btn btn-sm btn-primary" title="Lihat Live Undangan"><i class="fas fa-eye"></i></a>
                                     <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit"><i class="fas fa-edit"></i></a>
                                     <a href="{{ route('dashboard.guests.index', $inv) }}" class="btn btn-sm btn-outline" title="Tamu"><i class="fas fa-users"></i></a>
                                     <form method="POST" action="{{ route('dashboard.invitations.destroy', $inv) }}" onsubmit="return confirm('Hapus undangan ini?')">

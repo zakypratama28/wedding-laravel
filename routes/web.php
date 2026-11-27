@@ -12,11 +12,18 @@ use App\Http\Controllers\Dashboard\GuestController;
 use App\Http\Controllers\Dashboard\RsvpController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AIController;
+
 
 // ── Public Routes ──────────────────────────────────────────────────────────
 Route::get('/',         [PublicController::class, 'index'])->name('home');
 Route::get('/templates',[PublicController::class, 'templates'])->name('templates');
 Route::get('/faq',      [PublicController::class, 'faq'])->name('faq');
+
+// ── Live Invitation Routes ────────────────────────────────────────────────
+Route::get('/v/{code}',         [PublicController::class, 'showInvitation'])->name('invitation.show');
+Route::post('/v/{code}/rsvp',   [PublicController::class, 'submitRsvp'])->name('invitation.rsvp');
+Route::post('/v/{code}/wish',   [PublicController::class, 'submitWish'])->name('invitation.wish');
 
 // ── Auth Routes ────────────────────────────────────────────────────────────
 Route::middleware('guest')->group(function () {
@@ -46,6 +53,10 @@ Route::middleware(['auth', 'customer'])->prefix('dashboard')->name('dashboard.')
     Route::put('/invitations/{invitation}/guests/{guest}',[GuestController::class, 'update'])->name('guests.update');
     Route::delete('/guests/{guest}',                      [GuestController::class, 'destroy'])->name('guests.destroy');
 
+    // Profile
+    Route::get('/profile',  [\App\Http\Controllers\Dashboard\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile',  [\App\Http\Controllers\Dashboard\ProfileController::class, 'update'])->name('profile.update');
+
     // RSVP
     Route::get('/rsvp',                         [RsvpController::class,       'index'])->name('rsvp.index');
     Route::put('/rsvp/{guest}',                 [RsvpController::class,       'update'])->name('rsvp.update');
@@ -58,6 +69,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Users
     Route::get('/users',           [UserController::class, 'index'])->name('users.index');
+    Route::get('/users/create',    [UserController::class, 'create'])->name('users.create');
+    Route::post('/users',          [UserController::class, 'store'])->name('users.store');
     Route::get('/users/{user}',    [UserController::class, 'show'])->name('users.show');
     Route::put('/users/{user}',    [UserController::class, 'update'])->name('users.update');
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
@@ -74,4 +87,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/themes/{theme}/edit', [ThemeController::class, 'edit'])->name('themes.edit');
     Route::put('/themes/{theme}',  [ThemeController::class, 'update'])->name('themes.update');
     Route::delete('/themes/{theme}',[ThemeController::class,'destroy'])->name('themes.destroy');
+
+    Route::get('/ai/playground', [AIController::class, 'playground'])->name('ai.playground');
+    Route::post('/ai/chat',      [AIController::class, 'chat'])->name('ai.chat');
 });

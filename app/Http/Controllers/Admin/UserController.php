@@ -8,6 +8,34 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    public function create()
+    {
+        return view('admin.users.create');
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name'     => 'required|string|max:100',
+            'email'    => 'required|email|unique:users,email',
+            'phone'    => 'nullable|string|max:20',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $customerRole = \App\Models\Role::where('name', 'customer')->first();
+        \App\Models\User::create([
+            'name'              => $data['name'],
+            'email'             => $data['email'],
+            'phone'             => $data['phone'] ?? null,
+            'password'          => \Illuminate\Support\Facades\Hash::make($data['password']),
+            'role_id'           => $customerRole?->id,
+            'is_active'         => true,
+            'email_verified_at' => now(),
+        ]);
+
+        return redirect()->route('admin.users.index')->with('success', 'User baru berhasil ditambahkan!');
+    }
+
     public function index(Request $request)
     {
         $search = $request->get('search');

@@ -46,6 +46,11 @@
                 </li>
                 <li class="nav-section">Akun</li>
                 <li>
+                    <a href="{{ route('dashboard.profile.edit') }}" class="{{ request()->routeIs('dashboard.profile*') ? 'active' : '' }}">
+                        <i class="fas fa-user-circle"></i><span class="nav-text">Profil Saya</span>
+                    </a>
+                </li>
+                <li>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" style="background:none;border:none;width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:.75rem;padding:.625rem 1rem;color:inherit;font-size:.9375rem;border-radius:8px;">
@@ -65,21 +70,26 @@
             </div>
         </div>
     </aside>
-    <div class="mobile-overlay" id="mobileOverlay" onclick="document.getElementById('sidebar').classList.remove('open');this.classList.remove('show')"></div>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="document.getElementById('sidebar').classList.remove('mobile-open');this.classList.remove('active')"></div>
 
     {{-- Main Content --}}
-    <main class="dashboard-main">
-        <div class="dashboard-topbar">
-            <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('open');document.getElementById('mobileOverlay').classList.toggle('show')">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="topbar-title">@yield('page_title', 'Dashboard')</div>
-            <div class="topbar-actions">
-                <span class="topbar-user">{{ auth()->user()->name }}</span>
+    <main class="main-content">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="sidebar-toggle" onclick="document.getElementById('sidebar').classList.toggle('mobile-open');document.getElementById('mobileOverlay').classList.toggle('active')">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">@yield('page_title', 'Dashboard')</h1>
             </div>
-        </div>
+            <div class="header-right">
+                <div class="header-user">
+                    <div class="header-user-avatar">{{ auth()->user()->initials ?? substr(auth()->user()->name, 0, 1) }}</div>
+                    <div class="header-user-name">{{ auth()->user()->name }}</div>
+                </div>
+            </div>
+        </header>
 
-        <div class="dashboard-content">
+        <div class="page-content">
             @if(session('success'))
                 <div class="alert alert-success animate-fade-in">
                     <i class="fas fa-check-circle"></i> <span>{{ session('success') }}</span>
@@ -88,6 +98,18 @@
             @if(session('error'))
                 <div class="alert alert-danger animate-fade-in">
                     <i class="fas fa-exclamation-circle"></i> <span>{{ session('error') }}</span>
+                </div>
+            @endif
+            @if($errors->any())
+                <div class="alert alert-danger animate-fade-in" style="background:#fee2e2;border:1px solid #f87171;color:#b91c1c;padding:1rem 1.25rem;border-radius:10px;margin-bottom:1.5rem">
+                    <div style="font-weight:600;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem">
+                        <i class="fas fa-exclamation-triangle"></i> Terdapat kesalahan pada pengisian form:
+                    </div>
+                    <ul style="margin:0;padding-left:1.25rem;font-size:0.875rem">
+                        @foreach($errors->all() as $err)
+                            <li>{{ $err }}</li>
+                        @endforeach
+                    </ul>
                 </div>
             @endif
 

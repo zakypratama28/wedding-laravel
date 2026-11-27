@@ -14,7 +14,7 @@
 </div>
 
 {{-- Stats --}}
-<div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem">
+<div class="stats-grid">
     @foreach([
         ['fas fa-envelope-open-text', 'primary', $stats['total_invitations'], 'Total Undangan'],
         ['fas fa-users',              'info',    $stats['total_guests'],       'Total Tamu'],
