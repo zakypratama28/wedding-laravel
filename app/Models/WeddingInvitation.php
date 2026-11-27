@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class WeddingInvitation extends Model
 {
@@ -25,11 +24,11 @@ class WeddingInvitation extends Model
     protected function casts(): array
     {
         return [
-            'wedding_date'          => 'date',
-            'akad_date'             => 'date',
-            'gallery_photos'        => 'array',
+            'wedding_date' => 'date',
+            'akad_date' => 'date',
+            'gallery_photos' => 'array',
             'love_story_milestones' => 'array',
-            'views_count'           => 'integer',
+            'views_count' => 'integer',
         ];
     }
 
@@ -53,18 +52,41 @@ class WeddingInvitation extends Model
         do {
             $code = collect(range(1, 8))->map(fn () => $chars[random_int(0, strlen($chars) - 1)])->implode('');
         } while (static::where('invitation_code', $code)->exists());
+
         return $code;
     }
 
     /* ---- Relationships ---- */
-    public function user(): BelongsTo       { return $this->belongsTo(User::class); }
-    public function theme(): BelongsTo      { return $this->belongsTo(InvitationTheme::class, 'theme_id'); }
-    public function guests(): HasMany       { return $this->hasMany(Guest::class, 'invitation_id'); }
-    public function wishes(): HasMany       { return $this->hasMany(GuestWish::class, 'invitation_id'); }
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function theme(): BelongsTo
+    {
+        return $this->belongsTo(InvitationTheme::class, 'theme_id');
+    }
+
+    public function guests(): HasMany
+    {
+        return $this->hasMany(Guest::class, 'invitation_id');
+    }
+
+    public function wishes(): HasMany
+    {
+        return $this->hasMany(GuestWish::class, 'invitation_id');
+    }
 
     /* ---- Scopes ---- */
-    public function scopePublished($query) { return $query->where('status', 'published'); }
-    public function scopeDraft($query)     { return $query->where('status', 'draft'); }
+    public function scopePublished($query)
+    {
+        return $query->where('status', 'published');
+    }
+
+    public function scopeDraft($query)
+    {
+        return $query->where('status', 'draft');
+    }
 
     /* ---- Accessors ---- */
     public function getCoupleTitleAttribute(): string
@@ -74,34 +96,40 @@ class WeddingInvitation extends Model
 
     public function getWeddingDateFormattedAttribute(): ?string
     {
-        if (!$this->wedding_date) return null;
-        $days   = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-        $months = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-        $ts     = $this->wedding_date->timestamp;
-        return $days[date('w', $ts)] . ', ' . date('d', $ts) . ' ' . $months[(int)date('m', $ts)] . ' ' . date('Y', $ts);
+        if (! $this->wedding_date) {
+            return null;
+        }
+        $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        $ts = $this->wedding_date->timestamp;
+
+        return $days[date('w', $ts)].', '.date('d', $ts).' '.$months[(int) date('m', $ts)].' '.date('Y', $ts);
     }
 
     public function getBridePhotoUrlAttribute(): string
     {
         if ($this->bride_photo) {
-            return str_starts_with($this->bride_photo, 'http') ? $this->bride_photo : asset('storage/' . $this->bride_photo);
+            return str_starts_with($this->bride_photo, 'http') ? $this->bride_photo : asset('storage/'.$this->bride_photo);
         }
+
         return 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600';
     }
 
     public function getGroomPhotoUrlAttribute(): string
     {
         if ($this->groom_photo) {
-            return str_starts_with($this->groom_photo, 'http') ? $this->groom_photo : asset('storage/' . $this->groom_photo);
+            return str_starts_with($this->groom_photo, 'http') ? $this->groom_photo : asset('storage/'.$this->groom_photo);
         }
+
         return 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600';
     }
 
     public function getCoverPhotoUrlAttribute(): string
     {
         if ($this->cover_photo) {
-            return str_starts_with($this->cover_photo, 'http') ? $this->cover_photo : asset('storage/' . $this->cover_photo);
+            return str_starts_with($this->cover_photo, 'http') ? $this->cover_photo : asset('storage/'.$this->cover_photo);
         }
+
         return 'https://images.unsplash.com/photo-1519741497674-611481863552?w=1920';
     }
 
@@ -109,7 +137,7 @@ class WeddingInvitation extends Model
     {
         if (is_array($this->gallery_photos) && count($this->gallery_photos) > 0) {
             return array_map(function ($path) {
-                return str_starts_with($path, 'http') ? $path : asset('storage/' . $path);
+                return str_starts_with($path, 'http') ? $path : asset('storage/'.$path);
             }, $this->gallery_photos);
         }
 

@@ -19,6 +19,7 @@ class GuestController extends Controller
     {
         $this->authorizeInvitation($invitation);
         $guests = $invitation->guests()->latest()->paginate(20);
+
         return view('dashboard.guests.index', compact('invitation', 'guests'));
     }
 
@@ -27,14 +28,14 @@ class GuestController extends Controller
         $this->authorizeInvitation($invitation);
 
         $data = $request->validate([
-            'name'            => 'required|string|max:100',
-            'email'           => 'nullable|email|max:100',
-            'phone'           => 'nullable|string|max:20',
-            'address'         => 'nullable|string',
+            'name' => 'required|string|max:100',
+            'email' => 'nullable|email|max:100',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string',
             'attending_count' => 'nullable|integer|min:1|max:20',
         ], ['name.required' => 'Nama tamu wajib diisi.']);
 
-        $data['invitation_id']   = $invitation->id;
+        $data['invitation_id'] = $invitation->id;
         $data['attending_count'] = $data['attending_count'] ?? 1;
 
         Guest::create($data);
@@ -49,10 +50,10 @@ class GuestController extends Controller
         abort_unless($guest->invitation_id === $invitation->id, 404);
 
         $data = $request->validate([
-            'name'            => 'required|string|max:100',
-            'email'           => 'nullable|email|max:100',
-            'phone'           => 'nullable|string|max:20',
-            'address'         => 'nullable|string',
+            'name' => 'required|string|max:100',
+            'email' => 'nullable|email|max:100',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string',
             'attending_count' => 'nullable|integer|min:1|max:20',
         ]);
 
@@ -67,6 +68,7 @@ class GuestController extends Controller
         $invitation = $guest->invitation;
         abort_if($invitation->user_id !== Auth::id(), 403);
         $guest->delete();
+
         return redirect()->route('dashboard.guests.index', $invitation)
             ->with('success', 'Tamu berhasil dihapus.');
     }

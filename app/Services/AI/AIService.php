@@ -8,22 +8,28 @@ use Illuminate\Support\Facades\Log;
 class AIService
 {
     protected string $endpoint;
+
     protected string $apiKey;
+
     protected string $defaultModel;
+
     protected int $timeout;
+
     protected bool $verifySsl;
+
     protected float $temperature;
+
     protected int $maxTokens;
 
     public function __construct()
     {
-        $this->endpoint     = rtrim(config('ai.endpoint', ''), '/');
-        $this->apiKey       = config('ai.api_key', '');
+        $this->endpoint = rtrim(config('ai.endpoint', ''), '/');
+        $this->apiKey = config('ai.api_key', '');
         $this->defaultModel = config('ai.default_model', 'ag/gemini-3-flash');
-        $this->timeout      = (int) config('ai.timeout', 120);
-        $this->verifySsl    = (bool) config('ai.verify_ssl', true);
-        $this->temperature  = (float) config('ai.temperature', 0.7);
-        $this->maxTokens    = (int) config('ai.max_tokens', 4000);
+        $this->timeout = (int) config('ai.timeout', 120);
+        $this->verifySsl = (bool) config('ai.verify_ssl', true);
+        $this->temperature = (float) config('ai.temperature', 0.7);
+        $this->maxTokens = (int) config('ai.max_tokens', 4000);
     }
 
     public function chat(string $model, string $message): array
@@ -34,24 +40,24 @@ class AIService
             $response = Http::withToken($this->apiKey)
                 ->withOptions(['verify' => $this->verifySsl])
                 ->timeout($this->timeout)
-                ->post($this->endpoint . '/chat/completions', [
-                    'model'       => $model,
-                    'messages'    => [
+                ->post($this->endpoint.'/chat/completions', [
+                    'model' => $model,
+                    'messages' => [
                         ['role' => 'user', 'content' => $message],
                     ],
                     'temperature' => $this->temperature,
-                    'max_tokens'  => $this->maxTokens,
+                    'max_tokens' => $this->maxTokens,
                 ]);
 
             if ($response->failed()) {
                 return [
                     'reply' => null,
                     'model' => $model,
-                    'error' => 'API error: ' . $response->status() . ' — ' . $response->body(),
+                    'error' => 'API error: '.$response->status().' — '.$response->body(),
                 ];
             }
 
-            $data  = $response->json();
+            $data = $response->json();
             $reply = $data['choices'][0]['message']['content'] ?? null;
 
             return [
@@ -76,7 +82,7 @@ class AIService
             $response = Http::withToken($this->apiKey)
                 ->withOptions(['verify' => $this->verifySsl])
                 ->timeout(30)
-                ->get($this->endpoint . '/models');
+                ->get($this->endpoint.'/models');
 
             if ($response->failed()) {
                 return [];
@@ -89,6 +95,7 @@ class AIService
                 ->all();
         } catch (\Throwable $e) {
             Log::error('AIService::models error', ['message' => $e->getMessage()]);
+
             return [];
         }
     }

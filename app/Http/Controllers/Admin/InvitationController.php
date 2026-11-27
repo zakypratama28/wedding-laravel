@@ -10,9 +10,9 @@ class InvitationController extends Controller
 {
     public function index(Request $request)
     {
-        $status      = $request->get('status');
-        $invitations = WeddingInvitation::with('user','theme')
-            ->when($status, fn($q) => $q->where('status', $status))
+        $status = $request->get('status');
+        $invitations = WeddingInvitation::with('user', 'theme')
+            ->when($status, fn ($q) => $q->where('status', $status))
             ->withCount('guests')
             ->latest()->paginate(15)->withQueryString();
 
@@ -21,13 +21,15 @@ class InvitationController extends Controller
 
     public function show(WeddingInvitation $invitation)
     {
-        $invitation->load('user','theme','guests');
+        $invitation->load('user', 'theme', 'guests');
+
         return view('admin.invitations.show', compact('invitation'));
     }
 
     public function destroy(WeddingInvitation $invitation)
     {
         $invitation->delete();
+
         return redirect()->route('admin.invitations.index')
             ->with('success', 'Undangan berhasil dihapus.');
     }

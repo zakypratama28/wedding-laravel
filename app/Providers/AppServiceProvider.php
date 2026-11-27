@@ -28,13 +28,10 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(20)->by($request->ip()),
         ]);
 
-        RateLimiter::for('register', fn (Request $request) =>
-            Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('register', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
 
-        RateLimiter::for('rsvp', fn (Request $request) =>
-            Limit::perMinute(10)->by($request->ip().'|'.$request->route('code')));
+        RateLimiter::for('rsvp', fn (Request $request) => Limit::perMinute(10)->by($request->ip().'|'.$request->route('code')));
 
-        RateLimiter::for('wish', fn (Request $request) =>
-            Limit::perMinute(10)->by($request->ip().'|'.$request->route('code')));
+        RateLimiter::for('wish', fn (Request $request) => Limit::perMinute(10)->by($request->ip().'|'.$request->route('code')));
     }
 }

@@ -17,14 +17,15 @@ class AIController extends Controller
     public function playground()
     {
         $defaultModel = config('ai.default_model', 'ag/gemini-3-flash');
-        $models       = $this->ai->models();
+        $models = $this->ai->models();
+
         return view('admin.ai.playground', compact('defaultModel', 'models'));
     }
 
     public function chat(Request $request)
     {
         $request->validate([
-            'model'   => 'required|string',
+            'model' => 'required|string',
             'message' => 'required|string',
         ]);
 

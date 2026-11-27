@@ -22,21 +22,21 @@ class SecurityRegressionTest extends TestCase
     private function invitation(User $owner, string $status = 'published'): WeddingInvitation
     {
         return WeddingInvitation::create([
-            'user_id'    => $owner->id,
+            'user_id' => $owner->id,
             'bride_name' => 'Bride',
             'groom_name' => 'Groom',
-            'status'     => $status,
+            'status' => $status,
         ]);
     }
 
     public function test_guest_update_is_scoped_to_its_invitation(): void
     {
         $attacker = $this->customer();
-        $victim   = $this->customer();
+        $victim = $this->customer();
 
-        $ownInvitation   = $this->invitation($attacker);
+        $ownInvitation = $this->invitation($attacker);
         $otherInvitation = $this->invitation($victim);
-        $otherGuest      = $otherInvitation->guests()->create(['name' => 'Tamu Korban']);
+        $otherGuest = $otherInvitation->guests()->create(['name' => 'Tamu Korban']);
 
         $this->actingAs($attacker)
             ->put(route('dashboard.guests.update', [$ownInvitation, $otherGuest]), [
@@ -45,7 +45,7 @@ class SecurityRegressionTest extends TestCase
             ->assertNotFound();
 
         $this->assertDatabaseHas('guests', [
-            'id'   => $otherGuest->id,
+            'id' => $otherGuest->id,
             'name' => 'Tamu Korban',
         ]);
     }
@@ -83,19 +83,19 @@ class SecurityRegressionTest extends TestCase
     public function test_rsvp_is_throttled_after_ten_attempts(): void
     {
         $invitation = $this->invitation($this->customer());
-        $url        = route('invitation.rsvp', $invitation->invitation_code);
+        $url = route('invitation.rsvp', $invitation->invitation_code);
 
         for ($i = 0; $i < 10; $i++) {
             $this->post($url, [
-                'name'        => 'Tamu '.$i,
-                'phone'       => '0812000000'.$i,
+                'name' => 'Tamu '.$i,
+                'phone' => '0812000000'.$i,
                 'rsvp_status' => 'attending',
             ])->assertStatus(302);
         }
 
         $this->post($url, [
-            'name'        => 'Tamu Spam',
-            'phone'       => '081299999999',
+            'name' => 'Tamu Spam',
+            'phone' => '081299999999',
             'rsvp_status' => 'attending',
         ])->assertStatus(429);
     }

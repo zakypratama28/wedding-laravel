@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
-use App\Models\WeddingInvitation;
 use App\Models\InvitationTheme;
+use App\Models\WeddingInvitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -15,54 +15,56 @@ class InvitationController extends Controller
     {
         $invitations = WeddingInvitation::where('user_id', Auth::id())
             ->with('theme')->latest()->paginate(10);
+
         return view('dashboard.invitations.index', compact('invitations'));
     }
 
     public function create()
     {
         $themes = InvitationTheme::active()->orderBy('name')->get();
+
         return view('dashboard.invitations.create', compact('themes'));
     }
 
     public function store(Request $request)
     {
         $data = $request->validate([
-            'bride_name'          => 'required|string|max:100',
-            'groom_name'          => 'required|string|max:100',
-            'bride_father'        => 'nullable|string|max:100',
-            'bride_mother'        => 'nullable|string|max:100',
-            'groom_father'        => 'nullable|string|max:100',
-            'groom_mother'        => 'nullable|string|max:100',
-            'wedding_date'        => 'nullable|date',
-            'wedding_time'        => 'nullable',
-            'akad_date'           => 'nullable|date',
-            'akad_time'           => 'nullable',
-            'venue_name'          => 'nullable|string|max:255',
-            'venue_address'       => 'nullable|string',
-            'venue_map_link'      => 'nullable|url|max:500',
-            'reception_venue'     => 'nullable|string|max:255',
-            'reception_address'   => 'nullable|string',
-            'love_story'          => 'nullable|string',
-            'bank_name'           => 'nullable|string|max:100',
+            'bride_name' => 'required|string|max:100',
+            'groom_name' => 'required|string|max:100',
+            'bride_father' => 'nullable|string|max:100',
+            'bride_mother' => 'nullable|string|max:100',
+            'groom_father' => 'nullable|string|max:100',
+            'groom_mother' => 'nullable|string|max:100',
+            'wedding_date' => 'nullable|date',
+            'wedding_time' => 'nullable',
+            'akad_date' => 'nullable|date',
+            'akad_time' => 'nullable',
+            'venue_name' => 'nullable|string|max:255',
+            'venue_address' => 'nullable|string',
+            'venue_map_link' => 'nullable|url|max:500',
+            'reception_venue' => 'nullable|string|max:255',
+            'reception_address' => 'nullable|string',
+            'love_story' => 'nullable|string',
+            'bank_name' => 'nullable|string|max:100',
             'bank_account_number' => 'nullable|string|max:100',
-            'bank_account_name'   => 'nullable|string|max:100',
-            'custom_music'        => 'nullable|string|max:500',
-            'theme_id'            => 'nullable|exists:invitation_themes,id',
-            'bride_photo'         => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'groom_photo'         => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'cover_photo'         => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'gallery_photos.*'    => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'milestones'          => 'nullable|array',
-            'milestones.*.photo'  => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'bank_account_name' => 'nullable|string|max:100',
+            'custom_music' => 'nullable|string|max:500',
+            'theme_id' => 'nullable|exists:invitation_themes,id',
+            'bride_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'groom_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'cover_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'gallery_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'milestones' => 'nullable|array',
+            'milestones.*.photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
             'love_story_milestones' => 'nullable',
-            'milestone_photos.*'  => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'milestone_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ], [
             'bride_name.required' => 'Nama mempelai wanita wajib diisi.',
             'groom_name.required' => 'Nama mempelai pria wajib diisi.',
         ]);
 
         $data['user_id'] = Auth::id();
-        $data['status']  = 'draft';
+        $data['status'] = 'draft';
 
         // Process milestones (support native array milestones or JSON love_story_milestones)
         $milestones = [];
@@ -72,12 +74,12 @@ class InvitationController extends Controller
                 if ($request->hasFile("milestones.{$idx}.photo")) {
                     $photoPath = $request->file("milestones.{$idx}.photo")->store('invitations/milestones', 'public');
                 }
-                if (!empty($m['title']) || !empty($m['date']) || !empty($m['description']) || !empty($photoPath)) {
+                if (! empty($m['title']) || ! empty($m['date']) || ! empty($m['description']) || ! empty($photoPath)) {
                     $milestones[] = [
-                        'title'       => $m['title'] ?? '',
-                        'date'        => $m['date'] ?? '',
+                        'title' => $m['title'] ?? '',
+                        'date' => $m['date'] ?? '',
                         'description' => $m['description'] ?? '',
-                        'photo'       => $photoPath,
+                        'photo' => $photoPath,
                     ];
                 }
             }
@@ -89,18 +91,18 @@ class InvitationController extends Controller
                     if ($request->hasFile("milestone_photos.{$idx}")) {
                         $photoPath = $request->file("milestone_photos.{$idx}")->store('invitations/milestones', 'public');
                     }
-                    if (!empty($item['title']) || !empty($item['date']) || !empty($item['description']) || !empty($photoPath)) {
+                    if (! empty($item['title']) || ! empty($item['date']) || ! empty($item['description']) || ! empty($photoPath)) {
                         $milestones[] = [
-                            'title'       => $item['title'] ?? '',
-                            'date'        => $item['date'] ?? '',
+                            'title' => $item['title'] ?? '',
+                            'date' => $item['date'] ?? '',
                             'description' => $item['description'] ?? '',
-                            'photo'       => $photoPath,
+                            'photo' => $photoPath,
                         ];
                     }
                 }
             }
         }
-        $data['love_story_milestones'] = !empty($milestones) ? $milestones : null;
+        $data['love_story_milestones'] = ! empty($milestones) ? $milestones : null;
         unset($data['milestones'], $data['milestone_photos']);
 
         if ($request->hasFile('bride_photo')) {
@@ -130,6 +132,7 @@ class InvitationController extends Controller
     {
         abort_if($invitation->user_id !== Auth::id(), 403);
         $themes = InvitationTheme::active()->orderBy('name')->get();
+
         return view('dashboard.invitations.edit', compact('invitation', 'themes'));
     }
 
@@ -138,36 +141,36 @@ class InvitationController extends Controller
         abort_if($invitation->user_id !== Auth::id(), 403);
 
         $data = $request->validate([
-            'bride_name'          => 'required|string|max:100',
-            'groom_name'          => 'required|string|max:100',
-            'bride_father'        => 'nullable|string|max:100',
-            'bride_mother'        => 'nullable|string|max:100',
-            'groom_father'        => 'nullable|string|max:100',
-            'groom_mother'        => 'nullable|string|max:100',
-            'wedding_date'        => 'nullable|date',
-            'wedding_time'        => 'nullable',
-            'akad_date'           => 'nullable|date',
-            'akad_time'           => 'nullable',
-            'venue_name'          => 'nullable|string|max:255',
-            'venue_address'       => 'nullable|string',
-            'venue_map_link'      => 'nullable|url|max:500',
-            'reception_venue'     => 'nullable|string|max:255',
-            'reception_address'   => 'nullable|string',
-            'love_story'          => 'nullable|string',
-            'bank_name'           => 'nullable|string|max:100',
+            'bride_name' => 'required|string|max:100',
+            'groom_name' => 'required|string|max:100',
+            'bride_father' => 'nullable|string|max:100',
+            'bride_mother' => 'nullable|string|max:100',
+            'groom_father' => 'nullable|string|max:100',
+            'groom_mother' => 'nullable|string|max:100',
+            'wedding_date' => 'nullable|date',
+            'wedding_time' => 'nullable',
+            'akad_date' => 'nullable|date',
+            'akad_time' => 'nullable',
+            'venue_name' => 'nullable|string|max:255',
+            'venue_address' => 'nullable|string',
+            'venue_map_link' => 'nullable|url|max:500',
+            'reception_venue' => 'nullable|string|max:255',
+            'reception_address' => 'nullable|string',
+            'love_story' => 'nullable|string',
+            'bank_name' => 'nullable|string|max:100',
             'bank_account_number' => 'nullable|string|max:100',
-            'bank_account_name'   => 'nullable|string|max:100',
-            'custom_music'        => 'nullable|string|max:500',
-            'theme_id'            => 'nullable|exists:invitation_themes,id',
-            'status'              => 'in:draft,published',
-            'bride_photo'         => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'groom_photo'         => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'cover_photo'         => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'gallery_photos.*'    => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'milestones'          => 'nullable|array',
-            'milestones.*.photo'  => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'bank_account_name' => 'nullable|string|max:100',
+            'custom_music' => 'nullable|string|max:500',
+            'theme_id' => 'nullable|exists:invitation_themes,id',
+            'status' => 'in:draft,published',
+            'bride_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'groom_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'cover_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'gallery_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'milestones' => 'nullable|array',
+            'milestones.*.photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
             'love_story_milestones' => 'nullable',
-            'milestone_photos.*'  => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'milestone_photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
 
         // Process milestones (support native array milestones or JSON love_story_milestones)
@@ -178,12 +181,12 @@ class InvitationController extends Controller
                 if ($request->hasFile("milestones.{$idx}.photo")) {
                     $photoPath = $request->file("milestones.{$idx}.photo")->store('invitations/milestones', 'public');
                 }
-                if (!empty($m['title']) || !empty($m['date']) || !empty($m['description']) || !empty($photoPath)) {
+                if (! empty($m['title']) || ! empty($m['date']) || ! empty($m['description']) || ! empty($photoPath)) {
                     $milestones[] = [
-                        'title'       => $m['title'] ?? '',
-                        'date'        => $m['date'] ?? '',
+                        'title' => $m['title'] ?? '',
+                        'date' => $m['date'] ?? '',
                         'description' => $m['description'] ?? '',
-                        'photo'       => $photoPath,
+                        'photo' => $photoPath,
                     ];
                 }
             }
@@ -195,18 +198,18 @@ class InvitationController extends Controller
                     if ($request->hasFile("milestone_photos.{$idx}")) {
                         $photoPath = $request->file("milestone_photos.{$idx}")->store('invitations/milestones', 'public');
                     }
-                    if (!empty($item['title']) || !empty($item['date']) || !empty($item['description']) || !empty($photoPath)) {
+                    if (! empty($item['title']) || ! empty($item['date']) || ! empty($item['description']) || ! empty($photoPath)) {
                         $milestones[] = [
-                            'title'       => $item['title'] ?? '',
-                            'date'        => $item['date'] ?? '',
+                            'title' => $item['title'] ?? '',
+                            'date' => $item['date'] ?? '',
                             'description' => $item['description'] ?? '',
-                            'photo'       => $photoPath,
+                            'photo' => $photoPath,
                         ];
                     }
                 }
             }
         }
-        $data['love_story_milestones'] = !empty($milestones) ? $milestones : null;
+        $data['love_story_milestones'] = ! empty($milestones) ? $milestones : null;
         unset($data['milestones'], $data['milestone_photos']);
 
         $oldFiles = [];
@@ -253,6 +256,7 @@ class InvitationController extends Controller
     {
         abort_if($invitation->user_id !== Auth::id(), 403);
         $invitation->delete();
+
         return redirect()->route('dashboard.invitations.index')
             ->with('success', 'Undangan berhasil dihapus.');
     }

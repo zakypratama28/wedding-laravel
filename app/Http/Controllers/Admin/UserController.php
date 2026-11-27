@@ -19,20 +19,20 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => 'required|email|unique:users,email',
-            'phone'    => 'nullable|string|max:20',
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|unique:users,email',
+            'phone' => 'nullable|string|max:20',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        $customerRole = \App\Models\Role::where('name', 'customer')->first();
-        \App\Models\User::create([
-            'name'              => $data['name'],
-            'email'             => $data['email'],
-            'phone'             => $data['phone'] ?? null,
-            'password'          => \Illuminate\Support\Facades\Hash::make($data['password']),
-            'role_id'           => $customerRole?->id,
-            'is_active'         => true,
+        $customerRole = Role::where('name', 'customer')->first();
+        User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'] ?? null,
+            'password' => Hash::make($data['password']),
+            'role_id' => $customerRole?->id,
+            'is_active' => true,
             'email_verified_at' => now(),
         ]);
 
@@ -42,9 +42,8 @@ class UserController extends Controller
     public function index(Request $request)
     {
         $search = $request->get('search');
-        $users  = User::customers()->with('role')
-            ->when($search, fn($q) => $q->where(fn($q2) =>
-                $q2->where('name','like',"%$search%")->orWhere('email','like',"%$search%")
+        $users = User::customers()->with('role')
+            ->when($search, fn ($q) => $q->where(fn ($q2) => $q2->where('name', 'like', "%$search%")->orWhere('email', 'like', "%$search%")
             ))
             ->withCount('invitations')
             ->latest()->paginate(15)->withQueryString();
@@ -54,25 +53,27 @@ class UserController extends Controller
 
     public function show(User $user)
     {
-        $user->load(['role','invitations.theme']);
+        $user->load(['role', 'invitations.theme']);
+
         return view('admin.users.show', compact('user'));
     }
 
     public function edit(User $user)
     {
         $roles = Role::orderBy('name')->get();
+
         return view('admin.users.edit', compact('user', 'roles'));
     }
 
     public function update(Request $request, User $user)
     {
         $data = $request->validate([
-            'name'      => 'required|string|max:100',
-            'email'     => "required|email|unique:users,email,{$user->id}",
-            'phone'     => 'nullable|string|max:20',
-            'role_id'   => 'required|exists:roles,id',
+            'name' => 'required|string|max:100',
+            'email' => "required|email|unique:users,email,{$user->id}",
+            'phone' => 'nullable|string|max:20',
+            'role_id' => 'required|exists:roles,id',
             'is_active' => 'boolean',
-            'password'  => ['nullable', 'confirmed', Password::min(8)],
+            'password' => ['nullable', 'confirmed', Password::min(8)],
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
@@ -88,6 +89,7 @@ class UserController extends Controller
         }
 
         $user->update($data);
+
         return redirect()->route('admin.users.index')->with('success', 'User berhasil diperbarui.');
     }
 
@@ -98,6 +100,7 @@ class UserController extends Controller
         }
         $user->invitations()->get()->each(fn ($invitation) => $invitation->deleteUploadedFiles());
         $user->delete();
+
         return redirect()->route('admin.users.index')->with('success', 'User berhasil dihapus.');
     }
 }

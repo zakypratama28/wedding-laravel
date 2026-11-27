@@ -24,7 +24,7 @@ class ManagementRegressionTest extends TestCase
     private function invitation(User $owner): WeddingInvitation
     {
         return WeddingInvitation::create([
-            'user_id'    => $owner->id,
+            'user_id' => $owner->id,
             'bride_name' => 'Bride',
             'groom_name' => 'Groom',
         ]);
@@ -33,8 +33,8 @@ class ManagementRegressionTest extends TestCase
     public function test_admin_can_update_role_status_and_password(): void
     {
         $adminRole = Role::create(['name' => 'admin']);
-        $customer  = $this->customer();
-        $admin     = User::factory()->create(['role_id' => $adminRole->id]);
+        $customer = $this->customer();
+        $admin = User::factory()->create(['role_id' => $adminRole->id]);
 
         $this->actingAs($admin)
             ->get(route('admin.users.edit', $customer))
@@ -42,12 +42,12 @@ class ManagementRegressionTest extends TestCase
 
         $this->actingAs($admin)
             ->put(route('admin.users.update', $customer), [
-                'name'                  => 'Nama Baru',
-                'email'                 => $customer->email,
-                'phone'                 => '081234567890',
-                'role_id'               => $customer->role_id,
-                'is_active'             => 0,
-                'password'              => 'password-baru',
+                'name' => 'Nama Baru',
+                'email' => $customer->email,
+                'phone' => '081234567890',
+                'role_id' => $customer->role_id,
+                'is_active' => 0,
+                'password' => 'password-baru',
                 'password_confirmation' => 'password-baru',
             ])
             ->assertRedirect(route('admin.users.index'));
@@ -62,10 +62,10 @@ class ManagementRegressionTest extends TestCase
     public function test_admin_theme_pages_render(): void
     {
         $adminRole = Role::create(['name' => 'admin']);
-        $admin     = User::factory()->create(['role_id' => $adminRole->id]);
-        $theme     = InvitationTheme::create([
-            'name'     => 'Tema Uji',
-            'slug'     => 'tema-uji',
+        $admin = User::factory()->create(['role_id' => $adminRole->id]);
+        $theme = InvitationTheme::create([
+            'name' => 'Tema Uji',
+            'slug' => 'tema-uji',
             'category' => 'elegant',
         ]);
 
@@ -77,22 +77,22 @@ class ManagementRegressionTest extends TestCase
     {
         $owner = $this->customer();
         $theme = InvitationTheme::create([
-            'name'          => 'Tema Rustic',
-            'slug'          => 'tema-rustic',
-            'category'      => 'rustic',
+            'name' => 'Tema Rustic',
+            'slug' => 'tema-rustic',
+            'category' => 'rustic',
             'template_file' => 'rustic-garden',
         ]);
 
         $invitation = WeddingInvitation::create([
-            'user_id'       => $owner->id,
-            'theme_id'      => $theme->id,
-            'bride_name'    => 'Bride',
-            'groom_name'    => 'Groom',
-            'wedding_date'  => now()->addMonth(),
-            'wedding_time'  => '10:00',
-            'venue_name'    => 'Venue',
+            'user_id' => $owner->id,
+            'theme_id' => $theme->id,
+            'bride_name' => 'Bride',
+            'groom_name' => 'Groom',
+            'wedding_date' => now()->addMonth(),
+            'wedding_time' => '10:00',
+            'venue_name' => 'Venue',
             'venue_address' => 'Alamat',
-            'status'        => 'published',
+            'status' => 'published',
         ]);
 
         $this->get(route('invitation.show', $invitation->invitation_code))
@@ -102,19 +102,19 @@ class ManagementRegressionTest extends TestCase
 
     public function test_guest_attending_count_is_updated(): void
     {
-        $owner      = $this->customer();
+        $owner = $this->customer();
         $invitation = $this->invitation($owner);
-        $guest      = $invitation->guests()->create(['name' => 'Tamu', 'attending_count' => 1]);
+        $guest = $invitation->guests()->create(['name' => 'Tamu', 'attending_count' => 1]);
 
         $this->actingAs($owner)
             ->put(route('dashboard.guests.update', [$invitation, $guest]), [
-                'name'            => 'Tamu',
+                'name' => 'Tamu',
                 'attending_count' => 4,
             ])
             ->assertRedirect(route('dashboard.guests.index', $invitation));
 
         $this->assertDatabaseHas('guests', [
-            'id'              => $guest->id,
+            'id' => $guest->id,
             'attending_count' => 4,
         ]);
     }

@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Dashboard;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +13,7 @@ class ProfileController extends Controller
     public function edit()
     {
         $user = Auth::user();
+
         return view('dashboard.profile', compact('user'));
     }
 
@@ -18,16 +21,16 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
         $data = $request->validate([
-            'name'  => 'required|string|max:100',
+            'name' => 'required|string|max:100',
             'phone' => 'nullable|string|max:20',
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'email' => 'required|email|unique:users,email,'.$user->id,
             'password' => ['nullable', 'confirmed', Password::min(8)],
         ]);
 
-        $user->name  = $data['name'];
+        $user->name = $data['name'];
         $user->phone = $data['phone'] ?? null;
         $user->email = $data['email'];
-        if (!empty($data['password'])) {
+        if (! empty($data['password'])) {
             $user->password = Hash::make($data['password']);
         }
         $user->save();

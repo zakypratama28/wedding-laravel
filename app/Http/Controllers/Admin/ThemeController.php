@@ -13,6 +13,7 @@ class ThemeController extends Controller
     public function index()
     {
         $themes = InvitationTheme::withCount('invitations')->orderBy('name')->paginate(15);
+
         return view('admin.themes.index', compact('themes'));
     }
 
@@ -24,23 +25,24 @@ class ThemeController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'name'        => 'required|string|max:100|unique:invitation_themes,name',
+            'name' => 'required|string|max:100|unique:invitation_themes,name',
             'description' => 'nullable|string',
-            'category'    => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
+            'category' => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
             'template_file' => ['required', Rule::in(InvitationTheme::availableTemplates())],
-            'is_premium'  => 'boolean',
-            'is_active'   => 'boolean',
-            'price'       => 'nullable|numeric|min:0',
-            'thumbnail'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'is_premium' => 'boolean',
+            'is_active' => 'boolean',
+            'price' => 'nullable|numeric|min:0',
+            'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        $data['slug']       = Str::slug($data['name']);
-        $data['price']      = $data['price'] ?? 0;
+        $data['slug'] = Str::slug($data['name']);
+        $data['price'] = $data['price'] ?? 0;
         $data['is_premium'] = $request->boolean('is_premium');
-        $data['is_active']  = $request->boolean('is_active');
-        $data['thumbnail']  = $this->storeThumbnail($request, $data['slug']);
+        $data['is_active'] = $request->boolean('is_active');
+        $data['thumbnail'] = $this->storeThumbnail($request, $data['slug']);
 
         InvitationTheme::create($data);
+
         return redirect()->route('admin.themes.index')->with('success', 'Tema berhasil ditambahkan!');
     }
 
@@ -52,25 +54,26 @@ class ThemeController extends Controller
     public function update(Request $request, InvitationTheme $theme)
     {
         $data = $request->validate([
-            'name'        => "required|string|max:100|unique:invitation_themes,name,{$theme->id}",
+            'name' => "required|string|max:100|unique:invitation_themes,name,{$theme->id}",
             'description' => 'nullable|string',
-            'category'    => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
+            'category' => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
             'template_file' => ['required', Rule::in(InvitationTheme::availableTemplates())],
-            'is_premium'  => 'boolean',
-            'is_active'   => 'boolean',
-            'price'       => 'nullable|numeric|min:0',
-            'thumbnail'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'is_premium' => 'boolean',
+            'is_active' => 'boolean',
+            'price' => 'nullable|numeric|min:0',
+            'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
-        $data['price']      = $data['price'] ?? 0;
+        $data['price'] = $data['price'] ?? 0;
         $data['is_premium'] = $request->boolean('is_premium');
-        $data['is_active']  = $request->boolean('is_active');
+        $data['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('thumbnail')) {
             $data['thumbnail'] = $this->storeThumbnail($request, $theme->slug);
         }
 
         $theme->update($data);
+
         return redirect()->route('admin.themes.index')->with('success', 'Tema berhasil diperbarui!');
     }
 
@@ -80,6 +83,7 @@ class ThemeController extends Controller
             return back()->with('error', 'Tema sedang digunakan, tidak dapat dihapus.');
         }
         $theme->delete();
+
         return redirect()->route('admin.themes.index')->with('success', 'Tema berhasil dihapus.');
     }
 

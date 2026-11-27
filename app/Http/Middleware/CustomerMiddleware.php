@@ -10,12 +10,13 @@ class CustomerMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check()) {
+        if (! auth()->check()) {
             return redirect()->route('login');
         }
         if (auth()->user()->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
+
         return $next($request);
     }
 }

@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\InvitationTheme;
 use App\Models\Role;
 use App\Models\User;
-use App\Models\InvitationTheme;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,18 +13,18 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ── Roles ──────────────────────────────────────────
-        $admin    = Role::firstOrCreate(['name' => 'admin'], ['description' => 'Administrator with full access']);
+        $admin = Role::firstOrCreate(['name' => 'admin'], ['description' => 'Administrator with full access']);
         $customer = Role::firstOrCreate(['name' => 'customer'], ['description' => 'Regular customer']);
 
         // ── Admin User ─────────────────────────────────────
         User::firstOrCreate(
             ['email' => 'admin@wedding.com'],
             [
-                'name'              => 'Administrator',
-                'password'          => Hash::make('admin123'),
-                'phone'             => '081234567890',
-                'role_id'           => $admin->id,
-                'is_active'         => true,
+                'name' => 'Administrator',
+                'password' => Hash::make('admin123'),
+                'phone' => '081234567890',
+                'role_id' => $admin->id,
+                'is_active' => true,
                 'email_verified_at' => now(),
             ]
         );
@@ -32,76 +32,76 @@ class DatabaseSeeder extends Seeder
         // ── Themes ─────────────────────────────────────────
         $themes = [
             [
-                'name'        => 'Elegant Gold',
-                'slug'        => 'elegant-gold',
-                'category'    => 'elegant',
+                'name' => 'Elegant Gold',
+                'slug' => 'elegant-gold',
+                'category' => 'elegant',
                 'description' => 'Desain mewah bernuansa emas dengan tipografi kaligrafi klasik, animasi halus, dan ornamen eksklusif.',
-                'is_premium'  => false,
-                'price'       => 0,
-                'thumbnail'   => 'themes/elegant-gold.jpg',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/elegant-gold.jpg',
             ],
             [
-                'name'        => 'Timeless Snapshot',
-                'slug'        => 'timeless-snapshot',
-                'category'    => 'modern',
+                'name' => 'Timeless Snapshot',
+                'slug' => 'timeless-snapshot',
+                'category' => 'modern',
                 'description' => 'Tema modern photo-centric ala Wevitation dengan tampilan galeri estetik, cover fullscreen romantis, dan layout minimalis.',
-                'is_premium'  => false,
-                'price'       => 0,
-                'thumbnail'   => 'themes/timeless-snapshot.jpg',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/timeless-snapshot.jpg',
             ],
             [
-                'name'        => 'Basic Bugis (Adat Bugis)',
-                'slug'        => 'basic-bugis',
-                'category'    => 'traditional',
+                'name' => 'Basic Bugis (Adat Bugis)',
+                'slug' => 'basic-bugis',
+                'category' => 'traditional',
                 'description' => 'Tema adat Bugis Makassar terinspirasi our-wedding.link dengan ornamen khas etnik Sulawesi, corak emas marun, dan nuansa sakral.',
-                'is_premium'  => true,
-                'price'       => 149000,
-                'thumbnail'   => 'themes/basic-bugis.jpg',
+                'is_premium' => true,
+                'price' => 149000,
+                'thumbnail' => 'themes/basic-bugis.jpg',
             ],
             [
-                'name'        => 'Javanese Heritage',
-                'slug'        => 'traditional-javanese',
-                'category'    => 'traditional',
+                'name' => 'Javanese Heritage',
+                'slug' => 'traditional-javanese',
+                'category' => 'traditional',
                 'description' => 'Tema pernikahan adat Jawa klasik berpadu motif ukiran batik dan tembang gending lembut yang anggun.',
-                'is_premium'  => true,
-                'price'       => 149000,
-                'thumbnail'   => 'themes/traditional-javanese.jpg',
+                'is_premium' => true,
+                'price' => 149000,
+                'thumbnail' => 'themes/traditional-javanese.jpg',
             ],
             [
-                'name'        => 'Floral Romance',
-                'slug'        => 'floral-romance',
-                'category'    => 'floral',
+                'name' => 'Floral Romance',
+                'slug' => 'floral-romance',
+                'category' => 'floral',
                 'description' => 'Nuansa bunga pastel romantis ala linkundangan dengan ornamen dedaunan watercolor yang anggun dan menyegarkan.',
-                'is_premium'  => false,
-                'price'       => 0,
-                'thumbnail'   => 'themes/floral-romance.jpg',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/floral-romance.jpg',
             ],
             [
-                'name'        => 'Minimalist White',
-                'slug'        => 'minimalist-white',
-                'category'    => 'minimalist',
+                'name' => 'Minimalist White',
+                'slug' => 'minimalist-white',
+                'category' => 'minimalist',
                 'description' => 'Desain bersih, tipografi modern kontemporer yang elegan untuk Anda yang menyukai gaya sederhana nan menawan.',
-                'is_premium'  => false,
-                'price'       => 0,
-                'thumbnail'   => 'themes/minimalist-white.jpg',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/minimalist-white.jpg',
             ],
             [
-                'name'        => 'Rustic Garden',
-                'slug'        => 'rustic-garden',
-                'category'    => 'rustic',
+                'name' => 'Rustic Garden',
+                'slug' => 'rustic-garden',
+                'category' => 'rustic',
                 'description' => 'Kehangatan nuansa kayu alam, daun eucalyptus, dan sentuhan vintage pedesaan yang menenangkan.',
-                'is_premium'  => false,
-                'price'       => 0,
-                'thumbnail'   => 'themes/rustic-garden.jpg',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/rustic-garden.jpg',
             ],
             [
-                'name'        => 'Islamic Royal Gold',
-                'slug'        => 'islamic-gold',
-                'category'    => 'islamic',
+                'name' => 'Islamic Royal Gold',
+                'slug' => 'islamic-gold',
+                'category' => 'islamic',
                 'description' => 'Desain islami mewah bernuansa royal gold terinspirasi IndoInvite, dilengkapi ayat suci Al-Quran dan ornamen kubah masjid.',
-                'is_premium'  => true,
-                'price'       => 149000,
-                'thumbnail'   => 'themes/islamic-gold.jpg',
+                'is_premium' => true,
+                'price' => 149000,
+                'thumbnail' => 'themes/islamic-gold.jpg',
             ],
         ];
 
@@ -109,7 +109,7 @@ class DatabaseSeeder extends Seeder
             InvitationTheme::updateOrCreate(
                 ['slug' => $theme['slug']],
                 array_merge($theme, [
-                    'is_active'     => true,
+                    'is_active' => true,
                     'template_file' => $theme['template_file'] ?? $theme['slug'],
                 ])
             );

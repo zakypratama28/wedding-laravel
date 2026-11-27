@@ -16,10 +16,10 @@ class Guest extends Model
     protected function casts(): array
     {
         return [
-            'invitation_sent'    => 'boolean',
+            'invitation_sent' => 'boolean',
             'invitation_sent_at' => 'datetime',
-            'responded_at'       => 'datetime',
-            'attending_count'    => 'integer',
+            'responded_at' => 'datetime',
+            'attending_count' => 'integer',
         ];
     }
 
@@ -28,27 +28,38 @@ class Guest extends Model
         return $this->belongsTo(WeddingInvitation::class, 'invitation_id');
     }
 
-    public function scopeAttending($query)    { return $query->where('rsvp_status', 'attending'); }
-    public function scopePending($query)      { return $query->where('rsvp_status', 'pending'); }
-    public function scopeNotAttending($query) { return $query->where('rsvp_status', 'not_attending'); }
+    public function scopeAttending($query)
+    {
+        return $query->where('rsvp_status', 'attending');
+    }
+
+    public function scopePending($query)
+    {
+        return $query->where('rsvp_status', 'pending');
+    }
+
+    public function scopeNotAttending($query)
+    {
+        return $query->where('rsvp_status', 'not_attending');
+    }
 
     public function getRsvpLabelAttribute(): string
     {
-        return match($this->rsvp_status) {
-            'attending'     => 'Hadir',
+        return match ($this->rsvp_status) {
+            'attending' => 'Hadir',
             'not_attending' => 'Tidak Hadir',
-            'maybe'         => 'Mungkin',
-            default         => 'Menunggu',
+            'maybe' => 'Mungkin',
+            default => 'Menunggu',
         };
     }
 
     public function getRsvpBadgeAttribute(): string
     {
-        return match($this->rsvp_status) {
-            'attending'     => 'success',
+        return match ($this->rsvp_status) {
+            'attending' => 'success',
             'not_attending' => 'danger',
-            'maybe'         => 'warning',
-            default         => 'secondary',
+            'maybe' => 'warning',
+            default => 'secondary',
         };
     }
 
@@ -56,8 +67,9 @@ class Guest extends Model
     {
         $phone = preg_replace('/[^0-9]/', '', $this->phone ?? '');
         if (str_starts_with($phone, '0')) {
-            $phone = '62' . substr($phone, 1);
+            $phone = '62'.substr($phone, 1);
         }
-        return 'https://wa.me/' . $phone;
+
+        return 'https://wa.me/'.$phone;
     }
 }

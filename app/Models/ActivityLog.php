@@ -17,11 +17,11 @@ class ActivityLog extends Model
     public static function record(int $userId, string $action, string $description = ''): void
     {
         static::create([
-            'user_id'     => $userId,
-            'action'      => $action,
+            'user_id' => $userId,
+            'action' => $action,
             'description' => $description,
-            'ip_address'  => request()->ip(),
-            'user_agent'  => request()->userAgent(),
+            'ip_address' => request()->ip(),
+            'user_agent' => request()->userAgent(),
         ]);
     }
 }

@@ -8,13 +8,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class InvitationTheme extends Model
 {
     public const CATEGORIES = [
-        'elegant'     => 'Elegan',
-        'minimalist'  => 'Minimalis',
-        'modern'      => 'Modern',
-        'rustic'      => 'Rustic',
+        'elegant' => 'Elegan',
+        'minimalist' => 'Minimalis',
+        'modern' => 'Modern',
+        'rustic' => 'Rustic',
         'traditional' => 'Adat / Tradisional',
-        'floral'      => 'Floral',
-        'islamic'     => 'Islami',
+        'floral' => 'Floral',
+        'islamic' => 'Islami',
     ];
 
     protected $fillable = [
@@ -26,8 +26,8 @@ class InvitationTheme extends Model
     {
         return [
             'is_premium' => 'boolean',
-            'is_active'  => 'boolean',
-            'price'      => 'decimal:2',
+            'is_active' => 'boolean',
+            'price' => 'decimal:2',
         ];
     }
 
@@ -36,9 +36,20 @@ class InvitationTheme extends Model
         return $this->hasMany(WeddingInvitation::class, 'theme_id');
     }
 
-    public function scopeActive($query) { return $query->where('is_active', true); }
-    public function scopeFree($query)   { return $query->where('is_premium', false); }
-    public function scopePremium($query){ return $query->where('is_premium', true); }
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function scopeFree($query)
+    {
+        return $query->where('is_premium', false);
+    }
+
+    public function scopePremium($query)
+    {
+        return $query->where('is_premium', true);
+    }
 
     public static function availableTemplates(): array
     {

@@ -14,17 +14,17 @@ class RsvpController extends Controller
     {
         $invitations = WeddingInvitation::where('user_id', Auth::id())->get();
         $invitationId = request('invitation_id', $invitations->first()?->id);
-        $invitation  = $invitations->find($invitationId);
+        $invitation = $invitations->find($invitationId);
 
         $guests = $invitation
             ? $invitation->guests()->latest()->paginate(20)
             : collect();
 
         $stats = $invitation ? [
-            'total'        => $invitation->guests()->count(),
-            'attending'    => $invitation->guests()->attending()->count(),
-            'not_attending'=> $invitation->guests()->notAttending()->count(),
-            'pending'      => $invitation->guests()->pending()->count(),
+            'total' => $invitation->guests()->count(),
+            'attending' => $invitation->guests()->attending()->count(),
+            'not_attending' => $invitation->guests()->notAttending()->count(),
+            'pending' => $invitation->guests()->pending()->count(),
         ] : [];
 
         return view('dashboard.rsvp.index', compact('invitations', 'invitation', 'guests', 'stats'));
@@ -36,14 +36,14 @@ class RsvpController extends Controller
         abort_if($invitation->user_id !== Auth::id(), 403);
 
         $data = $request->validate([
-            'rsvp_status'    => 'required|in:pending,attending,not_attending,maybe',
-            'attending_count'=> 'nullable|integer|min:0|max:20',
+            'rsvp_status' => 'required|in:pending,attending,not_attending,maybe',
+            'attending_count' => 'nullable|integer|min:0|max:20',
         ]);
 
         $guest->update([
-            'rsvp_status'    => $data['rsvp_status'],
-            'attending_count'=> $data['attending_count'] ?? $guest->attending_count,
-            'responded_at'   => now(),
+            'rsvp_status' => $data['rsvp_status'],
+            'attending_count' => $data['attending_count'] ?? $guest->attending_count,
+            'responded_at' => now(),
         ]);
 
         return redirect()->route('dashboard.rsvp.index', ['invitation_id' => $invitation->id])
