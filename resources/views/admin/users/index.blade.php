@@ -33,6 +33,7 @@
                     <td>
                         <div style="display:flex;gap:.5rem">
                             <a href="{{ route('admin.users.show', $user) }}" class="btn btn-sm btn-outline" title="Detail"><i class="fas fa-eye"></i></a>
+                            <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-outline" title="Edit"><i class="fas fa-edit"></i></a>
                             <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Hapus user ini?')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff"><i class="fas fa-trash"></i></button>

@@ -112,7 +112,7 @@ php artisan key:generate
 ```
 
 **F. Migrasi Database dan Seeding**
-Perintah ini akan membuat struktur tabel dan mengisi data awal (akun Admin, Customer dummy, dan Tema dummy).
+Perintah ini akan membuat struktur tabel dan mengisi data awal (akun Admin dan Tema dummy).
 ```bash
 php artisan migrate:fresh --seed
 ```
@@ -150,11 +150,10 @@ Gunakan kredensial berikut untuk menguji sistem (hasil dari *Database Seeder*):
 
 **Akses Admin Panel:**
 - Email: `admin@wedding.com`
-- Password: `password`
+- Password: `admin123`
 
 **Akses Customer Dashboard:**
-- Email: `customer@wedding.com`
-- Password: `password`
+Daftar melalui halaman `/register`, atau tambahkan akun customer dari Admin Panel.
 
 ---
 

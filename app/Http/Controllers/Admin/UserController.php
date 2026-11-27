@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -55,14 +58,34 @@ class UserController extends Controller
         return view('admin.users.show', compact('user'));
     }
 
+    public function edit(User $user)
+    {
+        $roles = Role::orderBy('name')->get();
+        return view('admin.users.edit', compact('user', 'roles'));
+    }
+
     public function update(Request $request, User $user)
     {
         $data = $request->validate([
             'name'      => 'required|string|max:100',
             'email'     => "required|email|unique:users,email,{$user->id}",
             'phone'     => 'nullable|string|max:20',
+            'role_id'   => 'required|exists:roles,id',
             'is_active' => 'boolean',
+            'password'  => ['nullable', 'confirmed', Password::min(8)],
         ]);
+
+        $data['is_active'] = $request->boolean('is_active');
+
+        if ($user->id === auth()->id() && (! $data['is_active'] || (int) $data['role_id'] !== (int) $user->role_id)) {
+            return back()->with('error', 'Role dan status akun sendiri tidak dapat diubah.')->withInput();
+        }
+
+        if (! empty($data['password'])) {
+            $data['password'] = Hash::make($data['password']);
+        } else {
+            unset($data['password']);
+        }
 
         $user->update($data);
         return redirect()->route('admin.users.index')->with('success', 'User berhasil diperbarui.');

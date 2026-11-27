@@ -49,10 +49,11 @@ class GuestController extends Controller
         abort_unless($guest->invitation_id === $invitation->id, 404);
 
         $data = $request->validate([
-            'name'    => 'required|string|max:100',
-            'email'   => 'nullable|email|max:100',
-            'phone'   => 'nullable|string|max:20',
-            'address' => 'nullable|string',
+            'name'            => 'required|string|max:100',
+            'email'           => 'nullable|email|max:100',
+            'phone'           => 'nullable|string|max:20',
+            'address'         => 'nullable|string',
+            'attending_count' => 'nullable|integer|min:1|max:20',
         ]);
 
         $guest->update($data);
