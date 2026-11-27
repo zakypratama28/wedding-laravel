@@ -19,7 +19,9 @@ class PublicController extends Controller
     public function templates()
     {
         $themes     = InvitationTheme::active()->orderBy('category')->get();
-        $categories = $themes->pluck('category')->unique()->sort()->values();
+        $categories = $themes->pluck('category')->unique()->sort()->mapWithKeys(
+            fn ($category) => [$category => InvitationTheme::categoryLabel($category)]
+        );
         return view('public.templates', compact('themes', 'categories'));
     }
 

@@ -181,9 +181,9 @@
     <div class="container">
         <div class="category-tabs">
             <a href="?category=all" class="category-tab {{ $activeCategory === 'all' ? 'active' : '' }}"><i class="fas fa-th-large"></i> Semua Tema</a>
-            @foreach($categories as $category)
+            @foreach($categories as $category => $label)
                 <a href="?category={{ $category }}" class="category-tab {{ $activeCategory === $category ? 'active' : '' }}">
-                    {{ ucfirst($category) }}
+                    {{ $label }}
                 </a>
             @endforeach
         </div>

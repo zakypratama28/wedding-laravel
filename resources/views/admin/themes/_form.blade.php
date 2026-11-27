@@ -11,10 +11,21 @@
 <div class="form-group">
     <label class="form-label">Kategori *</label>
     <select name="category" class="form-control" required>
-        @foreach(['elegant','minimalist','rustic','modern','traditional','floral'] as $cat)
-            <option value="{{ $cat }}" {{ old('category', $theme->category ?? '') === $cat ? 'selected' : '' }}>{{ ucfirst($cat) }}</option>
+        @foreach(\App\Models\InvitationTheme::CATEGORIES as $cat => $label)
+            <option value="{{ $cat }}" {{ old('category', $theme->category ?? '') === $cat ? 'selected' : '' }}>{{ $label }}</option>
         @endforeach
     </select>
+</div>
+<div class="form-group">
+    <label class="form-label">Thumbnail Tema</label>
+    @if(!empty($theme->thumbnail))
+        <div style="margin-bottom:.75rem">
+            <img src="{{ asset('assets/img/'.$theme->thumbnail) }}" alt="{{ $theme->name }}" style="width:140px;border-radius:8px">
+        </div>
+    @endif
+    <input type="file" name="thumbnail" class="form-control @error('thumbnail') error @enderror" accept="image/jpeg,image/png,image/webp">
+    <small style="color:var(--gray-500)">JPG/PNG/WebP, maks. 2 MB. Kosongkan bila tidak ingin mengganti.</small>
+    @error('thumbnail')<span class="form-text error">{{ $message }}</span>@enderror
 </div>
 <div class="form-group">
     <label class="form-label">Harga (Rp)</label>

@@ -7,6 +7,16 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class InvitationTheme extends Model
 {
+    public const CATEGORIES = [
+        'elegant'     => 'Elegan',
+        'minimalist'  => 'Minimalis',
+        'modern'      => 'Modern',
+        'rustic'      => 'Rustic',
+        'traditional' => 'Adat / Tradisional',
+        'floral'      => 'Floral',
+        'islamic'     => 'Islami',
+    ];
+
     protected $fillable = [
         'name', 'slug', 'description', 'thumbnail', 'template_file',
         'category', 'is_premium', 'is_active', 'price',
@@ -30,8 +40,13 @@ class InvitationTheme extends Model
     public function scopeFree($query)   { return $query->where('is_premium', false); }
     public function scopePremium($query){ return $query->where('is_premium', true); }
 
+    public static function categoryLabel(?string $category): string
+    {
+        return self::CATEGORIES[$category] ?? ucfirst((string) $category);
+    }
+
     public function getCategoryLabelAttribute(): string
     {
-        return ucfirst($this->category);
+        return self::categoryLabel($this->category);
     }
 }

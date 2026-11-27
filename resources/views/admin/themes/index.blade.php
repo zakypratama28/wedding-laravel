@@ -18,7 +18,7 @@
                         <div style="font-weight:600">{{ $theme->name }}</div>
                         <div style="font-size:.8rem;color:var(--gray-500)">{{ $theme->slug }}</div>
                     </td>
-                    <td><span class="badge badge-primary">{{ ucfirst($theme->category) }}</span></td>
+                    <td><span class="badge badge-primary">{{ $theme->category_label }}</span></td>
                     <td>{{ $theme->is_premium ? 'Rp '.number_format($theme->price,0,',','.') : 'Gratis' }}</td>
                     <td>{{ $theme->invitations_count }}x</td>
                     <td><span class="badge badge-{{ $theme->is_active?'success':'danger' }}">{{ $theme->is_active?'Aktif':'Nonaktif' }}</span></td>

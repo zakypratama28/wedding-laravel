@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\InvitationTheme;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ThemeController extends Controller
 {
@@ -25,15 +26,18 @@ class ThemeController extends Controller
         $data = $request->validate([
             'name'        => 'required|string|max:100|unique:invitation_themes,name',
             'description' => 'nullable|string',
-            'category'    => 'required|in:elegant,minimalist,rustic,modern,traditional,floral',
+            'category'    => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
             'is_premium'  => 'boolean',
             'is_active'   => 'boolean',
             'price'       => 'nullable|numeric|min:0',
+            'thumbnail'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         $data['slug']       = Str::slug($data['name']);
+        $data['price']      = $data['price'] ?? 0;
         $data['is_premium'] = $request->boolean('is_premium');
-        $data['is_active']  = $request->boolean('is_active', true);
+        $data['is_active']  = $request->boolean('is_active');
+        $data['thumbnail']  = $this->storeThumbnail($request, $data['slug']);
 
         InvitationTheme::create($data);
         return redirect()->route('admin.themes.index')->with('success', 'Tema berhasil ditambahkan!');
@@ -49,14 +53,20 @@ class ThemeController extends Controller
         $data = $request->validate([
             'name'        => "required|string|max:100|unique:invitation_themes,name,{$theme->id}",
             'description' => 'nullable|string',
-            'category'    => 'required|in:elegant,minimalist,rustic,modern,traditional,floral',
+            'category'    => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
             'is_premium'  => 'boolean',
             'is_active'   => 'boolean',
             'price'       => 'nullable|numeric|min:0',
+            'thumbnail'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        $data['price']      = $data['price'] ?? 0;
         $data['is_premium'] = $request->boolean('is_premium');
         $data['is_active']  = $request->boolean('is_active');
+
+        if ($request->hasFile('thumbnail')) {
+            $data['thumbnail'] = $this->storeThumbnail($request, $theme->slug);
+        }
 
         $theme->update($data);
         return redirect()->route('admin.themes.index')->with('success', 'Tema berhasil diperbarui!');
@@ -69,5 +79,19 @@ class ThemeController extends Controller
         }
         $theme->delete();
         return redirect()->route('admin.themes.index')->with('success', 'Tema berhasil dihapus.');
+    }
+
+    private function storeThumbnail(Request $request, string $slug): ?string
+    {
+        if (! $request->hasFile('thumbnail')) {
+            return null;
+        }
+
+        $file = $request->file('thumbnail');
+        $extension = $file->extension() ?: 'jpg';
+        $filename = $slug.'-'.Str::lower(Str::random(6)).'.'.$extension;
+        $file->move(public_path('assets/img/themes'), $filename);
+
+        return 'themes/'.$filename;
     }
 }

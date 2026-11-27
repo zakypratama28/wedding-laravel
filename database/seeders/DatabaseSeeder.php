@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'        => 'Elegant Gold',
                 'slug'        => 'elegant-gold',
-                'category'    => 'elegan',
+                'category'    => 'elegant',
                 'description' => 'Desain mewah bernuansa emas dengan tipografi kaligrafi klasik, animasi halus, dan ornamen eksklusif.',
                 'is_premium'  => false,
                 'price'       => 0,
@@ -52,7 +52,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'        => 'Basic Bugis (Adat Bugis)',
                 'slug'        => 'basic-bugis',
-                'category'    => 'adat',
+                'category'    => 'traditional',
                 'description' => 'Tema adat Bugis Makassar terinspirasi our-wedding.link dengan ornamen khas etnik Sulawesi, corak emas marun, dan nuansa sakral.',
                 'is_premium'  => true,
                 'price'       => 149000,
@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'        => 'Javanese Heritage',
                 'slug'        => 'traditional-javanese',
-                'category'    => 'adat',
+                'category'    => 'traditional',
                 'description' => 'Tema pernikahan adat Jawa klasik berpadu motif ukiran batik dan tembang gending lembut yang anggun.',
                 'is_premium'  => true,
                 'price'       => 149000,
@@ -79,7 +79,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'        => 'Minimalist White',
                 'slug'        => 'minimalist-white',
-                'category'    => 'minimalis',
+                'category'    => 'minimalist',
                 'description' => 'Desain bersih, tipografi modern kontemporer yang elegan untuk Anda yang menyukai gaya sederhana nan menawan.',
                 'is_premium'  => false,
                 'price'       => 0,
@@ -97,7 +97,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name'        => 'Islamic Royal Gold',
                 'slug'        => 'islamic-gold',
-                'category'    => 'islami',
+                'category'    => 'islamic',
                 'description' => 'Desain islami mewah bernuansa royal gold terinspirasi IndoInvite, dilengkapi ayat suci Al-Quran dan ornamen kubah masjid.',
                 'is_premium'  => true,
                 'price'       => 149000,

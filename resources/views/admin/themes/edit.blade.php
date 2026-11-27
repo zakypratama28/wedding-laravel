@@ -8,7 +8,7 @@
 </div>
 <div class="card" style="max-width:700px">
     <div class="card-body">
-        <form method="POST" action="{{ route('admin.themes.update', $theme) }}">
+        <form method="POST" action="{{ route('admin.themes.update', $theme) }}" enctype="multipart/form-data">
             @csrf @method('PUT')
             @include('admin.themes._form')
             <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:1.5rem">
