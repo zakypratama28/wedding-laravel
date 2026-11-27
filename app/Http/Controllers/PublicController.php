@@ -82,7 +82,8 @@ class PublicController extends Controller
         $guestName = request('to', request('guest', 'Tamu Undangan'));
 
         $theme = $invitation->theme;
-        $templateView = $theme ? 'invitation-templates.' . $theme->slug : 'invitation-templates.elegant-gold';
+        $template = $theme?->template_file ?: $theme?->slug ?: 'elegant-gold';
+        $templateView = 'invitation-templates.' . $template;
 
         if (!view()->exists($templateView)) {
             $templateView = 'invitation-templates.elegant-gold';

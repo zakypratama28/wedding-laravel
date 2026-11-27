@@ -109,7 +109,8 @@ class DatabaseSeeder extends Seeder
             InvitationTheme::updateOrCreate(
                 ['slug' => $theme['slug']],
                 array_merge($theme, [
-                    'is_active' => true,
+                    'is_active'     => true,
+                    'template_file' => $theme['template_file'] ?? $theme['slug'],
                 ])
             );
         }

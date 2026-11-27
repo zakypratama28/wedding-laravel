@@ -73,6 +73,33 @@ class ManagementRegressionTest extends TestCase
         $this->actingAs($admin)->get(route('admin.themes.edit', $theme))->assertOk();
     }
 
+    public function test_theme_template_mapping_is_used(): void
+    {
+        $owner = $this->customer();
+        $theme = InvitationTheme::create([
+            'name'          => 'Tema Rustic',
+            'slug'          => 'tema-rustic',
+            'category'      => 'rustic',
+            'template_file' => 'rustic-garden',
+        ]);
+
+        $invitation = WeddingInvitation::create([
+            'user_id'       => $owner->id,
+            'theme_id'      => $theme->id,
+            'bride_name'    => 'Bride',
+            'groom_name'    => 'Groom',
+            'wedding_date'  => now()->addMonth(),
+            'wedding_time'  => '10:00',
+            'venue_name'    => 'Venue',
+            'venue_address' => 'Alamat',
+            'status'        => 'published',
+        ]);
+
+        $this->get(route('invitation.show', $invitation->invitation_code))
+            ->assertOk()
+            ->assertViewIs('invitation-templates.rustic-garden');
+    }
+
     public function test_guest_attending_count_is_updated(): void
     {
         $owner      = $this->customer();

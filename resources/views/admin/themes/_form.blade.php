@@ -17,6 +17,18 @@
     </select>
 </div>
 <div class="form-group">
+    <label class="form-label">Template Undangan *</label>
+    <select name="template_file" class="form-control @error('template_file') error @enderror" required>
+        @foreach(\App\Models\InvitationTheme::availableTemplates() as $template)
+            <option value="{{ $template }}" {{ old('template_file', $theme->template_file ?? 'elegant-gold') === $template ? 'selected' : '' }}>
+                {{ ucwords(str_replace('-', ' ', $template)) }}
+            </option>
+        @endforeach
+    </select>
+    <small style="color:var(--gray-500)">Template Blade yang dipakai di undangan live.</small>
+    @error('template_file')<span class="form-text error">{{ $message }}</span>@enderror
+</div>
+<div class="form-group">
     <label class="form-label">Thumbnail Tema</label>
     @if(!empty($theme->thumbnail))
         <div style="margin-bottom:.75rem">

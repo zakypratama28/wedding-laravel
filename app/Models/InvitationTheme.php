@@ -40,6 +40,20 @@ class InvitationTheme extends Model
     public function scopeFree($query)   { return $query->where('is_premium', false); }
     public function scopePremium($query){ return $query->where('is_premium', true); }
 
+    public static function availableTemplates(): array
+    {
+        $files = glob(resource_path('views/invitation-templates/*.blade.php')) ?: [];
+
+        $templates = array_map(
+            fn (string $file) => basename($file, '.blade.php'),
+            $files
+        );
+
+        sort($templates);
+
+        return $templates ?: ['elegant-gold'];
+    }
+
     public static function categoryLabel(?string $category): string
     {
         return self::CATEGORIES[$category] ?? ucfirst((string) $category);
