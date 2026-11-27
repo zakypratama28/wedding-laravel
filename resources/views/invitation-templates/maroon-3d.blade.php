@@ -16,6 +16,32 @@
         $brideInitial = mb_strtoupper(mb_substr($invitation->bride_name ?? 'A', 0, 1));
         $groomInitial = mb_strtoupper(mb_substr($invitation->groom_name ?? 'R', 0, 1));
         $gallery = array_slice($invitation->gallery_photo_urls, 0, 6);
+
+        $musicCandidates = [
+            'music/christian-ama-nothings-gonna-change-my-love-for-you.m4a',
+            'music/christian-ama-nothings-gonna-change-my-love-for-you.mp3',
+        ];
+        $defaultMusic = null;
+
+        foreach ($musicCandidates as $musicFile) {
+            if (file_exists(public_path($musicFile))) {
+                $defaultMusic = $musicFile;
+                break;
+            }
+        }
+
+        $musicSource = $invitation->custom_music ?: $defaultMusic;
+        $musicUrl = null;
+        $musicType = 'audio/mpeg';
+
+        if ($musicSource) {
+            $musicUrl = str_starts_with($musicSource, 'http')
+                ? $musicSource
+                : (str_starts_with($musicSource, 'music/') ? asset($musicSource) : asset('storage/'.$musicSource));
+
+            $musicExtension = strtolower(pathinfo(parse_url($musicSource, PHP_URL_PATH) ?: $musicSource, PATHINFO_EXTENSION));
+            $musicType = in_array($musicExtension, ['m4a', 'mp4'], true) ? 'audio/mp4' : 'audio/mpeg';
+        }
     @endphp
 
     <style>
@@ -942,10 +968,9 @@
             <a href="#rsvp"><i class="fas fa-envelope-open-text"></i><span>RSVP</span></a>
         </nav>
 
-        @if($invitation->custom_music)
-            @php $musicUrl = str_starts_with($invitation->custom_music, 'http') ? $invitation->custom_music : asset('storage/'.$invitation->custom_music); @endphp
+        @if($musicUrl)
             <audio id="bgMusic" loop preload="auto">
-                <source src="{{ $musicUrl }}" type="audio/mpeg">
+                <source src="{{ $musicUrl }}" type="{{ $musicType }}">
             </audio>
             <button type="button" class="music-btn" id="musicToggle" onclick="toggleAudio()" aria-label="Putar atau hentikan musik">
                 <i class="fas fa-music" id="musicIcon"></i>
@@ -966,6 +991,19 @@
             cover.classList.add('is-open');
             document.body.classList.remove('locked');
             setTimeout(updateActiveNav, 60);
+
+            @if($musicUrl)
+            const audio = document.getElementById('bgMusic');
+            if (audio) {
+                audio.play().then(function () {
+                    const button = document.getElementById('musicToggle');
+                    const icon = document.getElementById('musicIcon');
+                    if (button) button.classList.add('playing');
+                    if (icon) icon.className = 'fas fa-pause';
+                }).catch(function () {});
+            }
+            @endif
+
             setTimeout(() => { cover.style.display = 'none'; }, 1000);
         }
 
@@ -1046,7 +1084,7 @@
             }
         }
 
-        @if($invitation->custom_music)
+        @if($musicUrl)
         function toggleAudio() {
             const audio = document.getElementById('bgMusic');
             const button = document.getElementById('musicToggle');
@@ -1063,6 +1101,17 @@
                 icon.className = 'fas fa-music';
             }
         }
+
+        (function () {
+            const audio = document.getElementById('bgMusic');
+            const button = document.getElementById('musicToggle');
+
+            if (audio && button) {
+                audio.addEventListener('error', function () {
+                    button.style.display = 'none';
+                });
+            }
+        })();
         @endif
 
         if ('IntersectionObserver' in window) {

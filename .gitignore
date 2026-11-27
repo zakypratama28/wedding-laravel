@@ -16,6 +16,8 @@
 /node_modules
 /public/build
 /public/hot
+/public/music/*.m4a
+/public/music/*.mp3
 /public/storage
 /storage/*.key
 /storage/pail
