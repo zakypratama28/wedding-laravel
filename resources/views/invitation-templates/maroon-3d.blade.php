@@ -769,30 +769,158 @@
             .guest-box { margin: 10px auto; padding: 7px 12px; }
             .btn-3d { padding: 12px 22px; }
         }
+
+        /* ── Cover v2: layered Mughal assets ──────────── */
+        .cover {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 16px 14px;
+            background: var(--maroon-3);
+        }
+        .cover::before, .cover::after { display: none; }
+        .cover-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        .cover-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 3, 6, .28) 0%, rgba(10, 3, 6, .08) 38%, rgba(10, 3, 6, .9) 100%);
+        }
+        .cover-art {
+            position: relative;
+            z-index: 2;
+            flex: 1 1 auto;
+            width: 100%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0 2px;
+        }
+        .cover-frame-img {
+            position: absolute;
+            max-width: 92vw;
+            max-height: 92%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            z-index: 1;
+            opacity: .96;
+            filter: drop-shadow(0 22px 40px rgba(0, 0, 0, .38));
+        }
+        .cover-photo {
+            position: relative;
+            z-index: 2;
+            flex: 0 0 auto;
+            width: min(238px, 56vw);
+            aspect-ratio: 4 / 5;
+            height: auto;
+            border-radius: 150px 150px 16px 16px;
+            overflow: hidden;
+            border: 1px solid rgba(216, 176, 140, .72);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+        }
+        .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .cover-photo::before, .cover-photo::after { display: none; }
+        .cover-floral {
+            position: absolute;
+            z-index: 3;
+            bottom: -6px;
+            width: min(170px, 38vw);
+            height: auto;
+            opacity: .92;
+            pointer-events: none;
+        }
+        .cover-floral.left { left: -5%; transform: rotate(-7deg); }
+        .cover-floral.right { right: -5%; transform: scaleX(-1) rotate(-7deg); }
+        .cover-ornament {
+            position: absolute;
+            z-index: 3;
+            top: -2px;
+            left: 50%;
+            width: min(62px, 16vw);
+            height: auto;
+            transform: translateX(-50%);
+            opacity: .9;
+            pointer-events: none;
+        }
+        .cover-card {
+            position: relative;
+            z-index: 4;
+            flex: 0 0 auto;
+            display: block;
+            width: min(400px, calc(100% - 8px));
+            max-height: none;
+            padding: 16px 18px 18px;
+            overflow: visible;
+            border: 1px solid rgba(216, 176, 140, .55);
+            border-radius: 22px;
+            background: linear-gradient(160deg, rgba(43, 9, 16, .9), rgba(26, 5, 9, .94));
+            backdrop-filter: blur(14px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .12);
+        }
+        .cover-card::before {
+            inset: 6px;
+            border-color: rgba(216, 176, 140, .24);
+            border-radius: 17px;
+        }
+        .cover-body { padding: 0; }
+        .cover-body::before { margin-bottom: 10px; }
+        .cover-eyebrow { margin-bottom: 8px; }
+        .monogram { font-size: clamp(2.5rem, 9vw, 3.6rem); }
+        .cover-names { margin-top: 5px; font-size: 1.1rem; }
+        .cover-date { margin-top: 3px; font-size: .62rem; }
+        .guest-box { margin: 11px auto; padding: 7px 12px; }
+        .guest-box strong { font-size: 1.1rem; }
+        .btn-3d { padding: 11px 22px; box-shadow: 0 5px 0 #7c4e2e, 0 14px 28px rgba(0, 0, 0, .32); }
+
+        @media (max-width: 576px) {
+            .cover { padding: 12px 10px; }
+            .cover-photo { width: min(210px, 54vw); }
+            .cover-floral { width: min(140px, 36vw); bottom: -4px; }
+            .cover-ornament { width: min(50px, 14vw); }
+            .cover-card { padding: 14px 14px 16px; }
+        }
+
+        @media (max-height: 720px) {
+            .cover { padding: 10px; }
+            .cover-photo { width: min(190px, 50vw); }
+            .cover-floral { width: min(120px, 32vw); }
+            .cover-ornament { width: min(44px, 12vw); }
+            .cover-card { padding: 12px 14px 14px; }
+            .cover-body::before { margin-bottom: 7px; }
+            .cover-eyebrow { margin-bottom: 5px; }
+            .monogram { font-size: 2.4rem; }
+            .cover-names { margin-top: 3px; }
+            .guest-box { margin: 8px auto; padding: 6px 10px; }
+            .btn-3d { padding: 10px 20px; }
+        }
     </style>
 </head>
 <body class="locked">
 
     <div class="cover" id="cover">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-        <div class="orb orb-4"></div>
-        <div class="orb orb-5"></div>
-        <div class="ring"></div>
+        <div class="cover-bg" style="background-image:url('{{ asset('assets/img/themes/maroon-3d/background.webp') }}')" aria-hidden="true"></div>
 
-        <div class="cover-frame" aria-hidden="true">
-            <span class="corner tl"></span>
-            <span class="corner tr"></span>
-            <span class="corner bl"></span>
-            <span class="corner br"></span>
+        <div class="cover-art" aria-hidden="true">
+            <img class="cover-frame-img" src="{{ asset('assets/img/themes/maroon-3d/frame.webp') }}" alt="">
+            <div class="cover-photo">
+                <img src="{{ asset('assets/img/themes/maroon-3d/photo.webp') }}" alt="">
+            </div>
+            <img class="cover-floral left" src="{{ asset('assets/img/themes/maroon-3d/floral.webp') }}" alt="">
+            <img class="cover-floral right" src="{{ asset('assets/img/themes/maroon-3d/floral.webp') }}" alt="">
+            <img class="cover-ornament" src="{{ asset('assets/img/themes/maroon-3d/ornament.webp') }}" alt="">
         </div>
 
         <div class="cover-card">
-            <div class="cover-photo">
-                <img src="{{ $invitation->cover_photo_url }}" alt="{{ $invitation->couple_title }}">
-            </div>
-
             <div class="cover-body">
                 <p class="cover-eyebrow">The Wedding Of</p>
                 <div class="monogram">{{ $brideInitial }}<span>&</span>{{ $groomInitial }}</div>
@@ -809,8 +937,6 @@
                 </button>
             </div>
         </div>
-
-        <p class="cover-hint">Sebuah perayaan cinta</p>
     </div>
 
     <div class="site" id="site">
