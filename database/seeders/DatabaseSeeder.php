@@ -130,6 +130,24 @@ class DatabaseSeeder extends Seeder
                 'price' => 0,
                 'thumbnail' => 'themes/sage-green.jpg',
             ],
+            [
+                'name' => 'Maroon 3D',
+                'slug' => 'maroon-3d',
+                'category' => 'elegant',
+                'description' => 'Maroon pekat berpadu rose gold, ornamen 3D, dan tipografi dramatis untuk perayaan yang berkelas.',
+                'is_premium' => true,
+                'price' => 149000,
+                'thumbnail' => 'themes/maroon-3d.png',
+            ],
+            [
+                'name' => 'Peony Floral',
+                'slug' => 'peony-floral',
+                'category' => 'floral',
+                'description' => 'Nuansa peony watercolor yang lembut, dedaunan sage, dan animasi kelopak yang romantis.',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/peony-floral.png',
+            ],
         ];
 
         foreach ($themes as $theme) {

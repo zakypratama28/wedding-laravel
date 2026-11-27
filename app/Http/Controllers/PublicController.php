@@ -85,11 +85,13 @@ class PublicController extends Controller
 
         $guestName = 'Tamu Undangan';
         $html = view('invitation-templates.'.$template, compact('invitation', 'guestName'))->render();
-        $notice = $this->previewNotice();
 
-        $html = str_contains($html, '</body>')
-            ? str_replace('</body>', $notice.'</body>', $html)
-            : $html.$notice;
+        if (! request()->boolean('clean')) {
+            $notice = $this->previewNotice();
+            $html = str_contains($html, '</body>')
+                ? str_replace('</body>', $notice.'</body>', $html)
+                : $html.$notice;
+        }
 
         return response($html);
     }
