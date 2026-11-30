@@ -820,7 +820,7 @@
             position: relative;
             z-index: 2;
             flex: 0 0 auto;
-            width: min(238px, 56vw);
+            width: min(330px, 84vw);
             aspect-ratio: 4 / 5;
             height: auto;
             border-radius: 150px 150px 16px 16px;
@@ -828,13 +828,31 @@
             border: 1px solid rgba(216, 176, 140, .72);
             box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
         }
-        .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
-        .cover-photo::before, .cover-photo::after { display: none; }
+        .cover-photo img { position: relative; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+        .cover-photo::before {
+            content: '';
+            display: block;
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(216, 176, 140, .55);
+            border-radius: 120px 120px 8px 8px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .cover-photo::after {
+            content: '';
+            display: block;
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 58%, rgba(43, 9, 16, .25));
+            z-index: 1;
+            pointer-events: none;
+        }
         .cover-floral {
             position: absolute;
             z-index: 3;
             bottom: -6px;
-            width: min(170px, 38vw);
+            width: min(190px, 42vw);
             height: auto;
             opacity: .92;
             pointer-events: none;
@@ -846,7 +864,7 @@
             z-index: 3;
             top: -2px;
             left: 50%;
-            width: min(62px, 16vw);
+            width: min(72px, 18vw);
             height: auto;
             transform: translateX(-50%);
             opacity: .9;
@@ -884,17 +902,17 @@
 
         @media (max-width: 576px) {
             .cover { padding: 12px 10px; }
-            .cover-photo { width: min(210px, 54vw); }
-            .cover-floral { width: min(140px, 36vw); bottom: -4px; }
-            .cover-ornament { width: min(50px, 14vw); }
+            .cover-photo { width: min(320px, 84vw); }
+            .cover-floral { width: min(160px, 40vw); bottom: -4px; }
+            .cover-ornament { width: min(62px, 16vw); }
             .cover-card { padding: 14px 14px 16px; }
         }
 
         @media (max-height: 720px) {
             .cover { padding: 10px; }
-            .cover-photo { width: min(190px, 50vw); }
-            .cover-floral { width: min(120px, 32vw); }
-            .cover-ornament { width: min(44px, 12vw); }
+            .cover-photo { width: min(240px, 68vw); }
+            .cover-floral { width: min(130px, 34vw); }
+            .cover-ornament { width: min(50px, 13vw); }
             .cover-card { padding: 12px 14px 14px; }
             .cover-body::before { margin-bottom: 7px; }
             .cover-eyebrow { margin-bottom: 5px; }
