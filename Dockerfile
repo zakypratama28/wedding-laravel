@@ -25,6 +25,7 @@ WORKDIR /var/www/html
 
 COPY --from=vendor /app/vendor ./vendor
 COPY . .
+RUN rm -f bootstrap/cache/*.php
 COPY --from=assets /app/public/build ./public/build
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-app.ini
 COPY docker/apache-vhost.conf /etc/apache2/sites-available/000-default.conf

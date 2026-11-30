@@ -6,6 +6,7 @@
 .kilo
 vendor
 node_modules
+bootstrap/cache/*.php
 public/build
 public/storage
 storage/app/public
