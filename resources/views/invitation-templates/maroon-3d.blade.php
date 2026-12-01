@@ -54,6 +54,19 @@
                 $countdownTarget = $invitation->wedding_date->copy()->setTime(10, 0);
             }
         }
+
+        $mapQuery = trim(implode(' ', array_filter([
+            $invitation->reception_venue ?? $invitation->venue_name,
+            $invitation->reception_address ?? $invitation->venue_address,
+        ])));
+
+        if ($mapQuery === '' && $invitation->venue_map_link && preg_match('/@(-?\d+\.\d+),(-?\d+\.\d+)/', $invitation->venue_map_link, $mapMatch)) {
+            $mapQuery = $mapMatch[1].','.$mapMatch[2];
+        }
+
+        $mapEmbedUrl = $mapQuery !== ''
+            ? 'https://www.google.com/maps?q='.rawurlencode($mapQuery).'&output=embed'
+            : null;
     @endphp
 
     <style>
@@ -317,11 +330,12 @@
         .cover-names { font-family: var(--display); font-size: 1.2rem; color: var(--cream); margin-top: 8px; letter-spacing: .02em; }
         .cover-date { margin-top: 5px; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
         .guest-box {
+            display: block;
+            width: fit-content;
             margin: 14px auto;
             padding: 9px 14px;
             border-top: 1px solid rgba(216, 176, 140, .26);
             border-bottom: 1px solid rgba(216, 176, 140, .26);
-            display: inline-block;
             max-width: 100%;
         }
         .guest-box span { display: block; font-size: .54rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(247, 239, 232, .58); }
@@ -541,6 +555,17 @@
         .event-place strong { display: block; color: var(--ink); }
         .event-map { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--maroon); text-decoration: none; border-bottom: 1px solid rgba(74, 15, 27, .28); padding-bottom: 3px; }
         .event-map:hover { color: var(--gold-deep); }
+        .event-map-embed {
+            max-width: 760px;
+            margin: 32px auto 18px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(185, 138, 97, .28);
+            box-shadow: 0 24px 50px rgba(74, 15, 27, .14);
+            background: #f1e1d5;
+            aspect-ratio: 16 / 9;
+        }
+        .event-map-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
 
         /* ── Story ─────────────────────────────────────── */
         .story-list { max-width: 900px; margin: 0 auto; display: grid; gap: 34px; }
@@ -779,6 +804,7 @@
             .story-photo { aspect-ratio: 4 / 3; }
             .story-card { padding: 18px; }
             .story-desc { font-size: .88rem; }
+            .event-map-embed { aspect-ratio: 4 / 3; border-radius: 16px; margin-top: 24px; }
             .couple-photo { width: 148px; height: 148px; }
             .cover-card { padding: 8px; }
             .cover-frame { inset: 10px; }
@@ -1081,8 +1107,15 @@
                     </article>
                 </div>
 
+                @if($mapEmbedUrl)
+                    <div class="event-map-embed reveal">
+                        <iframe src="{{ $mapEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+                                title="Peta lokasi {{ $invitation->venue_name ?? 'acara' }}"></iframe>
+                    </div>
+                @endif
+
                 @if($invitation->venue_map_link)
-                    <div style="text-align:center;margin-top:32px" class="reveal">
+                    <div style="text-align:center;margin-top:20px" class="reveal">
                         <a href="{{ $invitation->venue_map_link }}" target="_blank" rel="noopener" class="event-map">
                             <i class="fas fa-location-dot"></i> Buka Petunjuk Lokasi
                         </a>
