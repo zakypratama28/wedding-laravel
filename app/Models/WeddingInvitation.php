@@ -106,6 +106,46 @@ class WeddingInvitation extends Model
         return $days[date('w', $ts)].', '.date('d', $ts).' '.$months[(int) date('m', $ts)].' '.date('Y', $ts);
     }
 
+    public function whatsappMessage(?string $guestName = null): string
+    {
+        $url = route('invitation.show', $this->invitation_code);
+        $recipient = "Kepada Yth.\nBapak/Ibu/Saudara/i";
+
+        if ($guestName) {
+            $recipient .= "\n*{$guestName}*";
+            $url .= '?to='.rawurlencode($guestName);
+        }
+
+        $recipient .= "\n_______\n";
+        $couple = $this->couple_title;
+        $date = $this->wedding_date_formatted ?: '-';
+
+        return <<<TEXT
+{$recipient}
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+
+*{$couple}*
+{$date}
+
+Berikut link undangan kami untuk info lengkap acara:
+{$url}
+
+Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Silakan konfirmasi kehadiran melalui link undangan.
+
+Catatan:
+Untuk pengalaman terbaik, buka melalui Google Chrome terbaru.
+
+Terima kasih.
+
+Hormat kami,
+{$couple}
+
+_Undangan digital by Weddintation_
+TEXT;
+    }
+
     public function getBridePhotoUrlAttribute(): string
     {
         if ($this->bride_photo) {

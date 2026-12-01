@@ -64,7 +64,7 @@
                         @foreach($guests as $guest)
                         @php
                             $personalUrl = route('invitation.show', ['code' => $invitation->invitation_code, 'to' => $guest->name]);
-                            $waMessage = rawurlencode("Halo {$guest->name},\n\nTanpa mengurangi rasa hormat, kami mengundang Anda untuk dapat menghadiri acara pernikahan kami:\n\n*{$invitation->couple_title}*\n\nDetail acara & lokasi dapat diakses melalui link undangan berikut:\n{$personalUrl}\n\nMerupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu. Terima kasih. 🙏💕");
+                            $waMessage = rawurlencode($invitation->whatsappMessage($guest->name));
                             $phoneClean = preg_replace('/[^0-9]/', '', $guest->phone ?? '');
                             if (str_starts_with($phoneClean, '0')) { $phoneClean = '62' . substr($phoneClean, 1); }
                             $waLink = $phoneClean ? "https://wa.me/{$phoneClean}?text={$waMessage}" : '#';

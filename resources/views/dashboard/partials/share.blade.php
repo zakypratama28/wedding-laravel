@@ -1,10 +1,7 @@
 @php
     $compact = $compact ?? false;
     $shareUrl = route('invitation.show', $invitation->invitation_code);
-    $shareText = 'Undangan pernikahan '.$invitation->couple_title
-        .($invitation->wedding_date ? ' pada '.$invitation->wedding_date->translatedFormat('d F Y') : '')
-        .".\n\nBuka undangan: ".$shareUrl;
-    $waShareUrl = 'https://wa.me/?text='.rawurlencode($shareText);
+    $waShareUrl = 'https://wa.me/?text='.rawurlencode($invitation->whatsappMessage());
 @endphp
 
 @if($invitation->status === 'published')
