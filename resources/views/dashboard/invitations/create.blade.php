@@ -145,6 +145,18 @@
                     <label class="form-label">Atas Nama Rekening</label>
                     <input type="text" name="bank_account_name" class="form-control" value="{{ old('bank_account_name') }}" placeholder="Contoh: Siti Nurhaliza">
                 </div>
+                <div class="form-group">
+                    <label class="form-label">Rekening 2 — Nama Bank / E-Wallet</label>
+                    <input type="text" name="bank_name_2" class="form-control" value="{{ old('bank_name_2') }}" placeholder="Opsional, contoh: BSI / DANA">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Rekening 2 — Nomor Rekening</label>
+                    <input type="text" name="bank_account_number_2" class="form-control" value="{{ old('bank_account_number_2') }}" placeholder="Opsional">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Rekening 2 — Atas Nama</label>
+                    <input type="text" name="bank_account_name_2" class="form-control" value="{{ old('bank_account_name_2') }}" placeholder="Opsional">
+                </div>
             </div>
         </div>
 

@@ -86,13 +86,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/minimalist-white.jpg',
             ],
             [
-                'name' => 'Rustic Garden',
+                'name' => 'Ivory Elegance',
                 'slug' => 'rustic-garden',
-                'category' => 'rustic',
-                'description' => 'Kehangatan nuansa kayu alam, daun eucalyptus, dan sentuhan vintage pedesaan yang menenangkan.',
+                'category' => 'islamic',
+                'description' => 'Nuansa ivory dan emas dengan tipografi klasik bernuansa Islami, elegan dan tenang untuk hari bahagia Anda.',
                 'is_premium' => false,
                 'price' => 0,
-                'thumbnail' => 'themes/rustic-garden.jpg',
+                'thumbnail' => 'themes/ivory-elegance.png',
             ],
             [
                 'name' => 'Islamic Royal Gold',
