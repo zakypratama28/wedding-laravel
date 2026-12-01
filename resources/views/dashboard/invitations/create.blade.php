@@ -30,6 +30,10 @@
                     <input type="file" name="bride_photo" class="form-control" accept="image/*">
                     <small style="color:var(--gray-500)">Format: JPG, PNG, WEBP. Ditampilkan dalam bingkai lingkaran.</small>
                 </div>
+                <div class="form-group">
+                    <label class="form-label">Instagram Mempelai Wanita</label>
+                    <input type="text" name="bride_instagram" class="form-control" value="{{ old('bride_instagram') }}" placeholder="@username (opsional)">
+                </div>
             </div>
         </div>
 
@@ -54,6 +58,10 @@
                     <label class="form-label">Foto Profil Mempelai Pria</label>
                     <input type="file" name="groom_photo" class="form-control" accept="image/*">
                     <small style="color:var(--gray-500)">Format: JPG, PNG, WEBP. Ditampilkan dalam bingkai lingkaran.</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Instagram Mempelai Pria</label>
+                    <input type="text" name="groom_instagram" class="form-control" value="{{ old('groom_instagram') }}" placeholder="@username (opsional)">
                 </div>
             </div>
         </div>
@@ -107,6 +115,11 @@
                             </option>
                         @endforeach
                     </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kutipan Pembuka (Opsional)</label>
+                    <textarea name="opening_quote" class="form-control" rows="3" placeholder="Kosongkan untuk memakai kutipan default QS. Ar-Rum: 21">{{ old('opening_quote') }}</textarea>
+                    <small style="color:var(--gray-500)">Menggantikan kutipan default pada template Ivory Elegance.</small>
                 </div>
             </div>
         </div>

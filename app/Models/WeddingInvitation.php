@@ -13,6 +13,7 @@ class WeddingInvitation extends Model
         'user_id', 'theme_id', 'invitation_code',
         'bride_name', 'bride_father', 'bride_mother', 'bride_photo',
         'groom_name', 'groom_father', 'groom_mother', 'groom_photo',
+        'bride_instagram', 'groom_instagram', 'opening_quote',
         'wedding_date', 'wedding_time', 'akad_date', 'akad_time',
         'venue_name', 'venue_address', 'venue_map_link',
         'reception_venue', 'reception_address', 'love_story',

@@ -3,6 +3,20 @@
     $groomInitial = mb_strtoupper(mb_substr($invitation->groom_name ?? 'R', 0, 1));
     $guestName = $guestName ?? request('to', request('guest', 'Tamu Undangan'));
 
+    $instagramHandle = function (?string $value): ?string {
+        if (! $value) {
+            return null;
+        }
+
+        $value = preg_replace('~^https?://(www\.)?instagram\.com/~i', '', trim($value));
+        $value = trim($value, "@/ \t\n\r\0\x0B");
+
+        return $value !== '' ? $value : null;
+    };
+
+    $brideInstagram = $instagramHandle($invitation->bride_instagram);
+    $groomInstagram = $instagramHandle($invitation->groom_instagram);
+
     $weddingTime = $invitation->wedding_time ? substr((string) $invitation->wedding_time, 0, 5) : '10:00';
     $akadTime = $invitation->akad_time ? substr((string) $invitation->akad_time, 0, 5) : $weddingTime;
 
@@ -335,6 +349,13 @@
             line-height: 1.65;
             color: var(--muted);
         }
+        .quote-custom {
+            font-family: var(--sans);
+            font-size: .95rem;
+            font-style: normal;
+            line-height: 1.85;
+            white-space: pre-line;
+        }
         .quote-ref {
             margin-top: 12px;
             font-size: .66rem;
@@ -384,21 +405,22 @@
         }
         .couple-parents { color: var(--muted); font-size: .84rem; line-height: 1.8; }
         .couple-parents strong { color: var(--ink); font-weight: 500; }
+        .ig-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            color: var(--gold-deep);
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+        }
+        .ig-link:hover { color: var(--ink); }
         .amp {
             font-family: var(--script);
             font-size: 2.5rem;
             color: var(--gold);
             line-height: 1;
-        }
-
-        /* ── Story ─────────────────────────────────────── */
-        .story-text {
-            max-width: 680px;
-            margin: 0 auto;
-            color: var(--muted);
-            font-size: .95rem;
-            line-height: 1.9;
-            text-align: center;
         }
 
         /* ── Events ────────────────────────────────────── */
@@ -707,9 +729,6 @@
                 <a href="#home">Home</a>
                 <a href="#couple">Mempelai</a>
                 <a href="#events">Acara</a>
-                @if($invitation->love_story)
-                    <a href="#story">Cerita</a>
-                @endif
                 @if($invitation->bank_name || $invitation->bank_account_number || $invitation->bank_name_2 || $invitation->bank_account_number_2)
                     <a href="#gift">Amplop</a>
                 @endif
@@ -750,9 +769,13 @@
                 <p class="kicker">Bismillahirrahmanirrahim</p>
 
                 <div class="quote">
-                    <p class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-                    <p class="translation">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
-                    <p class="quote-ref">QS. Ar-Rum: 21</p>
+                    @if($invitation->opening_quote)
+                        <p class="translation quote-custom">{!! nl2br(e($invitation->opening_quote)) !!}</p>
+                    @else
+                        <p class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                        <p class="translation">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+                        <p class="quote-ref">QS. Ar-Rum: 21</p>
+                    @endif
                 </div>
 
                 <p class="greeting">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
@@ -775,6 +798,11 @@
                             Putri dari<br>
                             <strong>Bapak {{ $invitation->bride_father ?? '-' }}</strong> &amp; <strong>Ibu {{ $invitation->bride_mother ?? '-' }}</strong>
                         </p>
+                        @if($brideInstagram)
+                            <a class="ig-link" href="https://instagram.com/{{ $brideInstagram }}" target="_blank" rel="noopener">
+                                <i class="fab fa-instagram"></i> &#64;{{ $brideInstagram }}
+                            </a>
+                        @endif
                     </article>
 
                     <div class="amp">&amp;</div>
@@ -786,22 +814,15 @@
                             Putra dari<br>
                             <strong>Bapak {{ $invitation->groom_father ?? '-' }}</strong> &amp; <strong>Ibu {{ $invitation->groom_mother ?? '-' }}</strong>
                         </p>
+                        @if($groomInstagram)
+                            <a class="ig-link" href="https://instagram.com/{{ $groomInstagram }}" target="_blank" rel="noopener">
+                                <i class="fab fa-instagram"></i> &#64;{{ $groomInstagram }}
+                            </a>
+                        @endif
                     </article>
                 </div>
             </div>
         </section>
-
-        @if($invitation->love_story)
-            <section class="section" id="story">
-                <div class="container">
-                    <div class="section-head">
-                        <p class="kicker">Our Story</p>
-                        <h2 class="h2">Kisah Kami</h2>
-                    </div>
-                    <p class="story-text">{!! nl2br(e($invitation->love_story)) !!}</p>
-                </div>
-            </section>
-        @endif
 
         <section class="section events" id="events">
             <div class="container">
