@@ -126,20 +126,22 @@
                     <tbody>
                         @foreach($invitations as $inv)
                         <tr>
-                            <td>
-                                <div style="font-weight:600">{{ $inv->bride_name }}</div>
-                                <div style="font-size:.8rem;color:var(--gray-500)">&amp; {{ $inv->groom_name }}</div>
+                            <td data-label="Mempelai">
+                                <div>
+                                    <div style="font-weight:600">{{ $inv->bride_name }}</div>
+                                    <div style="font-size:.8rem;color:var(--gray-500)">&amp; {{ $inv->groom_name }}</div>
+                                </div>
                             </td>
-                            <td>{{ $inv->wedding_date_formatted ?? '-' }}</td>
-                            <td>{{ $inv->theme?->name ?? '-' }}</td>
-                            <td>
+                            <td data-label="Tanggal">{{ $inv->wedding_date_formatted ?? '-' }}</td>
+                            <td data-label="Tema">{{ $inv->theme?->name ?? '-' }}</td>
+                            <td data-label="Status">
                                 <span class="badge badge-{{ $inv->status === 'published' ? 'success' : ($inv->status === 'expired' ? 'danger' : 'warning') }}">
                                     {{ ucfirst($inv->status) }}
                                 </span>
                             </td>
-                            <td>{{ $inv->guests()->count() }}</td>
-                            <td>
-                                <div style="display:flex;gap:.5rem">
+                            <td data-label="Tamu">{{ $inv->guests()->count() }}</td>
+                            <td data-label="Aksi">
+                                <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end">
                                     <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>

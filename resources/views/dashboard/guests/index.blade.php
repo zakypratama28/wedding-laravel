@@ -70,12 +70,14 @@
                             $waLink = $phoneClean ? "https://wa.me/{$phoneClean}?text={$waMessage}" : '#';
                         @endphp
                         <tr>
-                            <td>
-                                <div style="font-weight:600">{{ $guest->name }}</div>
-                                <div style="font-size:.8rem;color:var(--gray-500)">{{ $guest->email }}</div>
+                            <td data-label="Nama">
+                                <div>
+                                    <div style="font-weight:600">{{ $guest->name }}</div>
+                                    <div style="font-size:.8rem;color:var(--gray-500)">{{ $guest->email }}</div>
+                                </div>
                             </td>
-                            <td>
-                                <div style="display:flex;gap:.3rem;align-items:center">
+                            <td data-label="HP">
+                                <div style="display:flex;gap:.3rem;align-items:center;flex-wrap:wrap">
                                     @if($guest->phone)
                                         <a href="{{ $waLink }}" target="_blank" class="btn btn-sm" style="background:#25d366;color:#fff;padding:.25rem .6rem;border-radius:4px" title="Kirim Undangan WhatsApp">
                                             <i class="fab fa-whatsapp"></i> Kirim WA
@@ -88,9 +90,9 @@
                                     </button>
                                 </div>
                             </td>
-                            <td><span class="badge badge-{{ $guest->rsvp_badge }}">{{ $guest->rsvp_label }}</span></td>
-                            <td>{{ $guest->attending_count }} orang</td>
-                            <td>
+                            <td data-label="RSVP"><span class="badge badge-{{ $guest->rsvp_badge }}">{{ $guest->rsvp_label }}</span></td>
+                            <td data-label="Hadir">{{ $guest->attending_count }} orang</td>
+                            <td data-label="Aksi">
                                 <div style="display:flex;gap:.4rem;flex-wrap:wrap">
                                     <form method="POST" action="{{ route('dashboard.guests.destroy', $guest) }}" onsubmit="return confirm('Hapus tamu ini?')">
                                         @csrf @method('DELETE')

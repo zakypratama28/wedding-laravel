@@ -58,14 +58,16 @@
                 <tbody>
                     @foreach($guests as $guest)
                     <tr>
-                        <td>
-                            <div style="font-weight:600">{{ $guest->name }}</div>
-                            <div style="font-size:.8rem;color:var(--gray-500)">{{ $guest->phone }}</div>
+                        <td data-label="Nama Tamu">
+                            <div>
+                                <div style="font-weight:600">{{ $guest->name }}</div>
+                                <div style="font-size:.8rem;color:var(--gray-500)">{{ $guest->phone }}</div>
+                            </div>
                         </td>
-                        <td><span class="badge badge-{{ $guest->rsvp_badge }}">{{ $guest->rsvp_label }}</span></td>
-                        <td>{{ $guest->attending_count }} orang</td>
-                        <td>{{ $guest->responded_at?->format('d M Y') ?? '-' }}</td>
-                        <td>
+                        <td data-label="Status RSVP"><span class="badge badge-{{ $guest->rsvp_badge }}">{{ $guest->rsvp_label }}</span></td>
+                        <td data-label="Jml Hadir">{{ $guest->attending_count }} orang</td>
+                        <td data-label="Diperbarui">{{ $guest->responded_at?->format('d M Y') ?? '-' }}</td>
+                        <td data-label="Ubah Status">
                             <form method="POST" action="{{ route('dashboard.rsvp.update', $guest) }}" style="display:flex;gap:.5rem">
                                 @csrf @method('PUT')
                                 <select name="rsvp_status" class="form-control form-control-sm" style="width:auto;font-size:.875rem;padding:.375rem .75rem">

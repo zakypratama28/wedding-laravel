@@ -33,20 +33,20 @@
                     <tbody>
                         @foreach($invitations as $inv)
                         <tr>
-                            <td><code style="background:var(--gray-100);padding:.2rem .5rem;border-radius:4px">{{ $inv->invitation_code }}</code></td>
-                            <td>
+                            <td data-label="Kode"><code style="background:var(--gray-100);padding:.2rem .5rem;border-radius:4px">{{ $inv->invitation_code }}</code></td>
+                            <td data-label="Mempelai">
                                 <div style="font-weight:600">{{ $inv->couple_title }}</div>
                             </td>
-                            <td>{{ $inv->wedding_date?->format('d M Y') ?? '-' }}</td>
-                            <td>{{ $inv->theme?->name ?? '-' }}</td>
-                            <td>
+                            <td data-label="Tanggal">{{ $inv->wedding_date?->format('d M Y') ?? '-' }}</td>
+                            <td data-label="Tema">{{ $inv->theme?->name ?? '-' }}</td>
+                            <td data-label="Status">
                                 <span class="badge badge-{{ $inv->status === 'published' ? 'success' : ($inv->status === 'expired' ? 'danger' : 'warning') }}">
                                     {{ ucfirst($inv->status) }}
                                 </span>
                             </td>
-                            <td>{{ number_format($inv->views_count) }}</td>
-                            <td>
-                                <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                            <td data-label="Views">{{ number_format($inv->views_count) }}</td>
+                            <td data-label="Aksi">
+                                <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end">
                                     <a href="{{ route('invitation.show', $inv->invitation_code) }}" target="_blank" class="btn btn-sm btn-primary" title="Lihat Live Undangan"><i class="fas fa-eye"></i></a>
                                     @include('dashboard.partials.share', ['invitation' => $inv, 'compact' => true])
                                     <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit"><i class="fas fa-edit"></i></a>
