@@ -23,16 +23,8 @@
                     <input type="text" name="name" class="form-control @error('name') error @enderror" placeholder="Nama tamu" value="{{ old('name') }}" required>
                 </div>
                 <div class="form-group" style="margin:0">
-                    <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control" placeholder="Email tamu" value="{{ old('email') }}">
-                </div>
-                <div class="form-group" style="margin:0">
                     <label class="form-label">No. HP</label>
                     <input type="tel" name="phone" class="form-control" placeholder="08xxxxxxxxxx" value="{{ old('phone') }}">
-                </div>
-                <div class="form-group" style="margin:0">
-                    <label class="form-label">Jumlah Hadir</label>
-                    <input type="number" name="attending_count" class="form-control" value="{{ old('attending_count', 1) }}" min="1" max="20">
                 </div>
                 <div style="margin:0">
                     <button type="submit" class="btn btn-primary w-100"><i class="fas fa-plus"></i> Tambah</button>
@@ -58,7 +50,7 @@
             <div class="table-wrapper">
                 <table class="data-table">
                     <thead>
-                        <tr><th>Nama</th><th>HP</th><th>RSVP</th><th>Hadir</th><th>Aksi</th></tr>
+                        <tr><th>Nama</th><th>HP</th><th>RSVP</th><th>Aksi</th></tr>
                     </thead>
                     <tbody>
                         @foreach($guests as $guest)
@@ -73,7 +65,6 @@
                             <td data-label="Nama">
                                 <div>
                                     <div style="font-weight:600">{{ $guest->name }}</div>
-                                    <div style="font-size:.8rem;color:var(--gray-500)">{{ $guest->email }}</div>
                                 </div>
                             </td>
                             <td data-label="HP">
@@ -91,7 +82,6 @@
                                 </div>
                             </td>
                             <td data-label="RSVP"><span class="badge badge-{{ $guest->rsvp_badge }}">{{ $guest->rsvp_label }}</span></td>
-                            <td data-label="Hadir">{{ $guest->attending_count }} orang</td>
                             <td data-label="Aksi">
                                 <div style="display:flex;gap:.4rem;flex-wrap:wrap">
                                     <form method="POST" action="{{ route('dashboard.guests.destroy', $guest) }}" onsubmit="return confirm('Hapus tamu ini?')">
@@ -102,9 +92,7 @@
                                         onclick="openEditModal({
                                             id: {{ $guest->id }},
                                             name: {{ json_encode($guest->name) }},
-                                            email: {{ json_encode($guest->email ?? '') }},
                                             phone: {{ json_encode($guest->phone ?? '') }},
-                                            attending_count: {{ $guest->attending_count ?? 1 }},
                                             url: {{ json_encode(route('dashboard.guests.update', [$invitation, $guest])) }}
                                         })">
                                         <i class="fas fa-edit"></i>
@@ -138,16 +126,8 @@
                 <input type="text" id="edit_name" name="name" class="form-control" required>
             </div>
             <div class="form-group">
-                <label class="form-label">Email</label>
-                <input type="email" id="edit_email" name="email" class="form-control">
-            </div>
-            <div class="form-group">
                 <label class="form-label">No. HP</label>
                 <input type="tel" id="edit_phone" name="phone" class="form-control" placeholder="08xxxxxxxxxx">
-            </div>
-            <div class="form-group">
-                <label class="form-label">Jumlah Hadir</label>
-                <input type="number" id="edit_attending_count" name="attending_count" class="form-control" min="1" max="20">
             </div>
 
             <div style="display:flex;gap:1rem;margin-top:1.5rem">
@@ -161,11 +141,9 @@
 @push('scripts')
 <script>
 function openEditModal(guest) {
-    document.getElementById('edit_name').value           = guest.name;
-    document.getElementById('edit_email').value          = guest.email;
-    document.getElementById('edit_phone').value          = guest.phone;
-    document.getElementById('edit_attending_count').value = guest.attending_count;
-    document.getElementById('editGuestForm').action      = guest.url;
+    document.getElementById('edit_name').value      = guest.name;
+    document.getElementById('edit_phone').value     = guest.phone;
+    document.getElementById('editGuestForm').action = guest.url;
     const modal = document.getElementById('editGuestModal');
     modal.style.display = 'flex';
 }

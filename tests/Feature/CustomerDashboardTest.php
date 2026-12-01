@@ -43,4 +43,32 @@ class CustomerDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('Publikasi');
     }
+
+    public function test_guest_can_be_added_with_name_and_phone_only(): void
+    {
+        $customer = $this->customer();
+
+        $invitation = WeddingInvitation::create([
+            'user_id' => $customer->id,
+            'bride_name' => 'Ayu',
+            'groom_name' => 'Budi',
+            'status' => 'draft',
+        ]);
+
+        $this->actingAs($customer)->post(route('dashboard.guests.store', $invitation), [
+            'name' => 'Zaky',
+            'phone' => '08123456789',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('guests', [
+            'invitation_id' => $invitation->id,
+            'name' => 'Zaky',
+            'phone' => '08123456789',
+            'attending_count' => 1,
+        ]);
+
+        $this->get(route('dashboard.guests.index', $invitation))
+            ->assertOk()
+            ->assertSee('Kirim WA');
+    }
 }
