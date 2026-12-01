@@ -795,3 +795,162 @@
         font-size: 0.8rem;
     }
 }
+
+/* ============================================================
+   Editor Undangan
+   ============================================================ */
+.editor-bar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.editor-bar-main {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    flex-wrap: wrap;
+}
+
+.editor-back {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--gray-100);
+    color: var(--gray-700);
+    flex-shrink: 0;
+}
+
+.editor-back:hover { background: var(--gray-200); color: var(--gray-900); }
+
+.editor-heading { min-width: 0; flex: 1; }
+
+.editor-kicker {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    font-weight: 600;
+}
+
+.editor-heading-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.editor-heading-row strong { font-size: 1.05rem; color: var(--gray-900); }
+.editor-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.editor-actions form { display: inline; }
+
+.btn-publish {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+}
+.btn-publish:hover { color: #fff; transform: translateY(-1px); }
+
+.editor-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding: 0.35rem 0.75rem 0.7rem;
+    border-top: 1px solid var(--gray-100);
+    scrollbar-width: none;
+}
+.editor-tabs::-webkit-scrollbar { display: none; }
+
+.editor-tab {
+    white-space: nowrap;
+    padding: 0.45rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.editor-tab:hover { background: var(--gray-100); color: var(--gray-900); }
+.editor-tab.active { background: var(--primary-50); color: var(--primary-dark); }
+.editor-tab i { font-size: 0.8rem; }
+
+[id^="section-"] { scroll-margin-top: 150px; }
+
+.upload-preview {
+    width: 100%;
+    max-height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    border: 1px solid var(--gray-200);
+}
+
+/* Dashboard onboarding */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.progress-track {
+    height: 8px;
+    background: var(--gray-100);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.75rem;
+}
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 999px;
+}
+
+.checklist { list-style: none; display: grid; gap: 0.85rem; margin-top: 1rem; }
+.checklist li { display: flex; align-items: flex-start; gap: 0.75rem; }
+.checklist-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+}
+.checklist li.done .checklist-icon { background: rgba(16, 185, 129, 0.15); color: #047857; }
+.checklist-label { font-weight: 600; color: var(--gray-800); font-size: 0.9rem; line-height: 1.3; }
+.checklist-label a { color: inherit; }
+.checklist-hint { font-size: 0.78rem; color: var(--gray-500); }
+
+.rsvp-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--gray-100);
+}
+.rsvp-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+@media (max-width: 992px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .editor-bar { border-radius: var(--radius-lg); }
+    .editor-bar-main { padding: 0.75rem; gap: 0.65rem; }
+    .editor-actions { width: 100%; }
+    .editor-actions .btn { flex: 1; justify-content: center; }
+    .editor-heading-row strong { font-size: 0.95rem; }
+}

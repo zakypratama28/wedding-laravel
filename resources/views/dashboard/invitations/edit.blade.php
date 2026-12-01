@@ -3,23 +3,13 @@
 @section('page_title', 'Edit Undangan')
 
 @section('content')
-<div class="page-header">
-    <div>
-        <h2 class="page-title">Edit Undangan: {{ $invitation->couple_title }}</h2>
-        <p class="page-subtitle">Kode Undangan: <code>{{ $invitation->invitation_code }}</code></p>
-    </div>
-    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-        <a href="{{ route('invitation.show', $invitation->invitation_code) }}" target="_blank" class="btn btn-primary"><i class="fas fa-eye"></i> Lihat Live Undangan</a>
-        @include('dashboard.partials.share', ['invitation' => $invitation])
-        <a href="{{ route('dashboard.invitations.index') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Kembali</a>
-    </div>
-</div>
+@include('dashboard.partials.editor-nav')
 
 <form id="invitationForm" method="POST" action="{{ route('dashboard.invitations.update', $invitation) }}" enctype="multipart/form-data">
     @csrf @method('PUT')
     <div class="form-grid-2">
         {{-- Mempelai Wanita --}}
-        <div class="card">
+        <div class="card" id="section-mempelai">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-female text-primary"></i> Profil Mempelai Wanita</h3></div>
             <div class="card-body">
                 <div class="form-group">
@@ -79,7 +69,7 @@
         </div>
 
         {{-- Detail Acara --}}
-        <div class="card">
+        <div class="card" id="section-acara">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-calendar text-primary"></i> Waktu & Tanggal Acara</h3></div>
             <div class="card-body">
                 <div class="form-group">
@@ -102,7 +92,7 @@
         </div>
 
         {{-- Lokasi, Tema & Status --}}
-        <div class="card">
+        <div class="card" id="section-lokasi">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-map-marker-alt text-primary"></i> Lokasi, Tema & Status</h3></div>
             <div class="card-body">
                 <div class="form-group">
@@ -128,7 +118,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="form-group">
+                <div class="form-group" id="section-status">
                     <label class="form-label">Status Undangan</label>
                     <select name="status" class="form-control">
                         <option value="draft" {{ old('status', $invitation->status) === 'draft' ? 'selected' : '' }}>Draft (Hanya Anda yang dapat melihat)</option>
@@ -139,7 +129,7 @@
         </div>
 
         {{-- Foto Sampul, Galeri & Musik --}}
-        <div class="card form-grid-span-2">
+        <div class="card form-grid-span-2" id="section-foto">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-images text-primary"></i> Foto Sampul (Cover), Galeri & Musik Latar</h3></div>
             <div class="card-body form-grid-2">
                 <div class="form-group">
@@ -173,7 +163,7 @@
         </div>
 
         {{-- Amplop Digital & Hadiah --}}
-        <div class="card form-grid-span-2">
+        <div class="card form-grid-span-2" id="section-hadiah">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-gift text-primary"></i> Amplop Digital / Hadiah Pernikahan (Opsional)</h3></div>
             <div class="card-body form-grid-3">
                 <div class="form-group">
@@ -192,7 +182,7 @@
         </div>
 
         {{-- Cerita Cinta --}}
-        <div class="card form-grid-span-2">
+        <div class="card form-grid-span-2" id="section-cerita">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-heart text-primary"></i> Cerita Cinta — Momen Perjalanan Cinta (Zigzag Story)</h3></div>
             <div class="card-body">
                 <p style="color:var(--gray-600);margin-bottom:1.5rem;font-size:0.9rem"><i class="fas fa-info-circle"></i> Tambahkan momen-momen spesial perjalanan cinta Anda. Setiap momen akan ditampilkan secara zig-zag dengan foto di undangan.</p>

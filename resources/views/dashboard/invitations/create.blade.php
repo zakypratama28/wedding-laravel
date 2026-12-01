@@ -3,21 +3,13 @@
 @section('page_title', 'Buat Undangan Baru')
 
 @section('content')
-<div class="page-header">
-    <div>
-        <h2 class="page-title">Buat Undangan Baru</h2>
-        <p class="page-subtitle">Isi data, upload foto, dan sesuaikan detail undangan pernikahan Anda</p>
-    </div>
-    <a href="{{ route('dashboard.invitations.index') }}" class="btn btn-outline">
-        <i class="fas fa-arrow-left"></i> Kembali
-    </a>
-</div>
+@include('dashboard.partials.editor-nav')
 
 <form id="invitationForm" method="POST" action="{{ route('dashboard.invitations.store') }}" enctype="multipart/form-data">
     @csrf
     <div class="form-grid-2">
         {{-- Mempelai Wanita --}}
-        <div class="card">
+        <div class="card" id="section-mempelai">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-female text-primary"></i> Profil Mempelai Wanita</h3></div>
             <div class="card-body">
                 <div class="form-group">
@@ -67,7 +59,7 @@
         </div>
 
         {{-- Detail Acara --}}
-        <div class="card">
+        <div class="card" id="section-acara">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-calendar text-primary"></i> Waktu & Tanggal Acara</h3></div>
             <div class="card-body">
                 <div class="form-group">
@@ -90,7 +82,7 @@
         </div>
 
         {{-- Lokasi & Tema --}}
-        <div class="card">
+        <div class="card" id="section-lokasi">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-map-marker-alt text-primary"></i> Lokasi & Pilihan Tema</h3></div>
             <div class="card-body">
                 <div class="form-group">
@@ -120,7 +112,7 @@
         </div>
 
         {{-- Foto Sampul, Galeri & Musik --}}
-        <div class="card form-grid-span-2">
+        <div class="card form-grid-span-2" id="section-foto">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-images text-primary"></i> Foto Sampul (Cover), Galeri & Musik Latar</h3></div>
             <div class="card-body form-grid-2">
                 <div class="form-group">
@@ -142,7 +134,7 @@
         </div>
 
         {{-- Amplop Digital & Hadiah --}}
-        <div class="card form-grid-span-2">
+        <div class="card form-grid-span-2" id="section-hadiah">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-gift text-primary"></i> Amplop Digital / Hadiah Pernikahan (Opsional)</h3></div>
             <div class="card-body form-grid-3">
                 <div class="form-group">
@@ -161,7 +153,7 @@
         </div>
 
         {{-- Cerita Cinta --}}
-        <div class="card form-grid-span-2">
+        <div class="card form-grid-span-2" id="section-cerita">
             <div class="card-header"><h3 class="card-title"><i class="fas fa-heart text-primary"></i> Cerita Cinta — Momen Perjalanan Cinta (Zigzag Story)</h3></div>
             <div class="card-body">
                 <p style="color:var(--gray-600);margin-bottom:1.5rem;font-size:0.9rem"><i class="fas fa-info-circle"></i> Tambahkan momen-momen spesial perjalanan cinta Anda. Setiap momen akan ditampilkan secara zig-zag dengan foto di undangan.</p>

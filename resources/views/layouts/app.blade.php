@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="@yield('meta_description', 'Platform undangan pernikahan digital terlengkap')">
-    <title>@yield('title', 'Wedding Invitation') - Platform Undangan Digital</title>
+    <title>@yield('title', 'Weddintation') - Undangan Pernikahan Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -18,7 +18,7 @@
         <div class="container">
             <a href="{{ route('home') }}" class="navbar-brand">
                 <div class="navbar-brand-icon"><i class="fas fa-heart"></i></div>
-                <span class="navbar-brand-text">Wedding Invitation</span>
+                <span class="navbar-brand-text">Weddintation</span>
             </a>
             <ul class="navbar-menu">
                 <li><a href="{{ route('home') }}#features">Fitur</a></li>
@@ -51,7 +51,7 @@
                 <div>
                     <div class="footer-brand">
                         <div class="footer-brand-icon"><i class="fas fa-heart"></i></div>
-                        <span class="footer-brand-text">Wedding Invitation</span>
+                        <span class="footer-brand-text">Weddintation</span>
                     </div>
                     <p class="footer-description">Platform undangan pernikahan digital terlengkap.</p>
                     <div class="social-links">
@@ -84,7 +84,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; {{ date('Y') }} Wedding Invitation. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} Weddintation. All rights reserved.</p>
                 <p>Made with <i class="fas fa-heart" style="color:#ef4444"></i> in Indonesia</p>
             </div>
         </div>

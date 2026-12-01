@@ -3,14 +3,32 @@
 @section('page_title', 'Dashboard')
 
 @section('content')
+@php
+    $main = $mainInvitation;
+    $steps = [
+        ['icon' => 'fa-envelope-open-text', 'label' => 'Buat undangan pertama', 'done' => $invitations->isNotEmpty(), 'url' => route('dashboard.invitations.create')],
+        ['icon' => 'fa-calendar-check', 'label' => 'Lengkapi tanggal & lokasi acara', 'done' => $main && $main->wedding_date && $main->venue_name, 'url' => $main ? route('dashboard.invitations.edit', $main) : route('dashboard.invitations.create')],
+        ['icon' => 'fa-camera', 'label' => 'Upload foto cover & galeri', 'done' => $main && $main->cover_photo, 'url' => $main ? route('dashboard.invitations.edit', $main).'#section-foto' : route('dashboard.invitations.create')],
+        ['icon' => 'fa-users', 'label' => 'Tambahkan daftar tamu', 'done' => $stats['total_guests'] > 0, 'url' => $main ? route('dashboard.guests.index', $main) : route('dashboard.invitations.create')],
+        ['icon' => 'fa-bullhorn', 'label' => 'Publish & bagikan undangan', 'done' => $main && $main->status === 'published', 'url' => $main ? route('dashboard.invitations.edit', $main).'#section-status' : route('dashboard.invitations.create')],
+    ];
+    $done = collect($steps)->where('done', true)->count();
+    $percent = (int) round($done / count($steps) * 100);
+@endphp
+
 <div class="page-header">
     <div>
         <h2 class="page-title">Selamat Datang, {{ auth()->user()->name }}! 👋</h2>
         <p class="page-subtitle">Kelola undangan pernikahan digital Anda</p>
     </div>
-    <a href="{{ route('dashboard.invitations.create') }}" class="btn btn-primary">
-        <i class="fas fa-plus"></i> Buat Undangan
-    </a>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        @if($mainInvitation && $mainInvitation->status === 'published')
+            @include('dashboard.partials.share', ['invitation' => $mainInvitation, 'compact' => true])
+        @endif
+        <a href="{{ route('dashboard.invitations.create') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Buat Undangan
+        </a>
+    </div>
 </div>
 
 {{-- Stats --}}
@@ -30,6 +48,50 @@
         </div>
     </div>
     @endforeach
+</div>
+
+{{-- Persiapan & RSVP Terbaru --}}
+<div class="dashboard-grid">
+    <div class="card">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center">
+            <h3 class="card-title">Persiapan Undangan</h3>
+            <span style="font-size:.85rem;font-weight:600;color:var(--primary)">{{ $done }}/{{ count($steps) }} selesai</span>
+        </div>
+        <div class="card-body">
+            <div class="progress-track"><div class="progress-fill" style="width:{{ $percent }}%"></div></div>
+            <ul class="checklist">
+                @foreach($steps as $step)
+                    <li class="{{ $step['done'] ? 'done' : '' }}">
+                        <span class="checklist-icon"><i class="fas {{ $step['done'] ? 'fa-check' : $step['icon'] }}"></i></span>
+                        <div>
+                            <div class="checklist-label"><a href="{{ $step['url'] }}">{{ $step['label'] }}</a></div>
+                            <div class="checklist-hint">{{ $step['done'] ? 'Selesai' : 'Klik untuk melanjutkan' }}</div>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header" style="display:flex;justify-content:space-between;align-items:center">
+            <h3 class="card-title">RSVP Terbaru</h3>
+            <a href="{{ route('dashboard.rsvp.index') }}" class="btn btn-sm btn-outline">Lihat Semua</a>
+        </div>
+        <div class="card-body">
+            @forelse($recentRsvps as $guest)
+                <div class="rsvp-item">
+                    <div>
+                        <div style="font-weight:600;font-size:.9rem">{{ $guest->name }}</div>
+                        <div style="font-size:.78rem;color:var(--gray-500)">{{ $guest->invitation?->couple_title }}</div>
+                    </div>
+                    <span class="badge badge-{{ $guest->rsvp_badge }}">{{ $guest->rsvp_label }}</span>
+                </div>
+            @empty
+                <p style="color:var(--gray-500);margin:0;font-size:.9rem">Belum ada RSVP masuk. Bagikan undangan agar tamu dapat mengonfirmasi kehadiran.</p>
+            @endforelse
+        </div>
+    </div>
 </div>
 
 {{-- Invitations List --}}
