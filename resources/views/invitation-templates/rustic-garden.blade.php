@@ -67,6 +67,20 @@
     $musicUrl = null;
     $musicType = 'audio/mpeg';
 
+    if (! $musicSource) {
+        $musicCandidates = [
+            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a',
+            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.mp3',
+        ];
+
+        foreach ($musicCandidates as $musicFile) {
+            if (file_exists(public_path($musicFile))) {
+                $musicSource = $musicFile;
+                break;
+            }
+        }
+    }
+
     if ($musicSource) {
         $musicUrl = str_starts_with($musicSource, 'http')
             ? $musicSource

@@ -27,6 +27,7 @@ class IvoryEleganceTest extends TestCase
             ->assertSee('QS. Ar-Rum: 21')
             ->assertSee('Akad Nikah')
             ->assertSee('Walimatul')
+            ->assertSee('Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a')
             ->assertDontSee('Galeri Foto');
     }
 
