@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
+use App\Mail\VerificationCodeMail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
@@ -16,7 +20,7 @@ class User extends Authenticatable
         'name', 'email', 'password', 'phone', 'avatar', 'role_id', 'is_active',
     ];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = ['password', 'remember_token', 'verification_code'];
 
     protected function casts(): array
     {
@@ -24,6 +28,8 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'verification_expires_at' => 'datetime',
+            'verification_sent_at' => 'datetime',
         ];
     }
 
@@ -45,6 +51,20 @@ class User extends Authenticatable
     }
 
     /* ---- Helpers ---- */
+
+    public function sendVerificationCode(): void
+    {
+        $code = (string) random_int(100000, 999999);
+
+        $this->forceFill([
+            'verification_code' => Hash::make($code),
+            'verification_expires_at' => now()->addMinutes(10),
+            'verification_attempts' => 0,
+            'verification_sent_at' => now(),
+        ])->save();
+
+        Mail::to($this->email)->send(new VerificationCodeMail($this, $code));
+    }
 
     public function isAdmin(): bool
     {

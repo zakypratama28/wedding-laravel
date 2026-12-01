@@ -10,6 +10,7 @@
     </div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap">
         <a href="{{ route('invitation.show', $invitation->invitation_code) }}" target="_blank" class="btn btn-primary"><i class="fas fa-eye"></i> Lihat Live Undangan</a>
+        @include('dashboard.partials.share', ['invitation' => $invitation])
         <a href="{{ route('dashboard.invitations.index') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Kembali</a>
     </div>
 </div>
@@ -153,7 +154,7 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Lagu / Musik Latar (URL MP3)</label>
-                    <input type="text" name="custom_music" class="form-control" value="{{ old('custom_music', $invitation->custom_music ?? 'https://www.bensound.com/bensound-music/bensound-love.mp3') }}" placeholder="https://...">
+                    <input type="text" name="custom_music" class="form-control" value="{{ old('custom_music', $invitation->custom_music) }}" placeholder="https://...">
                     <small style="color:var(--gray-500)">Link file audio MP3 yang berputar saat undangan dibuka.</small>
                 </div>
                 <div class="form-group form-grid-span-2">

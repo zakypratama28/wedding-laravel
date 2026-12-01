@@ -130,7 +130,7 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Lagu / Musik Latar (URL MP3)</label>
-                    <input type="text" name="custom_music" class="form-control" value="{{ old('custom_music', 'https://www.bensound.com/bensound-music/bensound-love.mp3') }}" placeholder="https://...">
+                    <input type="text" name="custom_music" class="form-control" value="{{ old('custom_music') }}" placeholder="https://...">
                     <small style="color:var(--gray-500)">Audio yang berputar otomatis saat tombol Buka Undangan diklik.</small>
                 </div>
                 <div class="form-group form-grid-span-2">

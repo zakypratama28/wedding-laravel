@@ -8,12 +8,17 @@ use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
-    public function showForm()
+    public function showForm(Request $request)
     {
+        if ($request->filled('theme_id')) {
+            $request->session()->put('theme_id', $request->integer('theme_id'));
+        }
+
         return view('auth.register');
     }
 
@@ -24,6 +29,7 @@ class RegisterController extends Controller
             'email' => 'required|email|max:100|unique:users,email',
             'password' => ['required', 'confirmed', Password::min(6)],
             'phone' => 'nullable|string|max:20',
+            'theme_id' => 'nullable|integer|exists:invitation_themes,id',
         ], [
             'name.required' => 'Nama wajib diisi.',
             'email.required' => 'Email wajib diisi.',
@@ -48,7 +54,20 @@ class RegisterController extends Controller
 
         auth()->login($user);
 
-        return redirect()->route('dashboard.index')
-            ->with('success', 'Selamat datang, '.$user->name.'! Akun Anda berhasil dibuat.');
+        if ($request->filled('theme_id')) {
+            $request->session()->put('theme_id', $request->integer('theme_id'));
+        }
+
+        try {
+            $user->sendVerificationCode();
+        } catch (\Throwable $e) {
+            Log::error('Gagal mengirim kode verifikasi: '.$e->getMessage());
+
+            return redirect()->route('verification.notice')
+                ->with('error', 'Akun berhasil dibuat, tetapi kode verifikasi gagal dikirim. Klik "Kirim Ulang Kode".');
+        }
+
+        return redirect()->route('verification.notice')
+            ->with('success', 'Akun berhasil dibuat. Kode verifikasi sudah dikirim ke '.$user->email.'.');
     }
 }

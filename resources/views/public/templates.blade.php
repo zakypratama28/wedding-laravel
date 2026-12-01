@@ -217,7 +217,7 @@
                                         <i class="fas fa-check"></i> Gunakan Tema
                                     </a>
                                 @else
-                                    <a href="{{ route('register') }}" class="btn btn-primary" style="flex:1; text-align:center; padding:0.6rem; border-radius:8px; font-weight:600">
+                                    <a href="{{ route('register', ['theme_id' => $theme->id]) }}" class="btn btn-primary" style="flex:1; text-align:center; padding:0.6rem; border-radius:8px; font-weight:600">
                                         <i class="fas fa-check"></i> Gunakan Tema
                                     </a>
                                 @endauth

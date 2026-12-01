@@ -69,7 +69,7 @@
 </form>
 
 <div class="auth-footer">
-    <p>Sudah punya akun? <a href="{{ route('login') }}">Masuk di sini</a></p>
+    <p>Sudah punya akun? <a href="{{ route('login', session('theme_id') ? ['theme_id' => session('theme_id')] : []) }}">Masuk di sini</a></p>
     <p style="margin-top:.5rem"><a href="{{ route('home') }}"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a></p>
 </div>
 

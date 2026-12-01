@@ -6,11 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
 {
-    public function showForm()
+    public function showForm(Request $request)
     {
+        if ($request->filled('theme_id')) {
+            $request->session()->put('theme_id', $request->integer('theme_id'));
+        }
+
         return view('auth.login');
     }
 
@@ -40,8 +45,38 @@ class LoginController extends Controller
 
             ActivityLog::record($user->id, 'login', 'User logged in');
 
-            return $user->isAdmin()
-                ? redirect()->route('admin.dashboard')
+            if ($request->filled('theme_id')) {
+                $request->session()->put('theme_id', $request->integer('theme_id'));
+            }
+
+            if ($user->isAdmin()) {
+                return redirect()->route('admin.dashboard');
+            }
+
+            if (! $user->hasVerifiedEmail()) {
+                $sent = true;
+
+                try {
+                    if (! $user->verification_code || $user->verification_expires_at?->isPast()) {
+                        $user->sendVerificationCode();
+                    }
+                } catch (\Throwable $e) {
+                    Log::error('Gagal mengirim kode verifikasi: '.$e->getMessage());
+                    $sent = false;
+                }
+
+                return redirect()->route('verification.notice')->with(
+                    $sent ? 'success' : 'error',
+                    $sent
+                        ? 'Masukkan kode verifikasi yang dikirim ke '.$user->email.'.'
+                        : 'Kode verifikasi gagal dikirim. Klik "Kirim Ulang Kode".'
+                );
+            }
+
+            $themeId = $request->session()->pull('theme_id');
+
+            return $themeId
+                ? redirect()->intended(route('dashboard.invitations.create', ['theme_id' => $themeId]))
                 : redirect()->intended(route('dashboard.index'));
         }
 

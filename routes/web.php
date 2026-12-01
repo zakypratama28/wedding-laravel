@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\InvitationController as AdminInvitation;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AIController;
+use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Dashboard\GuestController;
@@ -35,8 +36,15 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
+// ── Email Verification ─────────────────────────────────────────────────────
+Route::middleware('auth')->group(function () {
+    Route::get('/verify-email', [EmailVerificationController::class, 'notice'])->name('verification.notice');
+    Route::post('/verify-email', [EmailVerificationController::class, 'verify'])->middleware('throttle:6,1')->name('verification.verify');
+    Route::post('/verify-email/resend', [EmailVerificationController::class, 'resend'])->middleware('throttle:3,1')->name('verification.resend');
+});
+
 // ── Customer Dashboard ─────────────────────────────────────────────────────
-Route::middleware(['auth', 'customer'])->prefix('dashboard')->name('dashboard.')->group(function () {
+Route::middleware(['auth', 'customer', 'verified'])->prefix('dashboard')->name('dashboard.')->group(function () {
 
     Route::get('/', [HomeController::class,       'index'])->name('index');
 

@@ -26,9 +26,20 @@ Salin `.env.production.example` menjadi `.env`, lalu isi:
 APP_KEY=base64:...
 DB_PASSWORD=...
 DB_ROOT_PASSWORD=...
+RESEND_API_KEY=re_...
 ```
 
 `APP_URL` harus `https://weddintation.pertamaport.my.id`.
+
+Email memakai Resend. Verifikasi domain `weddintation.pertamaport.my.id` di dashboard Resend, lalu tambahkan record DNS (MX/TXT/DKIM) yang diberikan ke Cloudflare. Pengirim default:
+
+```env
+MAIL_MAILER=resend
+MAIL_FROM_ADDRESS="noreply@weddintation.pertamaport.my.id"
+MAIL_FROM_NAME="Weddintation"
+```
+
+Selama domain belum verified atau kode hanya masuk log, jangan biarkan pendaftaran publik aktif.
 
 ## 3. Database dari lokal
 

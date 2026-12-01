@@ -54,7 +54,7 @@
 </form>
 
 <div class="auth-footer">
-    <p>Belum punya akun? <a href="{{ route('register') }}">Daftar sekarang</a></p>
+    <p>Belum punya akun? <a href="{{ route('register', session('theme_id') ? ['theme_id' => session('theme_id')] : []) }}">Daftar sekarang</a></p>
     <p style="margin-top:.5rem"><a href="{{ route('home') }}"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a></p>
 </div>
 
