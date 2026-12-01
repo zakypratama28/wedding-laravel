@@ -42,6 +42,18 @@
             $musicExtension = strtolower(pathinfo(parse_url($musicSource, PHP_URL_PATH) ?: $musicSource, PATHINFO_EXTENSION));
             $musicType = in_array($musicExtension, ['m4a', 'mp4'], true) ? 'audio/mp4' : 'audio/mpeg';
         }
+
+        $countdownTarget = null;
+
+        if ($invitation->wedding_date) {
+            $countdownTime = $invitation->wedding_time ? substr((string) $invitation->wedding_time, 0, 5) : '10:00';
+
+            try {
+                $countdownTarget = $invitation->wedding_date->copy()->setTimeFromTimeString($countdownTime);
+            } catch (\Throwable $e) {
+                $countdownTarget = $invitation->wedding_date->copy()->setTime(10, 0);
+            }
+        }
     @endphp
 
     <style>
@@ -491,6 +503,13 @@
         }
         .count-num { display: block; font-family: var(--display); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 600; line-height: 1; color: var(--maroon); }
         .count-label { display: block; margin-top: 6px; font-size: .52rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+        .countdown-note {
+            margin: 24px auto 0;
+            text-align: center;
+            font-family: var(--display);
+            font-size: clamp(1.25rem, 4vw, 1.8rem);
+            color: var(--maroon);
+        }
 
         /* ── Events ────────────────────────────────────── */
         .event-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -526,6 +545,7 @@
         /* ── Story ─────────────────────────────────────── */
         .story-list { max-width: 900px; margin: 0 auto; display: grid; gap: 34px; }
         .story-item { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+        .story-item > * { min-width: 0; }
         .story-item:nth-child(even) .story-photo { order: 2; }
         .story-photo {
             aspect-ratio: 4 / 3;
@@ -551,10 +571,11 @@
             background: rgba(247, 239, 232, .055);
             border: 1px solid rgba(216, 176, 140, .24);
             backdrop-filter: blur(8px);
+            overflow-wrap: anywhere;
         }
         .story-date { font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
-        .story-title { font-family: var(--display); font-size: 1.8rem; margin: 6px 0 8px; color: var(--cream); }
-        .story-desc { color: rgba(247, 239, 232, .72); font-size: .92rem; }
+        .story-title { font-family: var(--display); font-size: 1.8rem; margin: 6px 0 8px; color: var(--cream); overflow-wrap: anywhere; }
+        .story-desc { color: rgba(247, 239, 232, .72); font-size: .92rem; overflow-wrap: anywhere; word-break: break-word; }
         .story-text { max-width: 720px; margin: 0 auto; text-align: center; color: rgba(247, 239, 232, .78); font-size: 1.02rem; }
 
         /* ── Gallery ───────────────────────────────────── */
@@ -736,6 +757,11 @@
             .bottom-nav a i { font-size: .85rem; }
             .couple-grid, .event-grid, .story-item { grid-template-columns: 1fr; }
             .story-item:nth-child(even) .story-photo { order: 0; }
+            .story-list { gap: 22px; }
+            .story-item { gap: 16px; }
+            .story-photo { aspect-ratio: 16 / 11; }
+            .story-card { padding: 20px; }
+            .story-title { font-size: 1.5rem; }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
@@ -750,6 +776,9 @@
             .form-row { grid-template-columns: 1fr; }
             .gallery-grid { gap: 9px; }
             .gallery-item { border-width: 3px; border-radius: 13px; }
+            .story-photo { aspect-ratio: 4 / 3; }
+            .story-card { padding: 18px; }
+            .story-desc { font-size: .88rem; }
             .couple-photo { width: 148px; height: 148px; }
             .cover-card { padding: 8px; }
             .cover-frame { inset: 10px; }
@@ -1012,6 +1041,7 @@
                     <div class="count-cell"><span class="count-num" id="minutes">00</span><span class="count-label">Menit</span></div>
                     <div class="count-cell"><span class="count-num" id="seconds">00</span><span class="count-label">Detik</span></div>
                 </div>
+                <p class="countdown-note" id="countdownNote" hidden>Hari Bahagia Telah Tiba</p>
             </div>
         </section>
 
@@ -1293,13 +1323,20 @@
         updateActiveNav();
 
         function updateCountdown() {
-            @if($invitation->wedding_date)
-                const target = new Date('{{ $invitation->wedding_date->format('Y-m-d') }}T{{ $invitation->wedding_time ?? '10:00' }}:00').getTime();
+            @if($countdownTarget)
+                const target = new Date(@json($countdownTarget->toIso8601String())).getTime();
             @else
                 const target = Date.now() + 30 * 24 * 60 * 60 * 1000;
             @endif
 
             const distance = target - Date.now();
+            const countdown = document.getElementById('countdown');
+            const note = document.getElementById('countdownNote');
+            const ended = distance < 0;
+
+            if (countdown) countdown.style.display = ended ? 'none' : '';
+            if (note) note.hidden = ! ended;
+
             const pad = (value) => String(value).padStart(2, '0');
             const days = Math.max(0, Math.floor(distance / 86400000));
             const hours = Math.max(0, Math.floor((distance % 86400000) / 3600000));

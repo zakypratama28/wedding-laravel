@@ -162,6 +162,7 @@ class WeddingInvitation extends Model
             $this->bride_photo,
             $this->groom_photo,
             $this->cover_photo,
+            $this->custom_music,
         ];
 
         foreach ($this->gallery_photos ?? [] as $photo) {

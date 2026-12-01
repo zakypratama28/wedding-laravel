@@ -142,11 +142,7 @@
                     <input type="file" name="cover_photo" class="form-control" accept="image/*">
                     <small style="color:var(--gray-500)">Upload foto cover baru untuk mengganti.</small>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Lagu / Musik Latar (URL MP3)</label>
-                    <input type="text" name="custom_music" class="form-control" value="{{ old('custom_music', $invitation->custom_music) }}" placeholder="https://...">
-                    <small style="color:var(--gray-500)">Link file audio MP3 yang berputar saat undangan dibuka.</small>
-                </div>
+                @include('dashboard.partials.music-field')
                 <div class="form-group form-grid-span-2">
                     <label class="form-label">Galeri Foto Momen Bahagia</label>
                     @if(is_array($invitation->gallery_photos) && count($invitation->gallery_photos) > 0)

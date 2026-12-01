@@ -120,11 +120,7 @@
                     <input type="file" name="cover_photo" class="form-control" accept="image/*">
                     <small style="color:var(--gray-500)">Foto layar utama saat undangan dibuka.</small>
                 </div>
-                <div class="form-group">
-                    <label class="form-label">Lagu / Musik Latar (URL MP3)</label>
-                    <input type="text" name="custom_music" class="form-control" value="{{ old('custom_music') }}" placeholder="https://...">
-                    <small style="color:var(--gray-500)">Audio yang berputar otomatis saat tombol Buka Undangan diklik.</small>
-                </div>
+                @include('dashboard.partials.music-field')
                 <div class="form-group form-grid-span-2">
                     <label class="form-label">Upload Galeri Foto Pernikahan (Bisa Pilih Banyak Foto)</label>
                     <input type="file" name="gallery_photos[]" class="form-control" accept="image/*" multiple>

@@ -48,7 +48,9 @@ class InvitationController extends Controller
             'bank_name' => 'nullable|string|max:100',
             'bank_account_number' => 'nullable|string|max:100',
             'bank_account_name' => 'nullable|string|max:100',
-            'custom_music' => 'nullable|string|max:500',
+            'custom_music' => $this->musicRules(),
+            'music_file' => 'nullable|file|mimes:mp3,m4a|max:10240',
+            'remove_music' => 'nullable|boolean',
             'theme_id' => 'nullable|exists:invitation_themes,id',
             'bride_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
             'groom_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
@@ -122,6 +124,16 @@ class InvitationController extends Controller
             $data['gallery_photos'] = $galleryPaths;
         }
 
+        unset($data['music_file'], $data['remove_music']);
+
+        if ($request->boolean('remove_music')) {
+            $data['custom_music'] = null;
+        } elseif ($request->hasFile('music_file')) {
+            $data['custom_music'] = $request->file('music_file')->store('invitations/music', 'public');
+        } elseif (($data['custom_music'] ?? null) === '') {
+            $data['custom_music'] = null;
+        }
+
         $invitation = WeddingInvitation::create($data);
 
         return redirect()->route('dashboard.invitations.edit', $invitation)
@@ -160,7 +172,9 @@ class InvitationController extends Controller
             'bank_name' => 'nullable|string|max:100',
             'bank_account_number' => 'nullable|string|max:100',
             'bank_account_name' => 'nullable|string|max:100',
-            'custom_music' => 'nullable|string|max:500',
+            'custom_music' => $this->musicRules(),
+            'music_file' => 'nullable|file|mimes:mp3,m4a|max:10240',
+            'remove_music' => 'nullable|boolean',
             'theme_id' => 'nullable|exists:invitation_themes,id',
             'status' => 'in:draft,published',
             'bride_photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
@@ -213,6 +227,7 @@ class InvitationController extends Controller
         unset($data['milestones'], $data['milestone_photos']);
 
         $oldFiles = [];
+        $oldMusic = $invitation->custom_music;
 
         if ($request->hasFile('bride_photo')) {
             $oldFiles[] = $invitation->bride_photo;
@@ -234,11 +249,27 @@ class InvitationController extends Controller
             $data['gallery_photos'] = $existingGallery;
         }
 
+        unset($data['music_file'], $data['remove_music']);
+
+        if ($request->boolean('remove_music')) {
+            $data['custom_music'] = null;
+        } elseif ($request->hasFile('music_file')) {
+            $data['custom_music'] = $request->file('music_file')->store('invitations/music', 'public');
+        } elseif (($data['custom_music'] ?? null) === '') {
+            $data['custom_music'] = null;
+        }
+
         $oldMilestonePhotos = collect($invitation->love_story_milestones ?? [])
             ->pluck('photo')
             ->filter();
 
         $invitation->update($data);
+
+        $newMusic = array_key_exists('custom_music', $data) ? $data['custom_music'] : $oldMusic;
+
+        if ($oldMusic && $newMusic !== $oldMusic && str_starts_with($oldMusic, 'invitations/music/')) {
+            $this->deleteOldFile($oldMusic);
+        }
 
         foreach (array_filter($oldFiles) as $oldFile) {
             $this->deleteOldFile($oldFile);
@@ -259,6 +290,22 @@ class InvitationController extends Controller
 
         return redirect()->route('dashboard.invitations.index')
             ->with('success', 'Undangan berhasil dihapus.');
+    }
+
+    private function musicRules(): array
+    {
+        return [
+            'nullable', 'string', 'max:500',
+            function (string $attribute, $value, \Closure $fail) {
+                if ($value
+                    && ! str_starts_with($value, 'http')
+                    && ! str_starts_with($value, 'invitations/music/')
+                    && ! str_starts_with($value, 'music/')
+                    && ! str_starts_with($value, 'storage/')) {
+                    $fail('Isi URL audio lengkap (http/https) atau upload file musik.');
+                }
+            },
+        ];
     }
 
     private function deleteOldFile(?string $path): void
