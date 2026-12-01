@@ -141,12 +141,12 @@
                             </td>
                             <td data-label="Tamu">{{ $inv->guests()->count() }}</td>
                             <td data-label="Aksi">
-                                <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end">
-                                    <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit">
-                                        <i class="fas fa-edit"></i>
+                                <div class="dashboard-guest-actions">
+                                    <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit undangan">
+                                        <i class="fas fa-edit"></i> Edit
                                     </a>
-                                    <a href="{{ route('dashboard.guests.index', $inv) }}" class="btn btn-sm btn-outline" title="Tamu">
-                                        <i class="fas fa-users"></i>
+                                    <a href="{{ route('dashboard.guests.index', $inv) }}" class="btn btn-sm btn-primary" title="Kelola daftar tamu">
+                                        <i class="fas fa-users"></i> Daftar Tamu
                                     </a>
                                 </div>
                             </td>

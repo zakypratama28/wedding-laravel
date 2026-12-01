@@ -1055,3 +1055,44 @@
     .empty-state { padding: 2rem 1rem; }
     .empty-state .btn { width: 100%; justify-content: center; }
 }
+
+/* Tombol aksi undangan di dashboard */
+.dashboard-guest-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.invitation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.action-label-mobile { display: none; }
+
+@media (max-width: 768px) {
+    .dashboard-guest-actions,
+    .invitation-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+    }
+
+    .dashboard-guest-actions .btn,
+    .invitation-actions .btn,
+    .invitation-actions form,
+    .invitation-actions form .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.6rem 0.5rem;
+        font-size: 0.82rem;
+    }
+
+    .action-label-mobile {
+        display: inline;
+        margin-left: 0.3rem;
+    }
+}

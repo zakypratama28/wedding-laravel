@@ -46,14 +46,14 @@
                             </td>
                             <td data-label="Views">{{ number_format($inv->views_count) }}</td>
                             <td data-label="Aksi">
-                                <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end">
-                                    <a href="{{ route('invitation.show', $inv->invitation_code) }}" target="_blank" class="btn btn-sm btn-primary" title="Lihat Live Undangan"><i class="fas fa-eye"></i></a>
+                                <div class="invitation-actions">
+                                    <a href="{{ route('invitation.show', $inv->invitation_code) }}" target="_blank" class="btn btn-sm btn-primary" title="Lihat Live Undangan"><i class="fas fa-eye"></i><span class="action-label-mobile">Lihat</span></a>
                                     @include('dashboard.partials.share', ['invitation' => $inv, 'compact' => true])
-                                    <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit"><i class="fas fa-edit"></i></a>
-                                    <a href="{{ route('dashboard.guests.index', $inv) }}" class="btn btn-sm btn-outline" title="Tamu"><i class="fas fa-users"></i></a>
+                                    <a href="{{ route('dashboard.invitations.edit', $inv) }}" class="btn btn-sm btn-outline" title="Edit"><i class="fas fa-edit"></i><span class="action-label-mobile">Edit</span></a>
+                                    <a href="{{ route('dashboard.guests.index', $inv) }}" class="btn btn-sm btn-outline" title="Tamu"><i class="fas fa-users"></i><span class="action-label-mobile">Tamu</span></a>
                                     <form method="POST" action="{{ route('dashboard.invitations.destroy', $inv) }}" onsubmit="return confirm('Hapus undangan ini?')">
                                         @csrf @method('DELETE')
-                                        <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff" title="Hapus"><i class="fas fa-trash"></i></button>
+                                        <button type="submit" class="btn btn-sm" style="background:var(--danger);color:#fff" title="Hapus"><i class="fas fa-trash"></i><span class="action-label-mobile">Hapus</span></button>
                                     </form>
                                 </div>
                             </td>

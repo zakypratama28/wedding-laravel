@@ -39,6 +39,10 @@ class CustomerDashboardTest extends TestCase
             'status' => 'draft',
         ]);
 
+        $this->get(route('dashboard.index'))
+            ->assertOk()
+            ->assertSee('Daftar Tamu');
+
         $this->get(route('dashboard.invitations.edit', $invitation))
             ->assertOk()
             ->assertSee('Publikasi');
