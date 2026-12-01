@@ -14,6 +14,19 @@ class InvitationDemoTest extends TestCase
         }
     }
 
+    public function test_all_templates_expose_mobile_button_navigation(): void
+    {
+        foreach (InvitationTheme::availableTemplates() as $template) {
+            if ($template === 'maroon-3d') {
+                continue;
+            }
+
+            $this->get(route('invitation.demo', $template))
+                ->assertOk()
+                ->assertSee('invitation-quick-nav', false);
+        }
+    }
+
     public function test_maroon_3d_uses_bottom_navigation(): void
     {
         $this->get(route('invitation.demo', 'maroon-3d'))

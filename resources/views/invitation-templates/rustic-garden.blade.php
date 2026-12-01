@@ -846,5 +846,6 @@
             });
         }
     </script>
+    @include('invitation-templates.partials.quick-nav')
 </body>
 </html>
