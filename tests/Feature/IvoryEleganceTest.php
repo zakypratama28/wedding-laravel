@@ -29,6 +29,9 @@ class IvoryEleganceTest extends TestCase
             ->assertSee('Walimatul')
             ->assertSee('Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a')
             ->assertSee('data-reveal', false)
+            ->assertSee('data-words', false)
+            ->assertSee('corner-floral', false)
+            ->assertSee('spin-ornament', false)
             ->assertSee('scroll-cue', false)
             ->assertDontSee('Galeri Foto');
     }

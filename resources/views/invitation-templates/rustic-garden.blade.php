@@ -146,7 +146,7 @@
             justify-content: center;
             padding: 24px;
             overflow: hidden;
-            transition: transform .95s cubic-bezier(.77, 0, .18, 1), opacity .8s ease;
+            transition: transform .85s cubic-bezier(.77, 0, .18, 1) .42s, opacity .7s ease .42s;
         }
         .cover.is-open { transform: translateY(-100%); opacity: 0; pointer-events: none; }
         .cover-bg {
@@ -155,15 +155,17 @@
             background-position: center;
             background-size: cover;
             transform: scale(1.04);
+            transition: transform 1s ease, opacity .8s ease;
         }
         .cover-overlay {
             position: absolute;
             inset: 0;
             background: linear-gradient(180deg, rgba(20, 16, 12, .50) 0%, rgba(20, 16, 12, .62) 45%, rgba(20, 16, 12, .88) 100%);
+            transition: opacity .75s ease;
         }
         .cover-frame {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             width: min(560px, 100%);
             padding: clamp(30px, 6vw, 56px) clamp(22px, 6vw, 48px);
             text-align: center;
@@ -172,6 +174,26 @@
             outline-offset: 8px;
             background: rgba(25, 19, 15, .26);
             backdrop-filter: blur(3px);
+            transition: transform .75s cubic-bezier(.2, .7, .2, 1), opacity .6s ease;
+        }
+        .cover.is-open .cover-frame {
+            transform: translateY(-34px) scale(.985);
+            opacity: 0;
+            transition-delay: 0s;
+        }
+        .cover.is-open .cover-overlay {
+            opacity: 0;
+            transition-delay: .10s;
+        }
+        .cover.is-open .cover-bg {
+            animation: none;
+            transform: scale(1.12) translateY(-3%);
+            opacity: 0;
+            transition-delay: .18s;
+        }
+        .cover.is-open .scroll-cue {
+            opacity: 0;
+            transition: opacity .3s ease;
         }
         .cover-frame::before,
         .cover-frame::after {
@@ -338,7 +360,13 @@
             outline-offset: 7px;
             box-shadow: var(--shadow);
         }
-        .portrait img { width: 100%; height: 100%; object-fit: cover; }
+        .portrait img {
+            position: relative;
+            top: -8%;
+            width: 100%;
+            height: 116%;
+            object-fit: cover;
+        }
         .quote {
             max-width: 720px;
             margin: 0 auto;
@@ -749,6 +777,8 @@
             transform-origin: top;
             animation: cue 2.2s ease-in-out infinite;
         }
+        .opening .scroll-cue { color: var(--gold-deep); }
+        .opening .scroll-cue span { background: var(--gold); }
         @keyframes cue {
             0%, 100% { transform: scaleY(.35); opacity: .25; }
             50% { transform: scaleY(1); opacity: .9; }
@@ -788,6 +818,62 @@
         }
         .portrait:hover img { transform: scale(1.04); }
 
+        .corner-floral {
+            position: absolute;
+            z-index: 1;
+            width: min(180px, 26vw);
+            color: var(--gold);
+            opacity: .55;
+            pointer-events: none;
+        }
+        .corner-floral svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            transform-origin: 18% 82%;
+            animation: floralSway 9s ease-in-out infinite;
+        }
+        .corner-floral--tl { top: 12px; left: 12px; }
+        .corner-floral--br { right: 12px; bottom: 12px; transform: rotate(180deg); }
+        .corner-floral--br svg { animation-delay: 2.4s; }
+        @keyframes floralSway {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.4deg); }
+        }
+
+        .spin-ornament {
+            position: absolute;
+            top: 46px;
+            left: 50%;
+            z-index: 0;
+            width: min(430px, 92vw);
+            transform: translateX(-50%);
+            color: var(--gold);
+            opacity: .24;
+            pointer-events: none;
+        }
+        .spin-ornament svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            animation: spinSlow 90s linear infinite;
+        }
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
+        .opening { overflow: hidden; }
+        .opening .container { position: relative; z-index: 1; }
+
+        [data-words] .word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity .5s ease, transform .5s ease;
+            transition-delay: calc(var(--word-index, 0) * 42ms);
+        }
+        [data-words].is-revealed .word {
+            opacity: 1;
+            transform: none;
+        }
+
         .event-card {
             transition: transform .35s ease, box-shadow .35s ease;
         }
@@ -815,6 +901,8 @@
             .cover-bg,
             .cover-frame > *,
             .scroll-cue span,
+            .corner-floral svg,
+            .spin-ornament svg,
             .event-card.is-revealed .event-icon,
             .count-num.tick {
                 animation: none !important;
@@ -823,14 +911,19 @@
                 opacity: 1;
                 transform: none;
             }
-            [data-reveal] {
+            [data-reveal],
+            [data-words] .word {
                 opacity: 1;
                 transform: none;
                 transition: none;
             }
             .portrait img,
             .event-card,
-            .top-nav {
+            .top-nav,
+            .cover,
+            .cover-bg,
+            .cover-overlay,
+            .cover-frame {
                 transition: none;
             }
         }
@@ -888,6 +981,37 @@
         <div class="cover-bg" style="background-image:url('{{ $invitation->cover_photo_url }}')" aria-hidden="true"></div>
         <div class="cover-overlay" aria-hidden="true"></div>
 
+        <div class="corner-floral corner-floral--tl" aria-hidden="true">
+            <svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+                <path d="M12 208C58 168 88 124 96 68C100 40 116 20 146 10"/>
+                <path d="M46 174C64 164 84 164 102 172"/>
+                <path d="M64 148C82 140 100 140 116 148"/>
+                <path d="M79 120C95 112 111 112 126 119"/>
+                <path d="M89 92C102 84 116 84 129 90"/>
+                <path d="M42 184C34 166 38 148 54 134"/>
+                <path d="M60 156C52 139 56 122 72 110"/>
+                <path d="M78 128C70 112 74 97 88 86"/>
+                <circle cx="148" cy="9" r="2.2" fill="currentColor" stroke="none"/>
+                <circle cx="104" cy="171" r="1.6" fill="currentColor" stroke="none"/>
+                <circle cx="128" cy="90" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+        </div>
+        <div class="corner-floral corner-floral--br" aria-hidden="true">
+            <svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+                <path d="M12 208C58 168 88 124 96 68C100 40 116 20 146 10"/>
+                <path d="M46 174C64 164 84 164 102 172"/>
+                <path d="M64 148C82 140 100 140 116 148"/>
+                <path d="M79 120C95 112 111 112 126 119"/>
+                <path d="M89 92C102 84 116 84 129 90"/>
+                <path d="M42 184C34 166 38 148 54 134"/>
+                <path d="M60 156C52 139 56 122 72 110"/>
+                <path d="M78 128C70 112 74 97 88 86"/>
+                <circle cx="148" cy="9" r="2.2" fill="currentColor" stroke="none"/>
+                <circle cx="104" cy="171" r="1.6" fill="currentColor" stroke="none"/>
+                <circle cx="128" cy="90" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+        </div>
+
         <div class="cover-frame">
             <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
             <p class="cover-kicker">The Wedding Of</p>
@@ -904,12 +1028,29 @@
             </button>
             <p class="cover-hint">Wedding Invitation</p>
         </div>
-
-        <div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
     </section>
 
     <main>
         <section class="section opening" id="home">
+            <div class="spin-ornament" aria-hidden="true">
+                <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="120" cy="120" r="112" stroke-dasharray="2 9" opacity=".6"/>
+                    <circle cx="120" cy="120" r="96"/>
+                    <g opacity=".75">
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z"/>
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z" transform="rotate(45 120 120)"/>
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z" transform="rotate(90 120 120)"/>
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z" transform="rotate(135 120 120)"/>
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z" transform="rotate(180 120 120)"/>
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z" transform="rotate(225 120 120)"/>
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z" transform="rotate(270 120 120)"/>
+                        <path d="M120 20C130 48 130 72 120 92C110 72 110 48 120 20Z" transform="rotate(315 120 120)"/>
+                    </g>
+                    <circle cx="120" cy="120" r="20"/>
+                    <circle cx="120" cy="120" r="4" fill="currentColor" stroke="none"/>
+                </svg>
+            </div>
+
             <div class="container narrow center">
                 <div class="portrait" data-reveal="zoom">
                     <img src="{{ $invitation->cover_photo_url }}" alt="Foto {{ $invitation->couple_title }}">
@@ -927,9 +1068,11 @@
                     @endif
                 </div>
 
-                <p class="greeting" data-reveal style="--delay:80ms">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
-                <p class="opening-copy" data-reveal style="--delay:140ms">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, semoga ridho-Mu tercurah mengiringi pernikahan kami:</p>
+                <p class="greeting" data-reveal data-words style="--delay:80ms">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                <p class="opening-copy" data-reveal data-words style="--delay:140ms">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, semoga ridho-Mu tercurah mengiringi pernikahan kami:</p>
             </div>
+
+            <div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
         </section>
 
         <section class="section section-soft" id="couple">
@@ -1212,7 +1355,7 @@
 
             window.setTimeout(function () {
                 cover.style.display = 'none';
-            }, 1000);
+            }, 1400);
         }
 
         function toggleAudio() {
@@ -1296,6 +1439,58 @@
                 }
             });
         });
+
+        document.querySelectorAll('[data-words]').forEach(function (element) {
+            const words = element.textContent.trim().split(/\s+/);
+            element.textContent = '';
+
+            words.forEach(function (word, index) {
+                const span = document.createElement('span');
+                span.className = 'word';
+                span.style.setProperty('--word-index', index);
+                span.textContent = word;
+                element.appendChild(span);
+
+                if (index < words.length - 1) {
+                    element.appendChild(document.createTextNode(' '));
+                }
+            });
+        });
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const portraitImage = document.querySelector('.portrait img');
+
+        if (portraitImage && !reduceMotion) {
+            let ticking = false;
+
+            const updatePortraitParallax = function () {
+                const portrait = portraitImage.closest('.portrait');
+                if (!portrait) return;
+
+                const rect = portrait.getBoundingClientRect();
+                const viewport = window.innerHeight;
+
+                if (rect.bottom < -60 || rect.top > viewport + 60) return;
+
+                const progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+                const offset = Math.max(-10, Math.min(10, progress * 18));
+
+                portraitImage.style.transform = 'translate3d(0, ' + offset + 'px, 0) scale(1.04)';
+            };
+
+            const requestPortraitUpdate = function () {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(function () {
+                    updatePortraitParallax();
+                    ticking = false;
+                });
+            };
+
+            window.addEventListener('scroll', requestPortraitUpdate, { passive: true });
+            window.addEventListener('resize', updatePortraitParallax);
+            updatePortraitParallax();
+        }
 
         const revealItems = document.querySelectorAll('[data-reveal]');
         let revealStarted = false;
