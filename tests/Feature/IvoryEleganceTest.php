@@ -28,6 +28,8 @@ class IvoryEleganceTest extends TestCase
             ->assertSee('Akad Nikah')
             ->assertSee('Walimatul')
             ->assertSee('Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a')
+            ->assertSee('data-reveal', false)
+            ->assertSee('scroll-cue', false)
             ->assertDontSee('Galeri Foto');
     }
 

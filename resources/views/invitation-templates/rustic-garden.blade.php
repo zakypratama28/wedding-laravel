@@ -702,6 +702,139 @@
         .music-btn.playing i { animation: spin 4s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
+        /* ── Motion ─────────────────────────────────────── */
+        .cover-bg {
+            animation: coverZoom 18s ease-out both;
+        }
+        @keyframes coverZoom {
+            from { transform: scale(1.12); }
+            to { transform: scale(1.04); }
+        }
+
+        .cover-frame > * {
+            opacity: 0;
+            transform: translateY(14px);
+            animation: coverItem .85s cubic-bezier(.2, .7, .2, 1) forwards;
+        }
+        .cover-frame > :nth-child(1) { animation-delay: .10s; }
+        .cover-frame > :nth-child(2) { animation-delay: .20s; }
+        .cover-frame > :nth-child(3) { animation-delay: .32s; }
+        .cover-frame > :nth-child(4) { animation-delay: .44s; }
+        .cover-frame > :nth-child(5) { animation-delay: .56s; }
+        .cover-frame > :nth-child(6) { animation-delay: .68s; }
+        .cover-frame > :nth-child(7) { animation-delay: .80s; }
+        @keyframes coverItem {
+            to { opacity: 1; transform: none; }
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            z-index: 2;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            color: rgba(255, 252, 243, .5);
+            font-size: .48rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+        }
+        .scroll-cue span {
+            width: 1px;
+            height: 30px;
+            background: var(--gold);
+            transform-origin: top;
+            animation: cue 2.2s ease-in-out infinite;
+        }
+        @keyframes cue {
+            0%, 100% { transform: scaleY(.35); opacity: .25; }
+            50% { transform: scaleY(1); opacity: .9; }
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translate3d(0, 28px, 0);
+            transition: opacity .85s ease, transform .85s cubic-bezier(.2, .7, .2, 1);
+            transition-delay: var(--delay, 0ms);
+            will-change: opacity, transform;
+        }
+        [data-reveal="left"] { transform: translate3d(-28px, 0, 0); }
+        [data-reveal="right"] { transform: translate3d(28px, 0, 0); }
+        [data-reveal="zoom"] { transform: scale(.95); }
+        [data-reveal].is-revealed {
+            opacity: 1;
+            transform: none;
+            will-change: auto;
+        }
+
+        .section-head .kicker::after {
+            content: '';
+            display: block;
+            width: 44px;
+            height: 1px;
+            margin: 10px auto 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform .8s ease .2s;
+        }
+        .section-head.is-revealed .kicker::after { transform: scaleX(1); }
+
+        .portrait img {
+            transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
+        }
+        .portrait:hover img { transform: scale(1.04); }
+
+        .event-card {
+            transition: transform .35s ease, box-shadow .35s ease;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 28px 55px rgba(37, 37, 37, .11);
+        }
+        .event-card.is-revealed .event-icon {
+            animation: iconIn .8s cubic-bezier(.2, .7, .2, 1) both;
+        }
+        @keyframes iconIn {
+            from { opacity: 0; transform: scale(.7) rotate(-8deg); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .count-num.tick { animation: numPulse .35s ease; }
+        @keyframes numPulse {
+            50% { transform: translateY(-3px) scale(1.05); color: var(--ivory); }
+        }
+
+        .top-nav { transition: box-shadow .3s ease; }
+        .top-nav.scrolled { box-shadow: 0 8px 24px rgba(37, 37, 37, .08); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cover-bg,
+            .cover-frame > *,
+            .scroll-cue span,
+            .event-card.is-revealed .event-icon,
+            .count-num.tick {
+                animation: none !important;
+            }
+            .cover-frame > * {
+                opacity: 1;
+                transform: none;
+            }
+            [data-reveal] {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .portrait img,
+            .event-card,
+            .top-nav {
+                transition: none;
+            }
+        }
+
         /* ── Responsive ────────────────────────────────── */
         @media (max-width: 900px) {
             .top-nav { display: none; }
@@ -771,18 +904,20 @@
             </button>
             <p class="cover-hint">Wedding Invitation</p>
         </div>
+
+        <div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
     </section>
 
     <main>
         <section class="section opening" id="home">
             <div class="container narrow center">
-                <div class="portrait">
+                <div class="portrait" data-reveal="zoom">
                     <img src="{{ $invitation->cover_photo_url }}" alt="Foto {{ $invitation->couple_title }}">
                 </div>
 
                 <p class="kicker">Bismillahirrahmanirrahim</p>
 
-                <div class="quote">
+                <div class="quote" data-reveal>
                     @if($invitation->opening_quote)
                         <p class="translation quote-custom">{!! nl2br(e($invitation->opening_quote)) !!}</p>
                     @else
@@ -792,20 +927,20 @@
                     @endif
                 </div>
 
-                <p class="greeting">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
-                <p class="opening-copy">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, semoga ridho-Mu tercurah mengiringi pernikahan kami:</p>
+                <p class="greeting" data-reveal style="--delay:80ms">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                <p class="opening-copy" data-reveal style="--delay:140ms">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, semoga ridho-Mu tercurah mengiringi pernikahan kami:</p>
             </div>
         </section>
 
         <section class="section section-soft" id="couple">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head" data-reveal>
                     <p class="kicker">The Bride &amp; The Groom</p>
                     <h2 class="h2">Mempelai</h2>
                 </div>
 
                 <div class="couple-grid">
-                    <article class="couple-card">
+                    <article class="couple-card" data-reveal="left">
                         <p class="role">The Bride</p>
                         <h3 class="couple-name">{{ $invitation->bride_name }}</h3>
                         <p class="couple-parents">
@@ -821,7 +956,7 @@
 
                     <div class="amp">&amp;</div>
 
-                    <article class="couple-card">
+                    <article class="couple-card" data-reveal="right" style="--delay:120ms">
                         <p class="role">The Groom</p>
                         <h3 class="couple-name">{{ $invitation->groom_name }}</h3>
                         <p class="couple-parents">
@@ -840,14 +975,14 @@
 
         <section class="section events" id="events">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head" data-reveal>
                     <p class="kicker">Save The Date</p>
                     <h2 class="h2">Wedding Event</h2>
                     <p class="lead">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.</p>
                 </div>
 
                 <div class="event-grid">
-                    <article class="event-card">
+                    <article class="event-card" data-reveal>
                         <div class="event-icon"><i class="fas fa-ring"></i></div>
                         <p class="event-label">Akad Nikah</p>
                         <h3 class="event-date">{{ $invitation->akad_date?->translatedFormat('l, d F Y') ?? $invitation->wedding_date_formatted ?? '-' }}</h3>
@@ -863,7 +998,7 @@
                         @endif
                     </article>
 
-                    <article class="event-card">
+                    <article class="event-card" data-reveal style="--delay:120ms">
                         <div class="event-icon"><i class="fas fa-glass-cheers"></i></div>
                         <p class="event-label">Walimatul ‘Urs</p>
                         <h3 class="event-date">{{ $invitation->wedding_date_formatted ?? '-' }}</h3>
@@ -881,13 +1016,13 @@
                 </div>
 
                 @if($mapEmbedUrl)
-                    <div class="map-frame">
+                    <div class="map-frame" data-reveal="zoom">
                         <iframe src="{{ $mapEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Peta lokasi acara"></iframe>
                     </div>
                 @endif
 
                 @if($calendarUrl)
-                    <div class="calendar-row">
+                    <div class="calendar-row" data-reveal>
                         <a href="{{ $calendarUrl }}" target="_blank" rel="noopener" class="calendar-link">
                             <i class="fas fa-calendar-plus"></i> Save The Date
                         </a>
@@ -902,7 +1037,7 @@
                 <h2 class="h2">Menuju Hari Bahagia</h2>
                 <p class="lead">Kami menantikan kehadiran dan doa restu dari Bapak/Ibu/Saudara/i.</p>
 
-                <div class="countdown" id="countdown" aria-label="Hitung mundur hari pernikahan">
+                <div class="countdown" id="countdown" data-reveal aria-label="Hitung mundur hari pernikahan">
                     <div class="count-cell"><span class="count-num" id="days">00</span><span class="count-label">Hari</span></div>
                     <div class="count-cell"><span class="count-num" id="hours">00</span><span class="count-label">Jam</span></div>
                     <div class="count-cell"><span class="count-num" id="minutes">00</span><span class="count-label">Menit</span></div>
@@ -915,15 +1050,15 @@
         @if($invitation->bank_name || $invitation->bank_account_number || $invitation->bank_name_2 || $invitation->bank_account_number_2)
             <section class="section" id="gift">
                 <div class="container">
-                    <div class="section-head">
+                    <div class="section-head" data-reveal>
                         <p class="kicker">Wedding Gift</p>
                         <h2 class="h2">Tanda Kasih</h2>
                     </div>
-                    <p class="gift-note">Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang ingin memberikan tanda kasih untuk kami, dapat melalui:</p>
+                    <p class="gift-note" data-reveal>Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang ingin memberikan tanda kasih untuk kami, dapat melalui:</p>
 
                     <div class="gift-grid">
                         @if($invitation->bank_name || $invitation->bank_account_number)
-                            <article class="gift-card">
+                            <article class="gift-card" data-reveal>
                                 <p class="kicker">{{ $invitation->bank_name ?? 'Rekening 1' }}</p>
                                 <p class="gift-number">{{ $invitation->bank_account_number ?? '-' }}</p>
                                 <p class="gift-owner">{{ $invitation->bank_account_name ?? $invitation->couple_title }}</p>
@@ -936,7 +1071,7 @@
                         @endif
 
                         @if($invitation->bank_name_2 || $invitation->bank_account_number_2)
-                            <article class="gift-card">
+                            <article class="gift-card" data-reveal style="--delay:120ms">
                                 <p class="kicker">{{ $invitation->bank_name_2 ?? 'Rekening 2' }}</p>
                                 <p class="gift-number">{{ $invitation->bank_account_number_2 ?? '-' }}</p>
                                 <p class="gift-owner">{{ $invitation->bank_account_name_2 ?? $invitation->couple_title }}</p>
@@ -954,13 +1089,13 @@
 
         <section class="section rsvp-section" id="rsvp">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head" data-reveal>
                     <p class="kicker">RSVP</p>
                     <h2 class="h2">Konfirmasi Kehadiran</h2>
                     <p class="lead">Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
                 </div>
 
-                <div class="rsvp-card">
+                <div class="rsvp-card" data-reveal>
                     @if(session('rsvp_success'))
                         <div class="alert"><i class="fas fa-check-circle"></i> {{ session('rsvp_success') }}</div>
                     @endif
@@ -1026,7 +1161,7 @@
         </section>
 
         <footer class="closing" id="thanks">
-            <div class="container">
+            <div class="container" data-reveal>
                 <p class="kicker">Thank You</p>
                 <h2 class="closing-names">{{ $invitation->couple_title }}</h2>
                 <p class="closing-note">Suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.</p>
@@ -1049,6 +1184,7 @@
         <style>
             .cover { display: none !important; }
             body.locked { overflow: auto !important; }
+            [data-reveal] { opacity: 1 !important; transform: none !important; }
         </style>
     </noscript>
 
@@ -1063,6 +1199,7 @@
 
             cover.classList.add('is-open');
             document.body.classList.remove('locked');
+            window.setTimeout(initReveal, 300);
 
             if (audio) {
                 audio.play().then(function () {
@@ -1119,6 +1256,13 @@
                 document.getElementById('hours').textContent = pad(hours);
                 document.getElementById('minutes').textContent = pad(minutes);
                 document.getElementById('seconds').textContent = pad(seconds);
+
+                const secondsEl = document.getElementById('seconds');
+                if (secondsEl) {
+                    secondsEl.classList.remove('tick');
+                    void secondsEl.offsetWidth;
+                    secondsEl.classList.add('tick');
+                }
             }
 
             updateCountdown();
@@ -1152,6 +1296,39 @@
                 }
             });
         });
+
+        const revealItems = document.querySelectorAll('[data-reveal]');
+        let revealStarted = false;
+
+        function initReveal() {
+            if (revealStarted) return;
+            revealStarted = true;
+
+            if ('IntersectionObserver' in window && revealItems.length) {
+                const revealObserver = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+                revealItems.forEach(function (item) {
+                    revealObserver.observe(item);
+                });
+            } else {
+                revealItems.forEach(function (item) {
+                    item.classList.add('is-revealed');
+                });
+            }
+        }
+
+        const topNav = document.querySelector('.top-nav');
+        if (topNav) {
+            window.addEventListener('scroll', function () {
+                topNav.classList.toggle('scrolled', window.scrollY > 24);
+            }, { passive: true });
+        }
     </script>
 
     @include('invitation-templates.partials.quick-nav')
