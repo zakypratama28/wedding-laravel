@@ -682,12 +682,12 @@
 
         /* ── Responsive ────────────────────────────────── */
         @media (max-width: 900px) {
-            .top-nav { display: none; }
             .event-grid { grid-template-columns: 1fr; }
             .map-frame { aspect-ratio: 4 / 3; }
             .cover-wayang { width: 150px; opacity: .55; }
         }
         @media (max-width: 768px) {
+            .top-nav { display: none; }
             .container { width: min(100% - 32px, 1060px); }
             .section { padding: 66px 0; }
             .couple-grid { grid-template-columns: 1fr; gap: 16px; }
