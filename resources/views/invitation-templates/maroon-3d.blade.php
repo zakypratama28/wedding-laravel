@@ -1457,5 +1457,6 @@
             });
         }
     </script>
+    @include('invitation-templates.partials.motion')
 </body>
 </html>

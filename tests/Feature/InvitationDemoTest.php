@@ -27,6 +27,15 @@ class InvitationDemoTest extends TestCase
         }
     }
 
+    public function test_all_templates_include_the_motion_layer(): void
+    {
+        foreach (InvitationTheme::availableTemplates() as $template) {
+            $this->get(route('invitation.demo', $template))
+                ->assertOk()
+                ->assertSee('motion-reveal', false);
+        }
+    }
+
     public function test_maroon_3d_uses_bottom_navigation(): void
     {
         $this->get(route('invitation.demo', 'maroon-3d'))

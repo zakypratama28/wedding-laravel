@@ -154,3 +154,5 @@
     updateActive();
 })();
 </script>
+
+@include('invitation-templates.partials.motion')
