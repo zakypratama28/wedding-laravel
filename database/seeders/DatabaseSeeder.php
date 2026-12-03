@@ -68,6 +68,15 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/traditional-javanese.jpg',
             ],
             [
+                'name' => 'Wayang Kencana',
+                'slug' => 'wayang-kencana',
+                'category' => 'traditional',
+                'description' => 'Nuansa wayang kulit hitam-emas dengan ornamen gunungan, mega mendung, dan animasi yang megah.',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/wayang-kencana.png',
+            ],
+            [
                 'name' => 'Floral Romance',
                 'slug' => 'floral-romance',
                 'category' => 'floral',
