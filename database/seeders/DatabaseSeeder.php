@@ -158,6 +158,15 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/peony-floral.png',
             ],
             [
+                'name' => 'Peppy Garden',
+                'slug' => 'peppy-garden',
+                'category' => 'floral',
+                'description' => 'Nuansa taman hijau sage dan peach dengan kartu floral, countdown, galeri, dan animasi lembut.',
+                'is_premium' => false,
+                'price' => 0,
+                'thumbnail' => 'themes/peppy-garden.png',
+            ],
+            [
                 'name' => 'Cinematic Story',
                 'slug' => 'cinematic-story',
                 'category' => 'modern',
