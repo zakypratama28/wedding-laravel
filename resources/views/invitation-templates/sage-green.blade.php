@@ -507,6 +507,56 @@
     </section>
 
     <!-- Couple Section -->
+    <!-- Story Zigzag -->
+    @if($invitation->love_story_milestones && count($invitation->love_story_milestones) > 0)
+    <section class="section" id="story">
+        <div class="section-container">
+            <div class="section-head">
+                <span class="section-subtitle">Our Story</span>
+                <h2 class="section-title">Kisah Kasih Kami</h2>
+                <div class="sage-divider">🌿 &bull; 🌿 &bull; 🌿</div>
+            </div>
+
+            <div class="story-timeline">
+                @foreach($invitation->love_story_milestones as $idx => $m)
+                @php $isRev = $idx % 2 !== 0; @endphp
+                <div class="story-row {{ $isRev ? 'reverse' : '' }}">
+                    <div>
+                        @if(!empty($m['photo']))
+                        <div class="story-photo-box">
+                            <img src="{{ str_starts_with($m['photo'], 'http') ? $m['photo'] : asset('storage/'.$m['photo']) }}" alt="{{ $m['title'] ?? 'Momen' }}">
+                        </div>
+                        @else
+                        <div class="story-photo-box" style="display:flex;align-items:center;justify-content:center;background:var(--sage-soft)">
+                            <i class="fas fa-heart" style="font-size:3rem;color:var(--sage-light);opacity:0.5"></i>
+                        </div>
+                        @endif
+                    </div>
+                    <div>
+                        @if(!empty($m['date']))<p style="font-size:0.8rem;letter-spacing:2px;color:var(--sage-primary);text-transform:uppercase;margin-bottom:0.5rem;font-weight:600">{{ $m['date'] }}</p>@endif
+                        <h3 class="story-title">{{ $m['title'] ?? 'Momen' }}</h3>
+                        @if(!empty($m['description']))<p style="color:var(--text-sub);line-height:1.8;font-size:0.95rem">{{ $m['description'] }}</p>@endif
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @elseif($invitation->love_story)
+    <section class="section" id="story">
+        <div class="section-container">
+            <div class="section-head">
+                <span class="section-subtitle">Our Story</span>
+                <h2 class="section-title">Kisah Kasih Kami</h2>
+                <div class="sage-divider">🌿 &bull; 🌿 &bull; 🌿</div>
+            </div>
+            <div style="max-width:750px;margin:0 auto;text-align:center;color:var(--text-sub);font-size:1.05rem;line-height:2">
+                {!! nl2br(e($invitation->love_story)) !!}
+            </div>
+        </div>
+    </section>
+    @endif
+
     <section class="section" id="couple">
         <div class="section-container">
             <div class="section-head">
@@ -593,56 +643,6 @@
             @endif
         </div>
     </section>
-
-    <!-- Story Zigzag -->
-    @if($invitation->love_story_milestones && count($invitation->love_story_milestones) > 0)
-    <section class="section" id="story">
-        <div class="section-container">
-            <div class="section-head">
-                <span class="section-subtitle">Our Story</span>
-                <h2 class="section-title">Kisah Kasih Kami</h2>
-                <div class="sage-divider">🌿 &bull; 🌿 &bull; 🌿</div>
-            </div>
-
-            <div class="story-timeline">
-                @foreach($invitation->love_story_milestones as $idx => $m)
-                @php $isRev = $idx % 2 !== 0; @endphp
-                <div class="story-row {{ $isRev ? 'reverse' : '' }}">
-                    <div>
-                        @if(!empty($m['photo']))
-                        <div class="story-photo-box">
-                            <img src="{{ str_starts_with($m['photo'], 'http') ? $m['photo'] : asset('storage/'.$m['photo']) }}" alt="{{ $m['title'] ?? 'Momen' }}">
-                        </div>
-                        @else
-                        <div class="story-photo-box" style="display:flex;align-items:center;justify-content:center;background:var(--sage-soft)">
-                            <i class="fas fa-heart" style="font-size:3rem;color:var(--sage-light);opacity:0.5"></i>
-                        </div>
-                        @endif
-                    </div>
-                    <div>
-                        @if(!empty($m['date']))<p style="font-size:0.8rem;letter-spacing:2px;color:var(--sage-primary);text-transform:uppercase;margin-bottom:0.5rem;font-weight:600">{{ $m['date'] }}</p>@endif
-                        <h3 class="story-title">{{ $m['title'] ?? 'Momen' }}</h3>
-                        @if(!empty($m['description']))<p style="color:var(--text-sub);line-height:1.8;font-size:0.95rem">{{ $m['description'] }}</p>@endif
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-    @elseif($invitation->love_story)
-    <section class="section" id="story">
-        <div class="section-container">
-            <div class="section-head">
-                <span class="section-subtitle">Our Story</span>
-                <h2 class="section-title">Kisah Kasih Kami</h2>
-                <div class="sage-divider">🌿 &bull; 🌿 &bull; 🌿</div>
-            </div>
-            <div style="max-width:750px;margin:0 auto;text-align:center;color:var(--text-sub);font-size:1.05rem;line-height:2">
-                {!! nl2br(e($invitation->love_story)) !!}
-            </div>
-        </div>
-    </section>
-    @endif
 
     <!-- Gallery -->
     <section class="section" id="gallery" style="background:var(--sage-soft)">

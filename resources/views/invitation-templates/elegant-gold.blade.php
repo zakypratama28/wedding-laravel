@@ -357,6 +357,28 @@
         </div>
     </section>
 
+    <!-- Gallery Section -->
+    <section class="section section-light" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Our Moments</p>
+                <h2 class="section-title">Galeri Foto Pernikahan</h2>
+                <p class="section-desc">Momen-momen indah yang telah kami lalui bersama.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                @foreach($invitation->gallery_photo_urls as $idx => $photoUrl)
+                    <div class="gallery-item">
+                        <img src="{{ $photoUrl }}" alt="Galeri Foto {{ $idx + 1 }}">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <!-- Story Section -->
     @if($invitation->love_story_milestones && count($invitation->love_story_milestones) > 0)
     <section class="story-section" id="story">
@@ -405,28 +427,6 @@
         </div>
     </section>
     @endif
-
-    <!-- Gallery Section -->
-    <section class="section section-light" id="gallery">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Our Moments</p>
-                <h2 class="section-title">Galeri Foto Pernikahan</h2>
-                <p class="section-desc">Momen-momen indah yang telah kami lalui bersama.</p>
-            </div>
-            
-            <div class="gallery-grid">
-                @foreach($invitation->gallery_photo_urls as $idx => $photoUrl)
-                    <div class="gallery-item">
-                        <img src="{{ $photoUrl }}" alt="Galeri Foto {{ $idx + 1 }}">
-                        <div class="gallery-overlay">
-                            <i class="fas fa-heart"></i>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
 
     <!-- Amplop Digital Section -->
     @if($invitation->bank_name)

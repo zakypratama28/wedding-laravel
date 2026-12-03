@@ -36,6 +36,26 @@ class InvitationDemoTest extends TestCase
         }
     }
 
+    public function test_differentiated_section_orders(): void
+    {
+        $this->get(route('invitation.demo', 'minimalist-white'))
+            ->assertOk()
+            ->assertSeeInOrder(['id="gallery"', 'id="story"'], false);
+
+        $this->get(route('invitation.demo', 'navy-elegance'))
+            ->assertOk()
+            ->assertSeeInOrder(['id="events"', 'id="couple"'], false)
+            ->assertSeeInOrder(['id="gallery"', 'id="story"'], false);
+
+        $this->get(route('invitation.demo', 'sage-green'))
+            ->assertOk()
+            ->assertSeeInOrder(['id="story"', 'id="couple"'], false);
+
+        $this->get(route('invitation.demo', 'elegant-gold'))
+            ->assertOk()
+            ->assertSeeInOrder(['id="gallery"', 'id="story"'], false);
+    }
+
     public function test_maroon_3d_uses_bottom_navigation(): void
     {
         $this->get(route('invitation.demo', 'maroon-3d'))

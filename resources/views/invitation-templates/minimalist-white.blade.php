@@ -585,6 +585,25 @@
         </div>
     </section>
 
+    <!-- Gallery -->
+    <section class="section section-warm" id="gallery">
+        <div class="section-container">
+            <div class="section-head">
+                <span class="section-tag">Captured Moments</span>
+                <h2 class="section-title">Photo Gallery</h2>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="gallery-grid">
+                @foreach($invitation->gallery_photo_urls as $img)
+                <div class="gallery-tile">
+                    <img src="{{ $img }}" alt="Gallery Image">
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     <!-- Story Zigzag -->
     @if($invitation->love_story_milestones && count($invitation->love_story_milestones) > 0)
     <section class="section" id="story">
@@ -634,25 +653,6 @@
         </div>
     </section>
     @endif
-
-    <!-- Gallery -->
-    <section class="section section-warm" id="gallery">
-        <div class="section-container">
-            <div class="section-head">
-                <span class="section-tag">Captured Moments</span>
-                <h2 class="section-title">Photo Gallery</h2>
-                <div class="divider-line"></div>
-            </div>
-
-            <div class="gallery-grid">
-                @foreach($invitation->gallery_photo_urls as $img)
-                <div class="gallery-tile">
-                    <img src="{{ $img }}" alt="Gallery Image">
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
 
     <!-- Amplop Digital -->
     @if($invitation->bank_name)

@@ -483,45 +483,6 @@
     </section>
 
     <!-- Couple Section -->
-    <section class="section" id="couple">
-        <div class="section-container">
-            <div class="section-head">
-                <span class="section-badge">Together In Love</span>
-                <h2 class="section-title">Mempelai Pengantin</h2>
-                <div class="silver-divider">✦</div>
-            </div>
-
-            <div class="couple-grid">
-                <!-- Bride -->
-                <div class="couple-box">
-                    <div class="couple-photo-circ">
-                        <img src="{{ $invitation->bride_photo_url }}" alt="{{ $invitation->bride_name }}">
-                    </div>
-                    <h3 class="couple-person-name">{{ $invitation->bride_name }}</h3>
-                    <p style="color:var(--silver-sparkle);line-height:1.7">
-                        Putri tercinta dari:<br>
-                        <strong>Bapak {{ $invitation->bride_father ?? '-' }}</strong><br>
-                        &amp; <strong>Ibu {{ $invitation->bride_mother ?? '-' }}</strong>
-                    </p>
-                </div>
-
-                <!-- Groom -->
-                <div class="couple-box">
-                    <div class="couple-photo-circ">
-                        <img src="{{ $invitation->groom_photo_url }}" alt="{{ $invitation->groom_name }}">
-                    </div>
-                    <h3 class="couple-person-name">{{ $invitation->groom_name }}</h3>
-                    <p style="color:var(--silver-sparkle);line-height:1.7">
-                        Putra tercinta dari:<br>
-                        <strong>Bapak {{ $invitation->groom_father ?? '-' }}</strong><br>
-                        &amp; <strong>Ibu {{ $invitation->groom_mother ?? '-' }}</strong>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Events Section -->
     <section class="section section-alt" id="events">
         <div class="section-container">
             <div class="section-head">
@@ -567,6 +528,64 @@
                 </a>
             </div>
             @endif
+        </div>
+    </section>
+
+    <section class="section" id="couple">
+        <div class="section-container">
+            <div class="section-head">
+                <span class="section-badge">Together In Love</span>
+                <h2 class="section-title">Mempelai Pengantin</h2>
+                <div class="silver-divider">✦</div>
+            </div>
+
+            <div class="couple-grid">
+                <!-- Bride -->
+                <div class="couple-box">
+                    <div class="couple-photo-circ">
+                        <img src="{{ $invitation->bride_photo_url }}" alt="{{ $invitation->bride_name }}">
+                    </div>
+                    <h3 class="couple-person-name">{{ $invitation->bride_name }}</h3>
+                    <p style="color:var(--silver-sparkle);line-height:1.7">
+                        Putri tercinta dari:<br>
+                        <strong>Bapak {{ $invitation->bride_father ?? '-' }}</strong><br>
+                        &amp; <strong>Ibu {{ $invitation->bride_mother ?? '-' }}</strong>
+                    </p>
+                </div>
+
+                <!-- Groom -->
+                <div class="couple-box">
+                    <div class="couple-photo-circ">
+                        <img src="{{ $invitation->groom_photo_url }}" alt="{{ $invitation->groom_name }}">
+                    </div>
+                    <h3 class="couple-person-name">{{ $invitation->groom_name }}</h3>
+                    <p style="color:var(--silver-sparkle);line-height:1.7">
+                        Putra tercinta dari:<br>
+                        <strong>Bapak {{ $invitation->groom_father ?? '-' }}</strong><br>
+                        &amp; <strong>Ibu {{ $invitation->groom_mother ?? '-' }}</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <!-- Gallery -->
+    <section class="section section-alt" id="gallery">
+        <div class="section-container">
+            <div class="section-head">
+                <span class="section-badge">Memories</span>
+                <h2 class="section-title">Galeri Foto</h2>
+                <div class="silver-divider">✦</div>
+            </div>
+
+            <div class="gallery-grid">
+                @foreach($invitation->gallery_photo_urls as $img)
+                <div class="gallery-card">
+                    <img src="{{ $img }}" alt="Galeri">
+                </div>
+                @endforeach
+            </div>
         </div>
     </section>
 
@@ -619,25 +638,6 @@
         </div>
     </section>
     @endif
-
-    <!-- Gallery -->
-    <section class="section section-alt" id="gallery">
-        <div class="section-container">
-            <div class="section-head">
-                <span class="section-badge">Memories</span>
-                <h2 class="section-title">Galeri Foto</h2>
-                <div class="silver-divider">✦</div>
-            </div>
-
-            <div class="gallery-grid">
-                @foreach($invitation->gallery_photo_urls as $img)
-                <div class="gallery-card">
-                    <img src="{{ $img }}" alt="Galeri">
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
 
     <!-- Amplop Digital -->
     @if($invitation->bank_name)
