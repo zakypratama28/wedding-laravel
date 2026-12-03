@@ -99,7 +99,7 @@
     <title>{{ $invitation->couple_title }} — The Wedding Of</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -163,6 +163,15 @@
             background: linear-gradient(180deg, rgba(20, 16, 12, .50) 0%, rgba(20, 16, 12, .62) 45%, rgba(20, 16, 12, .88) 100%);
             transition: opacity .75s ease;
         }
+        .cover-texture {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: url('{{ asset('assets/img/themes/ivory-elegance/cover-texture.jpg') }}') center/cover;
+            opacity: .16;
+            mix-blend-mode: soft-light;
+            pointer-events: none;
+        }
         .cover-frame {
             position: relative;
             z-index: 2;
@@ -185,6 +194,7 @@
             opacity: 0;
             transition-delay: .10s;
         }
+        .cover.is-open .cover-texture { opacity: 0; transition: opacity .5s ease; }
         .cover.is-open .cover-bg {
             animation: none;
             transform: scale(1.12) translateY(-3%);
@@ -329,6 +339,15 @@
         .section { position: relative; padding: 92px 0; }
         .section[id] { scroll-margin-top: 72px; }
         .section-soft { background: var(--cream); }
+        .section-soft,
+        .rsvp-section {
+            background-color: var(--cream);
+            background-image:
+                linear-gradient(rgba(255, 250, 240, .84), rgba(255, 250, 240, .90)),
+                url('{{ asset('assets/img/themes/ivory-elegance/paper-texture.jpg') }}');
+            background-size: cover;
+            background-position: center;
+        }
         .section-head { max-width: 700px; margin: 0 auto 46px; text-align: center; }
         .kicker {
             margin-bottom: 10px;
@@ -349,6 +368,15 @@
 
         /* ── Opening ───────────────────────────────────── */
         .opening { background: var(--ivory); }
+        .opening::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: url('{{ asset('assets/img/themes/ivory-elegance/paper-texture.jpg') }}') center/cover;
+            opacity: .32;
+            pointer-events: none;
+        }
         .portrait {
             width: min(310px, 72vw);
             aspect-ratio: 3 / 4;
@@ -385,14 +413,14 @@
         .translation {
             max-width: 620px;
             margin: 0 auto;
-            font-family: var(--serif);
-            font-size: 1.08rem;
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.02rem;
             font-style: italic;
             line-height: 1.65;
             color: var(--muted);
         }
         .quote-custom {
-            font-family: var(--sans);
+            font-family: 'Lora', Georgia, serif;
             font-size: .95rem;
             font-style: normal;
             line-height: 1.85;
@@ -415,7 +443,9 @@
             max-width: 640px;
             margin: 12px auto 0;
             color: var(--muted);
+            font-family: 'Lora', Georgia, serif;
             font-size: .9rem;
+            line-height: 1.8;
         }
 
         /* ── Couple ────────────────────────────────────── */
@@ -606,8 +636,18 @@
             flex: 0 1 360px;
             padding: 30px 24px;
             text-align: center;
-            background: var(--cream);
+            background-color: var(--cream);
+            background-image:
+                linear-gradient(rgba(255, 252, 243, .78), rgba(255, 252, 243, .88)),
+                url('{{ asset('assets/img/themes/ivory-elegance/gift-card-1.jpg') }}');
+            background-size: cover;
+            background-position: center;
             border: 1px solid rgba(167, 148, 94, .3);
+        }
+        .gift-card:nth-child(2) {
+            background-image:
+                linear-gradient(rgba(255, 252, 243, .78), rgba(255, 252, 243, .88)),
+                url('{{ asset('assets/img/themes/ivory-elegance/gift-card-2.jpg') }}');
         }
         .gift-card .kicker { margin-bottom: 10px; }
         .gift-number {
@@ -636,10 +676,10 @@
             transition: background .2s ease, color .2s ease;
         }
         .copy-btn:hover { background: var(--gold); color: var(--ivory); }
-        .gift-note { max-width: 620px; margin: 0 auto 32px; text-align: center; color: var(--muted); font-size: .88rem; }
+        .gift-note { max-width: 620px; margin: 0 auto 32px; text-align: center; color: var(--muted); font-family: 'Lora', Georgia, serif; font-size: .86rem; }
 
         /* ── RSVP ──────────────────────────────────────── */
-        .rsvp-section { background: var(--cream); }
+        .rsvp-section { background-color: var(--cream); }
         .rsvp-card {
             max-width: 760px;
             margin: 0 auto;
@@ -794,6 +834,7 @@
         [data-reveal="left"] { transform: translate3d(-28px, 0, 0); }
         [data-reveal="right"] { transform: translate3d(28px, 0, 0); }
         [data-reveal="zoom"] { transform: scale(.95); }
+        [data-reveal="revealin"] { transform: perspective(900px) translate3d(0, 42px, -60px) scale(.94); }
         [data-reveal].is-revealed {
             opacity: 1;
             transform: none;
@@ -980,6 +1021,7 @@
     <section class="cover" id="cover">
         <div class="cover-bg" style="background-image:url('{{ $invitation->cover_photo_url }}')" aria-hidden="true"></div>
         <div class="cover-overlay" aria-hidden="true"></div>
+        <div class="cover-texture" aria-hidden="true"></div>
 
         <div class="corner-floral corner-floral--tl" aria-hidden="true">
             <svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
@@ -1052,7 +1094,7 @@
             </div>
 
             <div class="container narrow center">
-                <div class="portrait" data-reveal="zoom">
+                <div class="portrait" data-reveal="revealin">
                     <img src="{{ $invitation->cover_photo_url }}" alt="Foto {{ $invitation->couple_title }}">
                 </div>
 
@@ -1201,7 +1243,7 @@
 
                     <div class="gift-grid">
                         @if($invitation->bank_name || $invitation->bank_account_number)
-                            <article class="gift-card" data-reveal>
+                            <article class="gift-card" data-reveal="revealin">
                                 <p class="kicker">{{ $invitation->bank_name ?? 'Rekening 1' }}</p>
                                 <p class="gift-number">{{ $invitation->bank_account_number ?? '-' }}</p>
                                 <p class="gift-owner">{{ $invitation->bank_account_name ?? $invitation->couple_title }}</p>
@@ -1214,7 +1256,7 @@
                         @endif
 
                         @if($invitation->bank_name_2 || $invitation->bank_account_number_2)
-                            <article class="gift-card" data-reveal style="--delay:120ms">
+                            <article class="gift-card" data-reveal="revealin" style="--delay:120ms">
                                 <p class="kicker">{{ $invitation->bank_name_2 ?? 'Rekening 2' }}</p>
                                 <p class="gift-number">{{ $invitation->bank_account_number_2 ?? '-' }}</p>
                                 <p class="gift-owner">{{ $invitation->bank_account_name_2 ?? $invitation->couple_title }}</p>
