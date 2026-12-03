@@ -182,27 +182,67 @@
             position: relative;
             z-index: 4;
             width: min(430px, 100%);
-            padding: 20px 16px 18px;
+            padding: 0 10px;
             text-align: center;
-            border: 1px solid rgba(212, 175, 55, .48);
-            outline: 1px solid rgba(212, 175, 55, .22);
-            outline-offset: 6px;
-            background: rgba(7, 5, 4, .38);
-            backdrop-filter: blur(3px);
+            border: 0;
+            outline: 0;
+            background: transparent;
+            backdrop-filter: none;
             transition: transform .75s cubic-bezier(.2, .7, .2, 1), opacity .55s ease;
         }
         .cover-frame::before,
-        .cover-frame::after {
-            content: '';
-            position: absolute;
-            width: 44px;
-            height: 44px;
-            border-color: var(--gold);
-            border-style: solid;
-            pointer-events: none;
+        .cover-frame::after { display: none; }
+
+        .cover-art {
+            position: relative;
+            z-index: 3;
+            width: min(315px, 70vw);
+            aspect-ratio: 1;
+            margin: 0 auto 8px;
         }
-        .cover-frame::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
-        .cover-frame::after { right: 8px; bottom: 8px; border-width: 0 1px 1px 0; }
+        .cover-floral {
+            position: absolute;
+            inset: 0;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            filter: drop-shadow(0 0 18px rgba(212, 175, 55, .18));
+        }
+        .cover-photo-circle {
+            position: absolute;
+            inset: 18.5%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, .9);
+            box-shadow: 0 0 0 4px rgba(7, 5, 4, .85), 0 0 0 5px rgba(212, 175, 55, .35);
+        }
+        .cover-photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .cover-cloud-ornament {
+            position: absolute;
+            z-index: -1;
+            width: 64%;
+            opacity: .58;
+            pointer-events: none;
+            animation: cloudShake 7s ease-in-out infinite;
+        }
+        .cover-cloud-ornament--a { top: -2%; right: -18%; }
+        .cover-cloud-ornament--b { bottom: 3%; left: -18%; --flip: -1; animation-duration: 8s; animation-direction: reverse; }
+        .cover-cloud-ornament--c { top: 23%; left: -22%; width: 42%; opacity: .34; animation-duration: 10s; }
+        @keyframes cloudShake {
+            0%, 100% { transform: translateY(0) scaleX(var(--flip, 1)); }
+            50% { transform: translateY(-5px) scaleX(var(--flip, 1)); }
+        }
+        .cover-bottom-cloud {
+            position: absolute;
+            bottom: -6px;
+            z-index: 1;
+            width: 45%;
+            opacity: .38;
+            pointer-events: none;
+            animation: cloudShake 8s ease-in-out infinite;
+        }
+        .cover-bottom-cloud--left { left: -8%; }
+        .cover-bottom-cloud--right { right: -8%; --flip: -1; animation-direction: reverse; }
 
         .cover-kicker {
             font-size: .58rem;
@@ -248,18 +288,18 @@
 
         .cover-names {
             font-family: var(--serif);
-            font-size: clamp(1.9rem, 7.5vw, 2.9rem);
+            font-size: clamp(2.1rem, 7.6vw, 3.05rem);
             font-weight: 700;
-            line-height: 1.1;
+            line-height: 1.08;
             color: var(--cream);
             text-shadow: 0 2px 18px rgba(212, 175, 55, .18);
         }
         .cover-names span { display: block; }
         .cover-names em {
             display: block;
-            margin: 2px 0;
+            margin: 2px 0 2px 12px;
             font-family: var(--script);
-            font-size: .75em;
+            font-size: .72em;
             font-style: normal;
             color: var(--gold);
         }
@@ -327,16 +367,18 @@
 
         .cover-wayang {
             position: absolute;
-            bottom: -12px;
+            bottom: -8px;
             z-index: 2;
-            width: min(190px, 25vw);
+            width: min(200px, 30vw);
             color: var(--gold);
-            opacity: .78;
+            opacity: .82;
             pointer-events: none;
             transition: opacity .5s ease, transform .5s ease;
+            filter: drop-shadow(0 0 14px rgba(212, 175, 55, .22));
         }
-        .cover-wayang--left { left: -6px; animation: wayangSway 7s ease-in-out infinite; transform-origin: 50% 100%; }
-        .cover-wayang--right { right: -6px; animation: wayangSway 8s ease-in-out infinite reverse; transform-origin: 50% 100%; }
+        .cover-wayang img { display: block; width: 100%; height: auto; }
+        .cover-wayang--left { left: -8px; animation: wayangSway 7s ease-in-out infinite; transform-origin: 50% 100%; }
+        .cover-wayang--right { right: -8px; animation: wayangSway 8s ease-in-out infinite reverse; transform-origin: 50% 100%; }
         .cover-wayang .ornament { width: 100%; height: auto; }
         @keyframes wayangSway {
             0%, 100% { transform: rotate(-1.5deg) translateY(0); }
@@ -818,19 +860,25 @@
         @endfor
     </div>
 
-    <svg class="cover-wayang cover-wayang--left ornament" aria-hidden="true"><use href="#wk-groom"/></svg>
-    <svg class="cover-wayang cover-wayang--right ornament" aria-hidden="true"><use href="#wk-bride"/></svg>
+    <div class="cover-wayang cover-wayang--left" aria-hidden="true"><img src="{{ asset('assets/img/themes/wayang-kencana/rama.svg') }}" alt=""></div>
+    <div class="cover-wayang cover-wayang--right" aria-hidden="true"><img src="{{ asset('assets/img/themes/wayang-kencana/shinta.svg') }}" alt=""></div>
+
+    <img class="cover-bottom-cloud cover-bottom-cloud--left" src="{{ asset('assets/img/themes/wayang-kencana/megamendung_2.svg') }}" alt="" aria-hidden="true">
+    <img class="cover-bottom-cloud cover-bottom-cloud--right" src="{{ asset('assets/img/themes/wayang-kencana/megamendung_1.svg') }}" alt="" aria-hidden="true">
 
     <div class="cover-frame">
         <p class="cover-kicker">Undangan Pernikahan</p>
 
-        <div class="cover-photo-wrap">
-            <div class="cover-photo">
-                <img src="{{ $invitation->cover_photo_url }}" alt="Foto {{ $invitation->couple_title }}">
+        <div class="cover-art">
+            <img class="cover-cloud-ornament cover-cloud-ornament--a" src="{{ asset('assets/img/themes/wayang-kencana/megamendung_1.svg') }}" alt="" aria-hidden="true">
+            <img class="cover-cloud-ornament cover-cloud-ornament--b" src="{{ asset('assets/img/themes/wayang-kencana/megamendung_2.svg') }}" alt="" aria-hidden="true">
+            <img class="cover-cloud-ornament cover-cloud-ornament--c" src="{{ asset('assets/img/themes/wayang-kencana/megamendung_2.svg') }}" alt="" aria-hidden="true">
+
+            <div class="cover-floral" style="background-image:url('{{ asset('assets/img/themes/wayang-kencana/flower-circle.svg') }}')">
+                <div class="cover-photo-circle">
+                    <img src="{{ $invitation->cover_photo_url }}" alt="Foto {{ $invitation->couple_title }}">
+                </div>
             </div>
-            <svg class="cover-ring ornament ornament--thin" aria-hidden="true"><use href="#wk-ring"/></svg>
-            <svg class="cover-cloud cover-cloud--a ornament ornament--thin" aria-hidden="true"><use href="#wk-cloud"/></svg>
-            <svg class="cover-cloud cover-cloud--b ornament ornament--thin" aria-hidden="true"><use href="#wk-cloud"/></svg>
         </div>
 
         <h1 class="cover-names">
@@ -848,7 +896,6 @@
         <button type="button" class="cover-btn" onclick="openInvitation()">
             <i class="fas fa-envelope-open-text"></i> Buka Undangan
         </button>
-        <p class="cover-hint">Wayang Kencana · Weddintation</p>
     </div>
 </section>
 
