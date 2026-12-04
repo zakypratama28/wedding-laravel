@@ -22,6 +22,7 @@
 .navbar-menu li a { color:rgba(255,255,255,.8); font-size:.9375rem; font-weight:500; transition:var(--transition-fast); }
 .navbar-menu li a:hover { color:#fff; }
 .navbar-actions { display:flex; align-items:center; gap:1rem; }
+.navbar-mobile-auth { display:none; }
 .mobile-toggle { display:none; background:none; border:none; color:#fff; font-size:1.25rem; cursor:pointer; }
 
 /* Hero */
@@ -134,9 +135,14 @@
     .features-grid { grid-template-columns:repeat(2,1fr); }
     .pricing-grid { grid-template-columns:1fr; max-width:400px; }
     .footer-grid { grid-template-columns:repeat(2,1fr); }
-    .navbar-menu { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15,23,42,.97); flex-direction:column; align-items:center; justify-content:center; gap:2rem; z-index:999; }
+    .navbar-menu { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(15,23,42,.98); flex-direction:column; align-items:center; justify-content:center; gap:2rem; z-index:999; }
     .navbar-menu.show { display:flex; }
-    .mobile-toggle { display:block; }
+    .navbar .container { gap:.75rem; }
+    .navbar-actions { display:none; }
+    .navbar-mobile-auth { display:block; }
+    .navbar-mobile-auth .btn { padding:.7rem 1.5rem; }
+    .navbar-brand, .mobile-toggle { position:relative; z-index:1001; }
+    .mobile-toggle { display:block; margin-left:auto; }
 }
 @media(max-width:768px){
     .hero-title { font-size:2rem; }

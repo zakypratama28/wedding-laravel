@@ -25,6 +25,12 @@
                 <li><a href="{{ route('templates') }}">Template</a></li>
                 <li><a href="{{ route('home') }}#pricing">Harga</a></li>
                 <li><a href="{{ route('faq') }}">FAQ</a></li>
+                @auth
+                    <li class="navbar-mobile-auth"><a href="{{ route('dashboard.index') }}">Dashboard</a></li>
+                @else
+                    <li class="navbar-mobile-auth"><a href="{{ route('login') }}">Masuk</a></li>
+                    <li class="navbar-mobile-auth"><a href="{{ route('register') }}" class="btn btn-primary">Coba Gratis</a></li>
+                @endauth
             </ul>
             <div class="navbar-actions">
                 @auth
@@ -36,7 +42,7 @@
                     <a href="{{ route('register') }}" class="btn btn-primary">Coba Gratis</a>
                 @endauth
             </div>
-            <button class="mobile-toggle" onclick="this.closest('nav').querySelector('.navbar-menu').classList.toggle('show')">
+            <button class="mobile-toggle" aria-label="Buka menu" onclick="this.closest('nav').querySelector('.navbar-menu').classList.toggle('show')">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
