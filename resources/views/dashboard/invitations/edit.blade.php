@@ -208,6 +208,12 @@
             <div class="card-body">
                 <p style="color:var(--gray-600);margin-bottom:1.5rem;font-size:0.9rem"><i class="fas fa-info-circle"></i> Tambahkan momen-momen spesial perjalanan cinta Anda. Setiap momen akan ditampilkan secara zig-zag dengan foto di undangan.</p>
 
+                <div class="form-group">
+                    <label class="form-label">Rangkaian Adat (Opsional)</label>
+                    <textarea name="adat_notes" class="form-control" rows="4" placeholder="Contoh: Mappacci — 27 Maret 2026, 19.00 WIB">{{ old('adat_notes', $invitation->adat_notes) }}</textarea>
+                    <small style="color:var(--gray-500)">Hanya tampil di template adat jika diisi.</small>
+                </div>
+
                 <div id="milestone-list">
                     @php 
                         $existingMilestones = old('milestones') ?? ($invitation->love_story_milestones ?? []); 

@@ -53,6 +53,10 @@ class PublicController extends Controller
             'reception_venue' => 'The Grand Ballroom',
             'reception_address' => 'Jl. Contoh No. 123, Jakarta',
             'love_story' => 'Kami bertemu di bangku kuliah, tumbuh bersama, dan memilih untuk melangkah bersama.',
+            'adat_notes' => [
+                'traditional-javanese' => "Siraman — dua hari sebelum akad, 09.00 WIB\nMidodareni — malam sebelum akad, 19.00 WIB\nPanggih — setelah akad nikah",
+                'basic-bugis' => "Mappacci — malam sebelum akad, 19.00 WITA\nMappenre Botting — pagi hari akad, 09.00 WITA\nTudang Sipulung — setelah resepsi",
+            ][$template] ?? null,
             'love_story_milestones' => [
                 [
                     'title' => 'Pertama Bertemu',

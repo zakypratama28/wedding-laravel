@@ -16,7 +16,7 @@ class WeddingInvitation extends Model
         'bride_instagram', 'groom_instagram', 'opening_quote',
         'wedding_date', 'wedding_time', 'akad_date', 'akad_time',
         'venue_name', 'venue_address', 'venue_map_link',
-        'reception_venue', 'reception_address', 'love_story',
+        'reception_venue', 'reception_address', 'love_story', 'adat_notes',
         'bank_name', 'bank_account_number', 'bank_account_name',
         'bank_name_2', 'bank_account_number_2', 'bank_account_name_2',
         'cover_photo', 'gallery_photos', 'custom_music', 'status', 'views_count',

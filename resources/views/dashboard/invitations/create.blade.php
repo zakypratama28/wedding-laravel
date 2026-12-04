@@ -179,6 +179,12 @@
             <div class="card-body">
                 <p style="color:var(--gray-600);margin-bottom:1.5rem;font-size:0.9rem"><i class="fas fa-info-circle"></i> Tambahkan momen-momen spesial perjalanan cinta Anda. Setiap momen akan ditampilkan secara zig-zag dengan foto di undangan.</p>
 
+                <div class="form-group">
+                    <label class="form-label">Rangkaian Adat (Opsional)</label>
+                    <textarea name="adat_notes" class="form-control" rows="4" placeholder="Contoh: Siraman — 27 Maret 2026, 09.00 WIB">{{ old('adat_notes') }}</textarea>
+                    <small style="color:var(--gray-500)">Hanya tampil di template adat jika diisi.</small>
+                </div>
+
                 <div id="milestone-list"></div>
 
                 <button type="button" onclick="addMilestone()" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.5rem;background:var(--primary);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem;margin-bottom:1rem">
