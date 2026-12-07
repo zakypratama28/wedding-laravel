@@ -57,11 +57,26 @@
         }
     }
 
+    $musicSource = $invitation->custom_music;
+
+    if (! $musicSource) {
+        foreach ([
+            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a',
+            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.mp3',
+        ] as $musicFile) {
+            if (file_exists(public_path($musicFile))) {
+                $musicSource = $musicFile;
+                break;
+            }
+        }
+    }
+
     $musicUrl = null;
     $musicType = 'audio/mpeg';
-    if ($invitation->custom_music) {
-        $musicSource = $invitation->custom_music;
-        $musicUrl = str_starts_with($musicSource, 'http') ? $musicSource : asset('storage/'.$musicSource);
+    if ($musicSource) {
+        $musicUrl = str_starts_with($musicSource, 'http')
+            ? $musicSource
+            : (str_starts_with($musicSource, 'music/') ? asset($musicSource) : asset('storage/'.$musicSource));
         $musicExtension = strtolower(pathinfo(parse_url($musicSource, PHP_URL_PATH) ?: $musicSource, PATHINFO_EXTENSION));
         $musicType = in_array($musicExtension, ['m4a', 'mp4'], true) ? 'audio/mp4' : 'audio/mpeg';
     }

@@ -28,6 +28,8 @@ class RomanceHeritageTest extends TestCase
             ->assertSee('name="attending_count"', false)
             ->assertDontSee('name="attendance"', false)
             ->assertDontSee('INVMOMENT', false)
+            ->assertSee('id="song"', false)
+            ->assertSee('A-Thousand-Years-The-Piano-Guys.m4a', false)
             ->assertSee('invitation-quick-nav', false);
     }
 
