@@ -77,13 +77,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/wayang-kencana.png',
             ],
             [
-                'name' => 'Floral Romance',
-                'slug' => 'floral-romance',
-                'category' => 'floral',
-                'description' => 'Nuansa bunga pastel romantis ala linkundangan dengan ornamen dedaunan watercolor yang anggun dan menyegarkan.',
+                'name' => 'Romance Heritage',
+                'slug' => 'romance-heritage',
+                'category' => 'traditional',
+                'description' => 'Nuansa adat Batak maroon dan emas dengan ornamen gorga, bunga mawar, cover foto, countdown, galeri, dan amplop digital.',
                 'is_premium' => false,
                 'price' => 0,
-                'thumbnail' => 'themes/floral-romance.jpg',
+                'thumbnail' => 'themes/romance-heritage.jpg',
             ],
             [
                 'name' => 'Minimalist White',

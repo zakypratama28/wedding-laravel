@@ -181,7 +181,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
 - **Daftar Tema**:
   1. `basic-bugis.blade.php` — Adat Bugis-Makassar dengan ornamen khas dan nuansa budaya.
   2. `elegant-gold.blade.php` — Nuansa hitam dan emas mewah dengan tipografi premium.
-  3. `floral-romance.blade.php` — Nuansa lembut pastel dengan ornamen floral romantis.
+  3. `romance-heritage.blade.php` — Nuansa adat Batak maroon dan emas dengan ornamen gorga serta bunga mawar.
   4. `islamic-gold.blade.php` — Sentuhan Islami (Basmalah, ayat Ar-Rum, ornamen arabesque).
   5. `minimalist-white.blade.php` — Desain clean, modern monokrom, dan tipografi rapi.
   6. `modern-geometric.blade.php` — Garis-garis geometris modern beraksen emas.
@@ -271,7 +271,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
 |---|---|---|---|---|---|---|
 | `basic-bugis` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `elegant-gold` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `floral-romance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `romance-heritage` | ✅ | ✅ | ✅ | ✅ | – | ✅ |
 | `islamic-gold` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `minimalist-white` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `modern-geometric` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

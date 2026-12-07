@@ -31,6 +31,11 @@ class PublicController extends Controller
         return view('public.faq');
     }
 
+    public function legacyDemo(Request $request)
+    {
+        return redirect()->route('invitation.demo', ['template' => 'romance-heritage'] + $request->query());
+    }
+
     public function demo(string $template)
     {
         abort_unless(in_array($template, InvitationTheme::availableTemplates(), true), 404);

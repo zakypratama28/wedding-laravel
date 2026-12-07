@@ -22,6 +22,8 @@ Route::get('/templates', [PublicController::class, 'templates'])->name('template
 Route::get('/faq', [PublicController::class, 'faq'])->name('faq');
 
 // ── Live Invitation Routes ────────────────────────────────────────────────
+Route::get('/demo/floral-romance', [PublicController::class, 'legacyDemo']);
+Route::get('/demo/batak-heritage', [PublicController::class, 'legacyDemo']);
 Route::get('/demo/{template}', [PublicController::class, 'demo'])->name('invitation.demo');
 Route::get('/v/{code}', [PublicController::class, 'showInvitation'])->name('invitation.show');
 Route::post('/v/{code}/rsvp', [PublicController::class, 'submitRsvp'])->name('invitation.rsvp')->middleware('throttle:rsvp');
