@@ -113,13 +113,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/islamic-gold.jpg',
             ],
             [
-                'name' => 'Modern Geometric',
-                'slug' => 'modern-geometric',
+                'name' => 'Tayang Perdana',
+                'slug' => 'tayang-perdana',
                 'category' => 'modern',
-                'description' => 'Tema modern dengan garis geometris tegas, aksen copper, dan tata letak kontemporer.',
+                'description' => 'Tema sinematik ala film dengan cover tiket premiere, panel foto, cerita berscene, dan nuansa Tayang Perdana.',
                 'is_premium' => false,
                 'price' => 0,
-                'thumbnail' => 'themes/modern-geometric.jpg',
+                'thumbnail' => 'themes/tayang-perdana.jpg',
             ],
             [
                 'name' => 'Navy Elegance',

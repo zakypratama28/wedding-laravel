@@ -184,7 +184,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
   3. `romance-heritage.blade.php` — Nuansa adat Batak maroon dan emas dengan ornamen gorga serta bunga mawar.
   4. `islamic-gold.blade.php` — Sentuhan Islami (Basmalah, ayat Ar-Rum, ornamen arabesque).
   5. `minimalist-white.blade.php` — Desain clean, modern monokrom, dan tipografi rapi.
-  6. `modern-geometric.blade.php` — Garis-garis geometris modern beraksen emas.
+  6. `tayang-perdana.blade.php` — Nuansa sinematik ala film dengan cover tiket premiere dan cerita berscene.
   7. `navy-elegance.blade.php` — Latar biru dongker (navy) berpadu aksen champagne gold.
   8. `rustic-garden.blade.php` — Tema alam/garden party beraksen kayu dan dedaunan hangat.
   9. `sage-green.blade.php` — Warna sage green menenangkan, modern, dan estetik.
@@ -274,7 +274,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
 | `romance-heritage` | ✅ | ✅ | ✅ | ✅ | – | ✅ |
 | `islamic-gold` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `minimalist-white` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `modern-geometric` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `tayang-perdana` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `navy-elegance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `rustic-garden` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `sage-green` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

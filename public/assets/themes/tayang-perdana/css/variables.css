@@ -1,0 +1,50 @@
+:root { 
+    --ph-primary: #10203A;
+    --ph-primary-rgb: 16, 32, 58;
+    --ph-primary-light: #33415A;
+    --ph-primary-light-rgb: 51, 65, 90;
+    --ph-secondary: #4A5872;
+    --ph-secondary-rgb: 74, 88, 114;
+    --ph-accent: #E2512B;
+    --ph-accent-rgb: 226, 81, 43;
+    --ph-accent-dark: #B83A1C;
+    --ph-accent-dark-rgb: 184, 58, 28;
+    --ph-background: #EEF3F7;
+    --ph-background-rgb: 238, 243, 247;
+    --ph-background-alt: #E2E9F1;
+    --ph-background-alt-rgb: 226, 233, 241;
+    --ph-text-dark: #10203A;
+    --ph-text-dark-rgb: 16, 32, 58;
+    --ph-text-light: #FFFFFF;
+    --ph-text-light-rgb: 255, 255, 255;
+    --ph-button-primary: #10203A;
+    --ph-button-primary-rgb: 16, 32, 58;
+    --ph-button-secondary: #10203A;
+    --ph-button-secondary-rgb: 16, 32, 58;
+    --ph-button-text: #FFFFFF;
+    --ph-button-text-rgb: 255, 255, 255;
+    --ph-button-primary-hover: #1E3254;
+    --ph-button-primary-hover-rgb: 30, 50, 84;
+    --ph-button-secondary-hover: #1E3254;
+    --ph-button-secondary-hover-rgb: 30, 50, 84;
+    --ph-button-text-hover: #FFFFFF;
+    --ph-button-text-hover-rgb: 255, 255, 255;
+
+    /* Legacy aliases for backward compatibility */
+    --ph-maroon: var(--ph-primary);
+    --ph-maroon-rgb: var(--ph-primary-rgb);
+    --ph-maroon-light: var(--ph-primary-light);
+    --ph-maroon-light-rgb: var(--ph-primary-light-rgb);
+    --ph-gold: var(--ph-accent);
+    --ph-gold-rgb: var(--ph-accent-rgb);
+    --ph-gold-dark: var(--ph-accent-dark);
+    --ph-gold-dark-rgb: var(--ph-accent-dark-rgb);
+    --ph-cream: var(--ph-background);
+    --ph-cream-rgb: var(--ph-background-rgb);
+    --ph-cream-dark: var(--ph-background-alt);
+    --ph-cream-dark-rgb: var(--ph-background-alt-rgb);
+    --ph-black: var(--ph-text-dark);
+    --ph-black-rgb: var(--ph-text-dark-rgb);
+    --ph-white: var(--ph-text-light);
+    --ph-white-rgb: var(--ph-text-light-rgb);
+   }

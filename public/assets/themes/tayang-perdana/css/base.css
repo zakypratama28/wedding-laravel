@@ -1,0 +1,39 @@
+
+        /* System font stack - renders immediately */
+        :root {
+            --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-display: var(--font-sans);
+            --primary: #165d99;
+            --primary-foreground: #ffffff;
+            --background: #fafafa;
+            --foreground: #0a0a0a;
+        }
+
+
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Inertia returns the window to the top after every backoffice visit. A smooth
+           scroll-behavior turns that reset into an animation the page swap can cut short,
+           so a detail page opened from a scrolled list started halfway down. */
+        html:has(> body.backoffice-chrome) {
+            scroll-behavior: auto;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--background);
+            color: var(--foreground);
+            -webkit-font-smoothing: antialiased;
+        }
+    

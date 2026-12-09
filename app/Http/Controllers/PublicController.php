@@ -36,6 +36,11 @@ class PublicController extends Controller
         return redirect()->route('invitation.demo', ['template' => 'romance-heritage'] + $request->query());
     }
 
+    public function legacyModernGeometric(Request $request)
+    {
+        return redirect()->route('invitation.demo', ['template' => 'tayang-perdana'] + $request->query());
+    }
+
     public function demo(string $template)
     {
         abort_unless(in_array($template, InvitationTheme::availableTemplates(), true), 404);
@@ -43,11 +48,13 @@ class PublicController extends Controller
         $invitation = new WeddingInvitation([
             'invitation_code' => 'DEMO0001',
             'bride_name' => 'Ayu Lestari',
-            'bride_father' => 'Bapak Sutrisno',
-            'bride_mother' => 'Ibu Ratna',
+            'bride_father' => 'Sutrisno',
+            'bride_mother' => 'Ratna',
+            'bride_instagram' => 'ayu.lestari',
             'groom_name' => 'Raka Pratama',
-            'groom_father' => 'Bapak Hartono',
-            'groom_mother' => 'Ibu Dewi',
+            'groom_father' => 'Hartono',
+            'groom_mother' => 'Dewi',
+            'groom_instagram' => 'raka.pratama',
             'wedding_date' => now()->addMonths(3),
             'wedding_time' => '10:00',
             'akad_date' => now()->addMonths(3),
