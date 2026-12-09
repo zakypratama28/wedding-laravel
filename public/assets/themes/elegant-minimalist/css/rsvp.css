@@ -1,0 +1,25 @@
+
+    .wishes-container > .unified-rsvp { display: contents; }
+    .unified-rsvp :is(input, select, textarea, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .unified-rsvp select option { background: var(--ph-background-alt, #fff); color: var(--ph-text-dark, #111); }
+    .unified-rsvp .rsvp-field-error { margin: 0; font-size: .875rem; font-weight: 600; line-height: 1.45; }
+    .unified-rsvp :is(select[aria-invalid="true"], .rsvp-stepper[data-invalid]) { border-color: currentColor; border-width: 2px; }
+    .unified-rsvp .wish-item { display: block; }
+    .wishes-section .wishes-container .unified-rsvp .wish-item { padding-inline: clamp(1rem, 4cqw, 1.25rem); }
+    .unified-rsvp .wish-card-footer { display: grid; gap: .75rem; justify-items: start; margin-top: 1rem; }
+    .unified-rsvp .wish-card-sticker { display: flex; width: 100%; justify-content: center; }
+    .unified-rsvp .wish-card-sticker img { position: static !important; float: none; display: block; width: auto; height: auto; max-width: min(112px, 50%); max-height: 112px; margin: 0 auto; }
+    .unified-rsvp .wish-attendance { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; margin: 0; padding-top: .65rem; border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); color: var(--mw-forest, var(--mu-primary, var(--ph-primary, currentColor))); font-family: inherit; font-size: .75rem; font-weight: 600; line-height: 1.4; letter-spacing: .015em; text-align: left; }
+    .unified-rsvp .wish-attendance[data-attendance="tidak-hadir"] { color: var(--ph-text-dark, var(--mu-ink, currentColor)); }
+    .unified-rsvp .wish-attendance svg { flex: none; }
+    .unified-rsvp .rsvp-theme-sticker-picker > button {
+        background: var(--ph-background-alt, transparent);
+        border-color: var(--ph-accent, currentColor);
+        color: var(--ph-text-dark, currentColor);
+        box-shadow: none;
+    }
+    .unified-rsvp .rsvp-theme-sticker-picker > button:hover {
+        background: rgba(var(--ph-accent-rgb, 128, 128, 128), 0.16);
+        color: var(--ph-text-dark, currentColor);
+    }
+    .unified-rsvp .rsvp-theme-sticker-picker > button:focus-visible { outline-color: var(--ph-accent, currentColor); }

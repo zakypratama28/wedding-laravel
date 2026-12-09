@@ -38,7 +38,7 @@ class InvitationDemoTest extends TestCase
 
     public function test_differentiated_section_orders(): void
     {
-        $this->get(route('invitation.demo', 'minimalist-white'))
+        $this->get(route('invitation.demo', 'elegant-minimalist'))
             ->assertOk()
             ->assertSeeInOrder(['id="gallery"', 'id="story"'], false);
 

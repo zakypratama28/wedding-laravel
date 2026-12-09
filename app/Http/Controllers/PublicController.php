@@ -46,6 +46,11 @@ class PublicController extends Controller
         return redirect()->route('invitation.demo', ['template' => 'majestic-prada'] + $request->query());
     }
 
+    public function legacyMinimalistWhite(Request $request)
+    {
+        return redirect()->route('invitation.demo', ['template' => 'elegant-minimalist'] + $request->query());
+    }
+
     public function demo(string $template)
     {
         abort_unless(in_array($template, InvitationTheme::availableTemplates(), true), 404);

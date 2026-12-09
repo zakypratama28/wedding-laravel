@@ -86,13 +86,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/romance-heritage.jpg',
             ],
             [
-                'name' => 'Minimalist White',
-                'slug' => 'minimalist-white',
-                'category' => 'minimalist',
-                'description' => 'Desain bersih, tipografi modern kontemporer yang elegan untuk Anda yang menyukai gaya sederhana nan menawan.',
+                'name' => 'Elegant Minimalist',
+                'slug' => 'elegant-minimalist',
+                'category' => 'elegant',
+                'description' => 'Tema kertas vellum hangat dengan calla lily, wax seal madu, tepi deckle, dan tata letak editorial yang romantis.',
                 'is_premium' => false,
                 'price' => 0,
-                'thumbnail' => 'themes/minimalist-white.jpg',
+                'thumbnail' => 'themes/elegant-minimalist.jpg',
             ],
             [
                 'name' => 'Ivory Elegance',
