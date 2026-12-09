@@ -188,7 +188,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
   7. `navy-elegance.blade.php` — Latar biru dongker (navy) berpadu aksen champagne gold.
   8. `rustic-garden.blade.php` — Tema alam/garden party beraksen kayu dan dedaunan hangat.
   9. `sage-green.blade.php` — Warna sage green menenangkan, modern, dan estetik.
-  10. `timeless-snapshot.blade.php` — Visual snapshot fotografi dengan layout polaroid/album.
+  10. `majestic-prada.blade.php` — Nuansa warisan Jawa/keraton dengan pintu regol emas, gunungan, dan hijau lacquer.
   11. `traditional-javanese.blade.php` — Ornamen batik dan aksen budaya Jawa tradisional.
 - **Fitur Standar Tiap Template**:
   - Modal amplop buka undangan dengan animasi pembuka.
@@ -278,7 +278,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
 | `navy-elegance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `rustic-garden` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `sage-green` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `timeless-snapshot` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `majestic-prada` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `traditional-javanese` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ---

@@ -41,13 +41,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/elegant-gold.jpg',
             ],
             [
-                'name' => 'Timeless Snapshot',
-                'slug' => 'timeless-snapshot',
-                'category' => 'modern',
-                'description' => 'Tema modern photo-centric ala Wevitation dengan tampilan galeri estetik, cover fullscreen romantis, dan layout minimalis.',
+                'name' => 'Majestic Prada',
+                'slug' => 'majestic-prada',
+                'category' => 'traditional',
+                'description' => 'Tema warisan Jawa/keraton dengan pintu regol emas, ornamen gunungan, warna hijau lacquer, dan tata letak sinematik.',
                 'is_premium' => false,
                 'price' => 0,
-                'thumbnail' => 'themes/timeless-snapshot.jpg',
+                'thumbnail' => 'themes/majestic-prada.jpg',
             ],
             [
                 'name' => 'Basic Bugis (Adat Bugis)',

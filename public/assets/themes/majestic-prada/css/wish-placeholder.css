@@ -1,0 +1,7 @@
+
+.wish-placeholder{display:grid;gap:.6rem;padding:1rem;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:6px}
+.wish-placeholder-line{display:block;height:.7em;border-radius:999px;background:currentColor;opacity:.12;animation:wish-placeholder-pulse 1.6s ease-in-out var(--wish-placeholder-delay,0s) infinite}
+.wish-placeholder-line:first-child{width:38%;height:.85em}
+.wish-placeholder-line:last-child{width:72%}
+@keyframes wish-placeholder-pulse{50%{opacity:.05}}
+@media (prefers-reduced-motion:reduce){.wish-placeholder-line{animation:none}}

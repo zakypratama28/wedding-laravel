@@ -41,6 +41,11 @@ class PublicController extends Controller
         return redirect()->route('invitation.demo', ['template' => 'tayang-perdana'] + $request->query());
     }
 
+    public function legacyTimelessSnapshot(Request $request)
+    {
+        return redirect()->route('invitation.demo', ['template' => 'majestic-prada'] + $request->query());
+    }
+
     public function demo(string $template)
     {
         abort_unless(in_array($template, InvitationTheme::availableTemplates(), true), 404);

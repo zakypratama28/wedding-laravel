@@ -1,0 +1,178 @@
+
+.inveet-music {
+  --inveet-music-size: 44px;
+  --inveet-music-ink: var(--control-ink, #27231f);
+  --inveet-music-fill: color-mix(in srgb, var(--inveet-music-ink) 74%, transparent);
+  --inveet-music-glyph: var(--control-surface, #fffdf8);
+  position: relative;
+  display: inline-flex;
+  width: var(--inveet-music-size);
+  height: var(--inveet-music-size);
+  flex-shrink: 0;
+}
+
+.inveet-music-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 9999px !important;
+  color: var(--inveet-music-glyph);
+  background: var(--inveet-music-fill);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--inveet-music-glyph) 22%, transparent) inset, 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inveet-music-btn:hover {
+    transform: scale(1.05);
+  }
+}
+
+.inveet-music-btn:active {
+  transform: scale(0.92);
+}
+
+.inveet-music-btn:focus-visible {
+  outline: 2px solid var(--inveet-music-ink);
+  outline-offset: 3px;
+}
+
+/* The two glyphs share the centre and cross-fade with a small scale. */
+.inveet-music__glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 240ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.inveet-music__glyph--play { opacity: 1; transform: scale(1); }
+.inveet-music__glyph--bars { opacity: 0; transform: scale(0.55); }
+.inveet-music-btn.is-playing .inveet-music__glyph--play { opacity: 0; transform: scale(0.55); }
+.inveet-music-btn.is-playing .inveet-music__glyph--bars { opacity: 1; transform: scale(1); }
+
+.inveet-music__play {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  fill: currentColor;
+}
+
+.inveet-music__bars {
+  display: flex;
+  height: 14px;
+  align-items: flex-end;
+  gap: 2.5px;
+}
+
+.inveet-music__bar {
+  display: block;
+  width: 2.5px;
+  height: 14px;
+  border-radius: 9999px;
+  background: currentColor;
+  transform: scaleY(0.3);
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.inveet-music-btn.is-playing .inveet-music__bar {
+  animation: inveet-music-bar 1s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+/* Different lengths and offsets so the bars never move in step. */
+.inveet-music-btn.is-playing .inveet-music__bar:nth-child(1) { animation-duration: 0.82s; animation-delay: -0.3s; }
+.inveet-music-btn.is-playing .inveet-music__bar:nth-child(2) { animation-duration: 1.06s; animation-delay: -0.7s; }
+.inveet-music-btn.is-playing .inveet-music__bar:nth-child(3) { animation-duration: 0.74s; animation-delay: -0.1s; }
+.inveet-music-btn.is-playing .inveet-music__bar:nth-child(4) { animation-duration: 0.96s; animation-delay: -0.5s; }
+
+/* The status pill: grows out of the button to the left, holds, folds back. */
+.inveet-music__pill {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  display: flex;
+  height: var(--inveet-music-size);
+  align-items: center;
+  white-space: nowrap;
+  padding: 0 calc(var(--inveet-music-size) + 2px) 0 16px;
+  pointer-events: none;
+}
+
+.inveet-music__pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--inveet-music-fill);
+  /* Grows and folds with a rounded clip rather than scaleX: a squashed pill loses its round ends
+     and shows a square edge around the button as it fades. Collapsed, the clip is the button's circle. */
+  clip-path: inset(0 0 0 calc(100% - var(--inveet-music-size)) round 9999px);
+  animation: inveet-music-pill 2.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.inveet-music__pill-text {
+  position: relative;
+  color: var(--inveet-music-glyph);
+  font: 500 12.5px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  animation: inveet-music-pill-text 2.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes inveet-music-bar {
+  0% { transform: scaleY(0.24); }
+  35% { transform: scaleY(0.78); }
+  60% { transform: scaleY(0.46); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes inveet-music-pill {
+  0% { clip-path: inset(0 0 0 calc(100% - var(--inveet-music-size)) round 9999px); opacity: 0; }
+  12% { clip-path: inset(0 0 0 0 round 9999px); opacity: 1; }
+  82% { clip-path: inset(0 0 0 0 round 9999px); opacity: 1; }
+  100% { clip-path: inset(0 0 0 calc(100% - var(--inveet-music-size)) round 9999px); opacity: 0; }
+}
+
+@keyframes inveet-music-pill-text {
+  0%, 10% { opacity: 0; transform: translateX(6px); }
+  20% { opacity: 1; transform: translateX(0); }
+  74% { opacity: 1; transform: translateX(0); }
+  84%, 100% { opacity: 0; transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inveet-music-btn,
+  .inveet-music__glyph {
+    transition: none;
+  }
+
+  .inveet-music-btn:hover,
+  .inveet-music-btn:active {
+    transform: none;
+  }
+
+  .inveet-music-btn.is-playing .inveet-music__bar {
+    animation: none;
+  }
+
+  .inveet-music-btn.is-playing .inveet-music__bar:nth-child(1) { transform: scaleY(0.55); }
+  .inveet-music-btn.is-playing .inveet-music__bar:nth-child(2) { transform: scaleY(0.9); }
+  .inveet-music-btn.is-playing .inveet-music__bar:nth-child(3) { transform: scaleY(0.4); }
+  .inveet-music-btn.is-playing .inveet-music__bar:nth-child(4) { transform: scaleY(0.72); }
+
+  .inveet-music__pill::before,
+  .inveet-music__pill-text {
+    animation-timing-function: steps(1, end);
+  }
+}
