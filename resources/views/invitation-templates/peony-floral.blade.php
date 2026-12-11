@@ -16,6 +16,11 @@
         $gallery = array_slice($invitation->gallery_photo_urls, 0, 6);
     @endphp
 
+@php
+    $musicUrl = $invitation->background_music_url;
+    $musicType = $invitation->background_music_type;
+@endphp
+
     <style>
         :root {
             --cream: #fffbf7;
@@ -952,11 +957,8 @@
             <p class="footer-note">Terima kasih telah menjadi bagian dari hari bahagia kami</p>
         </footer>
 
-        @if($invitation->custom_music)
-            @php $musicUrl = str_starts_with($invitation->custom_music, 'http') ? $invitation->custom_music : asset('storage/'.$invitation->custom_music); @endphp
-            <audio id="bgMusic" loop preload="auto">
-                <source src="{{ $musicUrl }}" type="audio/mpeg">
-            </audio>
+        @if($musicUrl)
+            <audio id="bgMusic" loop preload="auto"><source src="{{ $musicUrl }}" type="{{ $musicType }}"></audio>
             <button type="button" class="music-btn" id="musicToggle" onclick="toggleAudio()" aria-label="Putar atau hentikan musik">
                 <i class="fas fa-music" id="musicIcon"></i>
             </button>
@@ -975,6 +977,17 @@
             const cover = document.getElementById('cover');
             cover.classList.add('is-open');
             document.body.classList.remove('locked');
+
+            @if($musicUrl)
+            const audio = document.getElementById('bgMusic');
+            if (audio) {
+                audio.play().then(function () {
+                    document.getElementById('musicToggle').classList.add('playing');
+                    document.getElementById('musicIcon').className = 'fas fa-pause';
+                }).catch(function () {});
+            }
+            @endif
+
             setTimeout(() => { cover.style.display = 'none'; }, 1000);
         }
 
@@ -1038,7 +1051,7 @@
             }
         }
 
-        @if($invitation->custom_music)
+        @if($musicUrl)
         function toggleAudio() {
             const audio = document.getElementById('bgMusic');
             const button = document.getElementById('musicToggle');

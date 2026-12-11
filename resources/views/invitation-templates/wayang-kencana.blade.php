@@ -80,6 +80,11 @@
         $musicType = in_array($musicExtension, ['m4a', 'mp4'], true) ? 'audio/mp4' : 'audio/mpeg';
     }
 @endphp
+
+@php
+    $musicUrl = $invitation->background_music_url;
+    $musicType = $invitation->background_music_type;
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>

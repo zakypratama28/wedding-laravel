@@ -211,6 +211,11 @@
         $guestName = isset($guestName) ? $guestName : request('to', request('guest', 'Tamu Undangan'));
     @endphp
 
+@php
+    $musicUrl = $invitation->background_music_url;
+    $musicType = $invitation->background_music_type;
+@endphp
+
     <!-- Guest Personal Banner -->
     <div class="guest-banner">
         Kpd Yth. Bapak/Ibu/Saudara/i: <strong>{{ $guestName }}</strong>
@@ -517,7 +522,7 @@
     <!-- Floating Background Music Player -->
     <div class="music-player">
         <audio id="bgMusic" loop preload="auto">
-            <source src="{{ $invitation->custom_music ?? 'https://www.bensound.com/bensound-music/bensound-love.mp3' }}" type="audio/mpeg">
+            <source src="{{ $musicUrl }}" type="{{ $musicType }}">
         </audio>
         <button id="musicToggle" class="music-btn" onclick="toggleAudio()" title="Putar/Hentikan Musik">
             <i class="fas fa-music" id="musicIcon"></i>

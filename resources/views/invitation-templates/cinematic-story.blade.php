@@ -22,6 +22,11 @@
         $wishes = $invitation->wishes->take(10);
     @endphp
 
+@php
+    $musicUrl = $invitation->background_music_url;
+    $musicType = $invitation->background_music_type;
+@endphp
+
     <style>
         :root {
             --ink: #0a0a0b;
@@ -662,11 +667,8 @@
         <p class="menu-note">{{ $invitation->couple_title }}</p>
     </div>
 
-    @if($invitation->custom_music)
-        @php $musicUrl = str_starts_with($invitation->custom_music, 'http') ? $invitation->custom_music : asset('storage/'.$invitation->custom_music); @endphp
-        <audio id="bgMusic" loop preload="auto">
-            <source src="{{ $musicUrl }}" type="audio/mpeg">
-        </audio>
+    @if($musicUrl)
+        <audio id="bgMusic" loop preload="auto"><source src="{{ $musicUrl }}" type="{{ $musicType }}"></audio>
         <button type="button" class="music-btn" id="musicToggle" onclick="toggleAudio()" aria-label="Putar atau hentikan musik">
             <i class="fas fa-music" id="musicIcon"></i>
         </button>
@@ -688,7 +690,7 @@
             intro.classList.add('is-open');
             document.body.classList.remove('locked');
 
-            @if($invitation->custom_music)
+            @if($musicUrl)
             const audio = document.getElementById('bgMusic');
             if (audio) {
                 audio.play().then(function () {
@@ -765,7 +767,7 @@
             }
         }
 
-        @if($invitation->custom_music)
+        @if($musicUrl)
         function toggleAudio() {
             const audio = document.getElementById('bgMusic');
             const button = document.getElementById('musicToggle');

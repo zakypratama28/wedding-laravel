@@ -148,6 +148,46 @@ _Undangan digital by Weddintation_
 TEXT;
     }
 
+    public function getBackgroundMusicSourceAttribute(): ?string
+    {
+        if ($this->custom_music) {
+            return $this->custom_music;
+        }
+
+        foreach ([
+            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a',
+            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.mp3',
+        ] as $musicFile) {
+            if (file_exists(public_path($musicFile))) {
+                return $musicFile;
+            }
+        }
+
+        return null;
+    }
+
+    public function getBackgroundMusicUrlAttribute(): ?string
+    {
+        $source = $this->background_music_source;
+        if (! $source) {
+            return null;
+        }
+
+        return str_starts_with($source, 'http')
+            ? $source
+            : (str_starts_with($source, 'music/') ? asset($source) : asset('storage/'.$source));
+    }
+
+    public function getBackgroundMusicTypeAttribute(): string
+    {
+        $source = $this->background_music_source;
+        $extension = $source
+            ? strtolower(pathinfo(parse_url($source, PHP_URL_PATH) ?: $source, PATHINFO_EXTENSION))
+            : '';
+
+        return in_array($extension, ['m4a', 'mp4'], true) ? 'audio/mp4' : 'audio/mpeg';
+    }
+
     public function getBridePhotoUrlAttribute(): string
     {
         if ($this->bride_photo) {
