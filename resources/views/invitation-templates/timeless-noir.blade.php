@@ -168,6 +168,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $invitation->couple_title }} — Timeless Noir</title>
     <meta name="description" content="{{ $invitation->couple_title }} — Wedding Invitation">
+    <link rel="preload" as="image" href="{{ $invitation->cover_photo_url }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
