@@ -185,7 +185,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
   4. `islamic-gold.blade.php` — Sentuhan Islami (Basmalah, ayat Ar-Rum, ornamen arabesque).
   5. `elegant-minimalist.blade.php` — Nuansa kertas vellum hangat dengan calla lily, wax seal, dan tata letak editorial.
   6. `tayang-perdana.blade.php` — Nuansa sinematik ala film dengan cover tiket premiere dan cerita berscene.
-  7. `navy-elegance.blade.php` — Latar biru dongker (navy) berpadu aksen champagne gold.
+  7. `timeless-noir.blade.php` — Sinematik hitam-ivory dengan foto full-bleed, kartu kaca gelap, dan aksen maroon.
   8. `rustic-garden.blade.php` — Tema alam/garden party beraksen kayu dan dedaunan hangat.
   9. `sage-green.blade.php` — Warna sage green menenangkan, modern, dan estetik.
   10. `majestic-prada.blade.php` — Nuansa warisan Jawa/keraton dengan pintu regol emas, gunungan, dan hijau lacquer.
@@ -275,7 +275,7 @@ Semua penambahan modul, perbaikan *bug*, serta pengembangan fitur dicatat di bag
 | `islamic-gold` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `elegant-minimalist` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `tayang-perdana` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| `navy-elegance` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `timeless-noir` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `rustic-garden` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `sage-green` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `majestic-prada` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |

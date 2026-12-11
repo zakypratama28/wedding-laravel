@@ -42,10 +42,10 @@ class InvitationDemoTest extends TestCase
             ->assertOk()
             ->assertSeeInOrder(['id="gallery"', 'id="story"'], false);
 
-        $this->get(route('invitation.demo', 'navy-elegance'))
+        $this->get(route('invitation.demo', 'timeless-noir'))
             ->assertOk()
-            ->assertSeeInOrder(['id="events"', 'id="couple"'], false)
-            ->assertSeeInOrder(['id="gallery"', 'id="story"'], false);
+            ->assertSeeInOrder(['id="couple"', 'id="events"'], false)
+            ->assertSeeInOrder(['id="story"', 'id="gallery"'], false);
 
         $this->get(route('invitation.demo', 'sage-green'))
             ->assertOk()

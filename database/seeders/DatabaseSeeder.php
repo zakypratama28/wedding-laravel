@@ -122,13 +122,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/tayang-perdana.jpg',
             ],
             [
-                'name' => 'Navy Elegance',
-                'slug' => 'navy-elegance',
+                'name' => 'Timeless Noir',
+                'slug' => 'timeless-noir',
                 'category' => 'elegant',
-                'description' => 'Nuansa biru dongker berpadu aksen champagne gold untuk kesan mewah dan tenang.',
+                'description' => 'Tema sinematik hitam-ivory dengan foto full-bleed, kartu kaca gelap, tipografi klasik, dan sentuhan maroon.',
                 'is_premium' => true,
                 'price' => 149000,
-                'thumbnail' => 'themes/navy-elegance.jpg',
+                'thumbnail' => 'themes/timeless-noir.jpg',
             ],
             [
                 'name' => 'Sage Green',
