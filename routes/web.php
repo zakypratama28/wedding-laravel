@@ -28,6 +28,7 @@ Route::get('/demo/modern-geometric', [PublicController::class, 'legacyModernGeom
 Route::get('/demo/timeless-snapshot', [PublicController::class, 'legacyTimelessSnapshot']);
 Route::get('/demo/minimalist-white', [PublicController::class, 'legacyMinimalistWhite']);
 Route::get('/demo/navy-elegance', [PublicController::class, 'legacyNavyElegance']);
+Route::get('/demo/sage-green', [PublicController::class, 'legacySageGreen']);
 Route::get('/demo/{template}', [PublicController::class, 'demo'])->name('invitation.demo');
 Route::get('/v/{code}', [PublicController::class, 'showInvitation'])->name('invitation.show');
 Route::post('/v/{code}/rsvp', [PublicController::class, 'submitRsvp'])->name('invitation.rsvp')->middleware('throttle:rsvp');

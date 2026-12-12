@@ -131,13 +131,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/timeless-noir.jpg',
             ],
             [
-                'name' => 'Sage Green',
-                'slug' => 'sage-green',
-                'category' => 'modern',
-                'description' => 'Warna sage green yang menenangkan dengan sentuhan botani dan tipografi bersih.',
+                'name' => 'Olan Krem',
+                'slug' => 'olan-krem',
+                'category' => 'elegant',
+                'description' => 'Tema klasik krem-maroon dengan dedaunan, bingkai bunga, countdown sinematik, dan tata letak dua panel.',
                 'is_premium' => false,
                 'price' => 0,
-                'thumbnail' => 'themes/sage-green.jpg',
+                'thumbnail' => 'themes/olan-krem.jpg',
             ],
             [
                 'name' => 'Maroon 3D',
