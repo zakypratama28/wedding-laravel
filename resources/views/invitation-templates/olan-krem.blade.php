@@ -136,10 +136,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/aos.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/universal.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/global.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/aos.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/universal.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/global.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/theme.css') }}?v=2">
     <style>
         body.olan {
             --background-primary: #EEE8E5; --background-primary-rgb: 238, 232, 229;
@@ -767,11 +767,11 @@
 
 <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
     <button type="button" id="galleryClose" aria-label="Tutup galeri">&times;</button>
-    <img src="" alt="Galeri">
+    <img alt="Galeri">
 </div>
 
-<script src="{{ asset('assets/themes/olan-krem/js/aos.js') }}"></script>
-<script src="{{ asset('assets/themes/olan-krem/js/theme.js') }}"></script>
+<script src="{{ asset('assets/themes/olan-krem/js/aos.js') }}?v=2"></script>
+<script src="{{ asset('assets/themes/olan-krem/js/theme.js') }}?v=2"></script>
 @include('invitation-templates.partials.quick-nav')
 </body>
 </html>

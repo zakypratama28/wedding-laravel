@@ -80,7 +80,7 @@
         if (!lightbox) return;
         lightbox.classList.remove('is-open');
         lightbox.setAttribute('aria-hidden', 'true');
-        if (lightboxImage) lightboxImage.src = '';
+        if (lightboxImage) lightboxImage.removeAttribute('src');
     }
 
     document.querySelectorAll('[data-lightbox]').forEach(function (link) {
