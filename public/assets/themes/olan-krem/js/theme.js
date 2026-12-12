@@ -130,12 +130,33 @@
         });
     });
 
+    document.querySelectorAll('[data-aos]').forEach(function (node) {
+        node.setAttribute('data-aos-duration', '700');
+        node.setAttribute('data-aos-delay', '0');
+    });
+
     if (window.AOS) {
         AOS.init({
             once: true,
-            duration: 900,
+            duration: 700,
             easing: 'ease-out',
             offset: 40
         });
+        window.addEventListener('load', function () { AOS.refreshHard(); });
+    } else {
+        document.querySelectorAll('[data-aos]').forEach(function (node) {
+            node.style.opacity = '1';
+            node.style.transform = 'none';
+        });
     }
+
+    window.setTimeout(function () {
+        document.querySelectorAll('[data-aos]').forEach(function (node) {
+            var rect = node.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0 && getComputedStyle(node).opacity === '0') {
+                node.style.opacity = '1';
+                node.style.transform = 'none';
+            }
+        });
+    }, 1600);
 })();

@@ -19,6 +19,11 @@
         $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
         return $days[$date->dayOfWeek].', '.$date->format('d').' '.$months[$date->month].' '.$date->format('Y');
     };
+    $formatDateOnly = function ($date): string {
+        if (! $date) return '-';
+        $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        return $date->format('d').' '.$months[$date->month].' '.$date->format('Y');
+    };
 
     $weddingDate = $invitation->wedding_date;
     $akadDate = $invitation->akad_date ?: $weddingDate;
@@ -185,10 +190,12 @@
         .olan-form .olan-submit:hover { background: var(--button-background-secondary); color: var(--button-text-secondary); }
         .olan-form .form-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
         @media (max-width: 480px) { .olan-form .form-row { grid-template-columns: 1fr; } }
-        .wedding-gift-inner { position: relative; }
+        .wedding-gift-wrap { min-height: 0 !important; }
+        .wedding-gift-inner { position: relative; min-height: 0 !important; padding-bottom: 40px; }
         .orn-gift-kanan { position: absolute; right: -8%; bottom: 0; width: 38%; max-width: 340px; z-index: 0; pointer-events: none; }
         .orn-gift-kanan img { width: 100%; height: auto; }
         .wedding-gift-head, .wedding-gift-body { position: relative; z-index: 1; }
+        .activity-head .activity-icon.fas { width: auto; height: auto; font-size: 48px; color: var(--text-primary); }
         .activity-link { color: var(--text-primary); border-bottom-color: var(--text-primary); }
         .bank-item { cursor: pointer; }
         .bank-account-number { cursor: pointer; }
@@ -222,13 +229,21 @@
         .wish-empty { text-align: center; opacity: .75; }
         .footnote-wrap { background: var(--background-primary); }
         .footnote-inner .footnote-body .preview-container:after {
-            content: ""; position: absolute; inset: 0; background: rgba(30, 20, 15, .42); z-index: 0;
+            content: ""; position: absolute; inset: 0; background: rgba(30, 20, 15, .55); z-index: 0;
         }
+        .footnote-head .top-text,
+        .footnote-head .bottom-text,
+        .footnote-head .date,
+        .footnote-head .footnote-title { text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
         @media (max-width: 960px) {
             .primary-pane { display: none !important; }
+            [data-aos] { opacity: 1 !important; transform: none !important; }
         }
         body.locked .invitation-quick-nav { display: none !important; }
     </style>
+    <noscript>
+        <style>[data-aos] { opacity: 1 !important; transform: none !important; }</style>
+    </noscript>
 </head>
 <body class="olan original" data-countdown="{{ $countdownTarget }}" style="--bg-cover: url('{{ $invitation->cover_photo_url }}');">
 <section class="kat-page__side-to-side">
@@ -475,7 +490,7 @@
                     <div class="event-item">
                         <div class="event-head">
                             <h3 class="event-day" data-aos="fade-up" data-aos-duration="1000">{{ $akadDate ? $akadDate->locale('id')->translatedFormat('l') : '-' }}</h3>
-                            <h2 class="event-date" data-aos="fade-up" data-aos-duration="1000">{{ $formatIndo($akadDate) }}</h2>
+                            <h2 class="event-date" data-aos="fade-up" data-aos-duration="1000">{{ $formatDateOnly($akadDate) }}</h2>
                         </div>
                         <div class="activity-wrap">
                             <div class="activity-item">
