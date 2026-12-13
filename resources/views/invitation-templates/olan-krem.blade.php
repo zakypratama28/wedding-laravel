@@ -136,7 +136,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/aos.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/universal.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/global.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('assets/themes/olan-krem/css/theme.css') }}?v=2">
@@ -248,9 +247,28 @@
         .footnote-head .bottom-text,
         .footnote-head .date,
         .footnote-head .footnote-title { text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
+        [data-aos] {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .7s ease, transform .7s ease;
+            will-change: opacity, transform;
+        }
+        [data-aos="zoom-in"],
+        [data-aos="zoom-out"],
+        [data-aos="zoom-in-soft"] { transform: scale(.94); }
+        [data-aos="fade-down"],
+        [data-aos="fade-down-right"],
+        [data-aos="fade-down-left"] { transform: translateY(-18px); }
+        [data-aos="fade-right"],
+        [data-aos="fade-up-right"] { transform: translateX(-18px); }
+        [data-aos="fade-left"],
+        [data-aos="fade-up-left"] { transform: translateX(18px); }
+        [data-aos].olan-in { opacity: 1 !important; transform: none !important; }
+        @media (prefers-reduced-motion: reduce) {
+            [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
         @media (max-width: 960px) {
             .primary-pane { display: none !important; }
-            [data-aos] { opacity: 1 !important; transform: none !important; }
         }
         body.locked .invitation-quick-nav { display: none !important; }
     </style>
@@ -784,8 +802,7 @@
     <img alt="Galeri">
 </div>
 
-<script src="{{ asset('assets/themes/olan-krem/js/aos.js') }}?v=2"></script>
-<script src="{{ asset('assets/themes/olan-krem/js/theme.js') }}?v=2"></script>
+<script src="{{ asset('assets/themes/olan-krem/js/theme.js') }}?v=3"></script>
 @include('invitation-templates.partials.quick-nav')
 </body>
 </html>

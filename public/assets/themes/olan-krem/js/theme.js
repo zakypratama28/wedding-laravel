@@ -130,33 +130,42 @@
         });
     });
 
-    document.querySelectorAll('[data-aos]').forEach(function (node) {
-        node.setAttribute('data-aos-duration', '700');
-        node.setAttribute('data-aos-delay', '0');
-    });
+    var revealItems = document.querySelectorAll('[data-aos]');
 
-    if (window.AOS) {
-        AOS.init({
-            once: true,
-            duration: 700,
-            easing: 'ease-out',
-            offset: 40
+    if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('olan-in');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { root: null, rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+
+        revealItems.forEach(function (node) {
+            revealObserver.observe(node);
         });
-        window.addEventListener('load', function () { AOS.refreshHard(); });
     } else {
-        document.querySelectorAll('[data-aos]').forEach(function (node) {
-            node.style.opacity = '1';
-            node.style.transform = 'none';
+        revealItems.forEach(function (node) {
+            node.classList.add('olan-in');
         });
     }
 
-    window.setTimeout(function () {
-        document.querySelectorAll('[data-aos]').forEach(function (node) {
+    window.requestAnimationFrame(function () {
+        revealItems.forEach(function (node) {
             var rect = node.getBoundingClientRect();
-            if (rect.top < window.innerHeight && rect.bottom > 0 && getComputedStyle(node).opacity === '0') {
-                node.style.opacity = '1';
-                node.style.transform = 'none';
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                node.classList.add('olan-in');
             }
         });
-    }, 1600);
+    });
+
+    window.setTimeout(function () {
+        revealItems.forEach(function (node) {
+            var rect = node.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                node.classList.add('olan-in');
+            }
+        });
+    }, 1500);
 })();
