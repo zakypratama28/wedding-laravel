@@ -249,20 +249,20 @@
         .footnote-head .footnote-title { text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
         [data-aos] {
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity .7s ease, transform .7s ease;
+            transform: translateY(26px);
+            transition: opacity .85s cubic-bezier(.22, .61, .36, 1), transform .85s cubic-bezier(.22, .61, .36, 1);
             will-change: opacity, transform;
         }
         [data-aos="zoom-in"],
         [data-aos="zoom-out"],
-        [data-aos="zoom-in-soft"] { transform: scale(.94); }
+        [data-aos="zoom-in-soft"] { transform: scale(.92); }
         [data-aos="fade-down"],
         [data-aos="fade-down-right"],
-        [data-aos="fade-down-left"] { transform: translateY(-18px); }
+        [data-aos="fade-down-left"] { transform: translateY(-24px); }
         [data-aos="fade-right"],
-        [data-aos="fade-up-right"] { transform: translateX(-18px); }
+        [data-aos="fade-up-right"] { transform: translateX(-24px); }
         [data-aos="fade-left"],
-        [data-aos="fade-up-left"] { transform: translateX(18px); }
+        [data-aos="fade-up-left"] { transform: translateX(24px); }
         [data-aos].olan-in { opacity: 1 !important; transform: none !important; }
         @media (prefers-reduced-motion: reduce) {
             [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
