@@ -27,9 +27,20 @@ class OlanKremTest extends TestCase
             ->assertSee('id="gift"', false)
             ->assertSee('id="rsvp"', false)
             ->assertSee('name="rsvp_status"', false)
+            ->assertSee('Kepada Yth.')
+            ->assertSee('Zaky')
             ->assertSee('assets/themes/olan-krem/css/theme.css', false)
             ->assertSee('A-Thousand-Years-The-Piano-Guys.m4a', false)
             ->assertDontSee('katsudoto.id', false);
+    }
+
+    public function test_demo_shows_guest_name_from_query(): void
+    {
+        $this->get(route('invitation.demo', ['template' => 'olan-krem', 'to' => 'Zaky & Partner']))
+            ->assertOk()
+            ->assertSee('Kepada Yth.')
+            ->assertSee('Zaky')
+            ->assertSee('Partner');
     }
 
     public function test_old_sage_green_demo_redirects_to_olan_krem(): void
@@ -70,8 +81,9 @@ class OlanKremTest extends TestCase
             'message' => 'Selamat menempuh hidup baru.',
         ]);
 
-        $this->get(route('invitation.show', $invitation->invitation_code))
+        $this->get(route('invitation.show', $invitation->invitation_code).'?to=Zaky%20%26%20Partner')
             ->assertOk()
+            ->assertSee('Kepada Yth.')
             ->assertSee('Zaky')
             ->assertSee('Selamat menempuh hidup baru.')
             ->assertSee('1234567890');

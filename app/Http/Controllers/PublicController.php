@@ -119,7 +119,7 @@ class PublicController extends Controller
         $invitation->setRelation('wishes', collect());
         $invitation->setRelation('guests', collect());
 
-        $guestName = 'Tamu Undangan';
+        $guestName = request('to', request('guest', 'Tamu Undangan'));
         $html = view('invitation-templates.'.$template, compact('invitation', 'guestName'))->render();
 
         if (! request()->boolean('clean')) {

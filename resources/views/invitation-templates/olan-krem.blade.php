@@ -3,6 +3,9 @@
     $brideName = $invitation->bride_name ?: 'Mempelai Wanita';
     $groomName = $invitation->groom_name ?: 'Mempelai Pria';
     $isDemo = ! $invitation->exists;
+    if ($isDemo && $guestName === 'Tamu Undangan') {
+        $guestName = 'Zaky & Partner';
+    }
 
     $instagram = function (?string $value): ?string {
         if (! $value) return null;
@@ -164,6 +167,19 @@
         section.cover .inner .head h1,
         section.cover .inner .head p { color: var(--text-primary); text-shadow: 0 1px 10px rgba(238, 232, 229, .85); }
         section.cover .inner .head .torsvp__btn { position: relative; z-index: 4; }
+        .cover .head .guest-greeting {
+            display: inline-block; font-size: 15px; letter-spacing: 1px;
+            margin: 2px auto 6px; padding: 3px 14px; border-radius: 20px;
+            background: rgba(255, 255, 255, .5);
+        }
+        .cover .head .guest-greeting strong { font-weight: 600; }
+        @media (min-width: 961px) {
+            .orn-cover-top-1 { width: 54%; right: -2%; }
+            section.cover .inner .head { padding-top: 78px; }
+        }
+        @media (min-width: 1400px) {
+            section.cover .inner .head { padding-top: 96px; }
+        }
         .music-outer { left: auto; right: 20px; bottom: 20px; z-index: 9500; }
         .music-box {
             display: grid; place-items: center; border: 1px solid rgba(238, 232, 229, .7);
@@ -267,6 +283,7 @@
                         <p data-aos="fade-down" data-aos-duration="3000" data-aos-delay="1000">Wedding Invitation</p>
                         <h1 data-aos="zoom-in" data-aos-duration="3200" data-aos-delay="1200">{{ $invitation->couple_title }}</h1>
                         <p class="date" data-aos="fade-up" data-aos-duration="3000" data-aos-delay="1000">{{ $formatIndo($weddingDate) }}</p>
+                        <p class="guest-greeting">Kepada Yth. <strong>{{ $guestName }}</strong></p>
                         <div class="torsvp__btn-wrap" data-aos="zoom-in" data-aos-duration="3000" data-aos-delay="1000">
                             <button type="button" class="torsvp__btn" id="olanOpen">Buka Undangan</button>
                         </div>
