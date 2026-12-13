@@ -3,9 +3,6 @@
     $brideName = $invitation->bride_name ?: 'Mempelai Wanita';
     $groomName = $invitation->groom_name ?: 'Mempelai Pria';
     $isDemo = ! $invitation->exists;
-    if ($isDemo && $guestName === 'Tamu Undangan') {
-        $guestName = 'Zaky & Partner';
-    }
 
     $instagram = function (?string $value): ?string {
         if (! $value) return null;

@@ -28,7 +28,7 @@ class OlanKremTest extends TestCase
             ->assertSee('id="rsvp"', false)
             ->assertSee('name="rsvp_status"', false)
             ->assertSee('Kepada Yth.')
-            ->assertSee('Zaky')
+            ->assertSee('Tamu Undangan')
             ->assertSee('assets/themes/olan-krem/css/theme.css', false)
             ->assertSee('A-Thousand-Years-The-Piano-Guys.m4a', false)
             ->assertDontSee('katsudoto.id', false);
