@@ -39,6 +39,9 @@ class AqiqahInvitationTest extends TestCase
             ->assertOk()
             ->assertSee('Template Undangan Aqiqah')
             ->assertSee('Awan Manis')
+            ->assertSee('Kayu Manis')
+            ->assertSee('Pinisi Cilik')
+            ->assertSee('Kebun Ceria')
             ->assertDontSee('Elegant Gold');
     }
 
@@ -54,7 +57,7 @@ class AqiqahInvitationTest extends TestCase
     {
         $templates = InvitationTheme::availableTemplates('aqiqah');
 
-        $this->assertCount(4, $templates);
+        $this->assertCount(7, $templates);
 
         foreach ($templates as $template) {
             $this->get(route('aqiqah.demo', $template))
@@ -205,6 +208,27 @@ class AqiqahInvitationTest extends TestCase
 
         $this->assertSame(1, Guest::where('invitable_type', AqiqahInvitation::class)->count());
         $this->assertSame(0, GuestWish::count());
+    }
+
+    public function test_homepage_shows_template_thumbnails_and_two_template_buttons(): void
+    {
+        $theme = InvitationTheme::create([
+            'name' => 'Contoh Tema',
+            'slug' => 'contoh-tema',
+            'category' => 'elegant',
+            'event_type' => 'wedding',
+            'template_file' => 'elegant-gold',
+            'thumbnail' => 'themes/elegant-gold.jpg',
+            'is_active' => true,
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Lihat Template Wedding Invitation')
+            ->assertSee('Lihat Template Aqiqah Invitation')
+            ->assertSee('assets/img/themes/elegant-gold.jpg', false)
+            ->assertSee('Undangan Aqiqah Digital')
+            ->assertDontSee('Modul Baru');
     }
 
     public function test_theme_choice_redirects_to_aqiqah_editor_after_login(): void

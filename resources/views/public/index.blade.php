@@ -12,8 +12,8 @@
                 <h1 class="hero-title">Undangan Pernikahan <span>Digital</span> yang Elegan</h1>
                 <p class="hero-description">Buat undangan pernikahan digital yang indah dan modern. Dilengkapi fitur RSVP, galeri foto, musik latar, dan pengiriman otomatis via WhatsApp.</p>
                 <div class="hero-buttons">
-                    <a href="{{ route('register') }}" class="btn btn-light"><i class="fas fa-rocket"></i> Mulai Gratis</a>
-                    <a href="{{ route('templates') }}" class="btn btn-outline-light"><i class="fas fa-eye"></i> Lihat Template</a>
+                    <a href="{{ route('templates') }}" class="btn btn-light"><i class="fas fa-heart"></i> Lihat Template Wedding Invitation</a>
+                    <a href="{{ route('aqiqah.templates') }}" class="btn btn-outline-light"><i class="fas fa-baby"></i> Lihat Template Aqiqah Invitation</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -94,13 +94,19 @@
         </div>
         <div class="templates-showcase">
             @foreach($themes as $theme)
-            <div class="template-preview-card">
-                <div class="template-preview-image"><i class="fas fa-image"></i></div>
+            <a href="{{ route('invitation.demo', $theme->template_file ?: $theme->slug) }}" target="_blank" rel="noopener" class="template-preview-card">
+                <div class="template-preview-image">
+                    @if($theme->thumbnail)
+                        <img src="{{ asset('assets/img/'.$theme->thumbnail) }}" alt="Template undangan {{ $theme->name }}" loading="lazy">
+                    @else
+                        <i class="fas fa-image"></i>
+                    @endif
+                </div>
                 <div class="template-preview-info">
                     <div class="template-preview-name">{{ $theme->name }}</div>
                     <div class="template-preview-category">{{ $theme->category_label }}</div>
                 </div>
-            </div>
+            </a>
             @endforeach
         </div>
         <div class="text-center" style="margin-top:2rem">
@@ -118,8 +124,7 @@
                     <i class="fas fa-baby"></i>
                 </div>
                 <div>
-                    <span style="display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:.3rem .7rem;border-radius:999px;margin-bottom:.5rem">Modul Baru</span>
-                    <h2 style="font-family:var(--font-display);font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 .35rem;line-height:1.2">Undangan Aqiqah Digital</h2>
+                    <h2 style="font-family:var(--font-display);font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 .35rem;line-height:1.2;color:#fff">Undangan Aqiqah Digital</h2>
                     <p style="margin:0;color:rgba(255,255,255,.82);font-size:.92rem;line-height:1.55">Rayakan tasyakuran buah hati dengan undangan yang hangat, lengkap dengan jadwal, lokasi, RSVP, dan doa untuk si kecil.</p>
                 </div>
             </div>

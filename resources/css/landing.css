@@ -79,9 +79,11 @@
 /* Templates */
 .templates-section { padding:6rem 0; background:#fff; }
 .templates-showcase { display:flex; gap:1.5rem; overflow-x:auto; padding:1rem 0; scroll-snap-type:x mandatory; }
-.template-preview-card { flex:0 0 300px; scroll-snap-align:start; background:var(--gray-100); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); transition:var(--transition); }
-.template-preview-card:hover { transform:scale(1.02); box-shadow:var(--shadow-xl); }
-.template-preview-image { height:400px; background:linear-gradient(135deg,#f8f4f0,#e8e0d8); display:flex; align-items:center; justify-content:center; font-size:4rem; color:var(--gray-400); }
+.template-preview-card { flex:0 0 300px; scroll-snap-align:start; background:var(--gray-100); border-radius:20px; overflow:hidden; box-shadow:var(--shadow); transition:var(--transition); display:block; color:inherit; text-decoration:none; }
+.template-preview-card:hover { transform:scale(1.02); box-shadow:var(--shadow-xl); color:inherit; }
+.template-preview-image { height:400px; background:linear-gradient(135deg,#f8f4f0,#e8e0d8); display:flex; align-items:center; justify-content:center; font-size:4rem; color:var(--gray-400); overflow:hidden; }
+.template-preview-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease; }
+.template-preview-card:hover .template-preview-image img { transform:scale(1.04); }
 .template-preview-info { padding:1.25rem; background:#fff; }
 .template-preview-name { font-weight:600; color:var(--gray-900); margin-bottom:.25rem; }
 .template-preview-category { font-size:.8125rem; color:var(--gray-500); }
