@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\AqiqahInvitation;
 use App\Models\Guest;
 use App\Models\WeddingInvitation;
 use Illuminate\Http\Request;
@@ -12,12 +13,17 @@ class RsvpController extends Controller
 {
     public function index()
     {
-        $invitations = WeddingInvitation::where('user_id', Auth::id())->get();
+        $type = request('type') === 'aqiqah' ? 'aqiqah' : 'wedding';
+
+        $invitations = $type === 'aqiqah'
+            ? AqiqahInvitation::where('user_id', Auth::id())->get()
+            : WeddingInvitation::where('user_id', Auth::id())->get();
+
         $invitationId = request('invitation_id', $invitations->first()?->id);
         $invitation = $invitations->find($invitationId);
 
         $guests = $invitation
-            ? $invitation->guests()->latest()->paginate(20)
+            ? $invitation->guests()->latest()->paginate(20)->withQueryString()
             : collect();
 
         $stats = $invitation ? [
@@ -27,13 +33,13 @@ class RsvpController extends Controller
             'pending' => $invitation->guests()->pending()->count(),
         ] : [];
 
-        return view('dashboard.rsvp.index', compact('invitations', 'invitation', 'guests', 'stats'));
+        return view('dashboard.rsvp.index', compact('type', 'invitations', 'invitation', 'guests', 'stats'));
     }
 
     public function update(Request $request, Guest $guest)
     {
-        $invitation = $guest->invitation;
-        abort_if($invitation->user_id !== Auth::id(), 403);
+        $invitation = $guest->invitable;
+        abort_if(! $invitation || $invitation->user_id !== Auth::id(), 403);
 
         $data = $request->validate([
             'rsvp_status' => 'required|in:pending,attending,not_attending,maybe',
@@ -46,7 +52,9 @@ class RsvpController extends Controller
             'responded_at' => now(),
         ]);
 
-        return redirect()->route('dashboard.rsvp.index', ['invitation_id' => $invitation->id])
+        $type = $invitation instanceof AqiqahInvitation ? 'aqiqah' : 'wedding';
+
+        return redirect()->route('dashboard.rsvp.index', ['type' => $type, 'invitation_id' => $invitation->id])
             ->with('success', 'Status RSVP berhasil diperbarui!');
     }
 }

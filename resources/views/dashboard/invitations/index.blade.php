@@ -1,15 +1,15 @@
 @extends('layouts.dashboard')
-@section('title', 'Undangan Saya')
-@section('page_title', 'Undangan Saya')
+@section('title', 'Undangan Pernikahan')
+@section('page_title', 'Undangan Pernikahan')
 
 @section('content')
 <div class="page-header">
     <div>
-        <h2 class="page-title">Undangan Saya</h2>
+        <h2 class="page-title">Undangan Pernikahan</h2>
         <p class="page-subtitle">Kelola semua undangan pernikahan Anda</p>
     </div>
     <a href="{{ route('dashboard.invitations.create') }}" class="btn btn-primary">
-        <i class="fas fa-plus"></i> Buat Undangan
+        <i class="fas fa-plus"></i> Buat Undangan Pernikahan
     </a>
 </div>
 

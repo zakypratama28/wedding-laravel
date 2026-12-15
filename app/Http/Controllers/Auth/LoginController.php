@@ -15,6 +15,9 @@ class LoginController extends Controller
         if ($request->filled('theme_id')) {
             $request->session()->put('theme_id', $request->integer('theme_id'));
         }
+        if ($request->get('event') === 'aqiqah') {
+            $request->session()->put('event_type', 'aqiqah');
+        }
 
         return view('auth.login');
     }
@@ -74,9 +77,20 @@ class LoginController extends Controller
             }
 
             $themeId = $request->session()->pull('theme_id');
+            $eventType = $request->session()->pull('event_type');
+            $redirect = null;
 
-            return $themeId
-                ? redirect()->intended(route('dashboard.invitations.create', ['theme_id' => $themeId]))
+            if ($themeId) {
+                $theme = \App\Models\InvitationTheme::find($themeId);
+                $redirect = $theme?->event_type === 'aqiqah'
+                    ? route('dashboard.aqiqah.create', ['theme_id' => $themeId])
+                    : route('dashboard.invitations.create', ['theme_id' => $themeId]);
+            } elseif ($eventType === 'aqiqah') {
+                $redirect = route('dashboard.aqiqah.create');
+            }
+
+            return $redirect
+                ? redirect()->intended($redirect)
                 : redirect()->intended(route('dashboard.index'));
         }
 

@@ -18,6 +18,9 @@ class RegisterController extends Controller
         if ($request->filled('theme_id')) {
             $request->session()->put('theme_id', $request->integer('theme_id'));
         }
+        if ($request->get('event') === 'aqiqah') {
+            $request->session()->put('event_type', 'aqiqah');
+        }
 
         return view('auth.register');
     }

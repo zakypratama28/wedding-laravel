@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\GuestWish;
 use App\Models\InvitationTheme;
 use App\Models\WeddingInvitation;
 use Illuminate\Http\Request;
@@ -11,14 +10,14 @@ class PublicController extends Controller
 {
     public function index()
     {
-        $themes = InvitationTheme::active()->limit(5)->get();
+        $themes = InvitationTheme::active()->event('wedding')->limit(5)->get();
 
         return view('public.index', compact('themes'));
     }
 
     public function templates()
     {
-        $themes = InvitationTheme::active()->orderBy('category')->get();
+        $themes = InvitationTheme::active()->event('wedding')->orderBy('category')->get();
         $categories = $themes->pluck('category')->unique()->sort()->mapWithKeys(
             fn ($category) => [$category => InvitationTheme::categoryLabel($category)]
         );
@@ -169,8 +168,7 @@ class PublicController extends Controller
         }
 
         if (! empty($data['message'])) {
-            GuestWish::create([
-                'invitation_id' => $invitation->id,
+            $invitation->wishes()->create([
                 'guest_name' => $data['name'],
                 'message' => $data['message'],
             ]);
@@ -214,8 +212,7 @@ class PublicController extends Controller
             'message' => 'required|string|max:500',
         ]);
 
-        GuestWish::create([
-            'invitation_id' => $invitation->id,
+        $invitation->wishes()->create([
             'guest_name' => $data['guest_name'],
             'message' => $data['message'],
             'is_approved' => true,

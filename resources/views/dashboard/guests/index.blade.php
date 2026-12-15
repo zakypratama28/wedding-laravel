@@ -3,19 +3,27 @@
 @section('page_title', 'Daftar Tamu')
 
 @section('content')
+@php
+    $isAqiqah = $invitation instanceof \App\Models\AqiqahInvitation;
+    $backUrl = $isAqiqah ? route('dashboard.aqiqah.index') : route('dashboard.invitations.index');
+    $storeUrl = $isAqiqah ? route('dashboard.aqiqah.guests.store', $invitation) : route('dashboard.guests.store', $invitation);
+    $updateRoute = $isAqiqah ? 'dashboard.aqiqah.guests.update' : 'dashboard.guests.update';
+    $showRoute = $isAqiqah ? 'aqiqah.show' : 'invitation.show';
+    $ownerTitle = $invitation->display_title;
+@endphp
 <div class="page-header">
     <div>
         <h2 class="page-title">Daftar Tamu</h2>
-        <p class="page-subtitle">Undangan: <strong>{{ $invitation->couple_title }}</strong></p>
+        <p class="page-subtitle">Undangan: <strong>{{ $ownerTitle }}</strong> <span class="badge badge-{{ $isAqiqah ? 'info' : 'primary' }}">{{ $isAqiqah ? 'Aqiqah' : 'Pernikahan' }}</span></p>
     </div>
-    <a href="{{ route('dashboard.invitations.index') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Kembali</a>
+    <a href="{{ $backUrl }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Kembali</a>
 </div>
 
 {{-- Add Guest Form --}}
 <div class="card mb-4">
     <div class="card-header"><h3 class="card-title"><i class="fas fa-user-plus text-primary"></i> Tambah Tamu</h3></div>
     <div class="card-body">
-        <form method="POST" action="{{ route('dashboard.guests.store', $invitation) }}">
+        <form method="POST" action="{{ $storeUrl }}">
             @csrf
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;align-items:end">
                 <div class="form-group" style="margin:0">
@@ -55,7 +63,7 @@
                     <tbody>
                         @foreach($guests as $guest)
                         @php
-                            $personalUrl = route('invitation.show', ['code' => $invitation->invitation_code, 'to' => $guest->name]);
+                            $personalUrl = route($showRoute, ['code' => $invitation->invitation_code, 'to' => $guest->name]);
                             $waMessage = rawurlencode($invitation->whatsappMessage($guest->name));
                             $phoneClean = preg_replace('/[^0-9]/', '', $guest->phone ?? '');
                             if (str_starts_with($phoneClean, '0')) { $phoneClean = '62' . substr($phoneClean, 1); }
@@ -93,7 +101,7 @@
                                             id: {{ $guest->id }},
                                             name: {{ json_encode($guest->name) }},
                                             phone: {{ json_encode($guest->phone ?? '') }},
-                                            url: {{ json_encode(route('dashboard.guests.update', [$invitation, $guest])) }}
+                                            url: {{ json_encode(route($updateRoute, [$invitation, $guest])) }}
                                         })">
                                         <i class="fas fa-edit"></i>
                                     </button>

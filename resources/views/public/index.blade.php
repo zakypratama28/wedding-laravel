@@ -109,6 +109,28 @@
     </div>
 </section>
 
+{{-- Aqiqah Promo --}}
+<section style="padding:2.5rem 0;background:#f8fafc">
+    <div class="container">
+        <div style="background:linear-gradient(135deg,#064e3b 0%,#0f766e 100%);border-radius:24px;padding:2rem;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;box-shadow:0 18px 40px rgba(6,78,59,.18)">
+            <div style="display:flex;align-items:center;gap:1.25rem;flex:1;min-width:240px">
+                <div style="width:64px;height:64px;flex-shrink:0;border-radius:18px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:1.6rem">
+                    <i class="fas fa-baby"></i>
+                </div>
+                <div>
+                    <span style="display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:.3rem .7rem;border-radius:999px;margin-bottom:.5rem">Modul Baru</span>
+                    <h2 style="font-family:var(--font-display);font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 .35rem;line-height:1.2">Undangan Aqiqah Digital</h2>
+                    <p style="margin:0;color:rgba(255,255,255,.82);font-size:.92rem;line-height:1.55">Rayakan tasyakuran buah hati dengan undangan yang hangat, lengkap dengan jadwal, lokasi, RSVP, dan doa untuk si kecil.</p>
+                </div>
+            </div>
+            <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+                <a href="{{ route('aqiqah.templates') }}" class="btn btn-outline-light"><i class="fas fa-eye"></i> Lihat Template Aqiqah</a>
+                <a href="{{ route('aqiqah.landing') }}" class="btn btn-light"><i class="fas fa-baby"></i> Undangan Aqiqah</a>
+            </div>
+        </div>
+    </div>
+</section>
+
 {{-- Pricing --}}
 <section class="pricing-section" id="pricing">
     <div class="container">

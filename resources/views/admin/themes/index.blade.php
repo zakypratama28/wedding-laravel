@@ -19,9 +19,12 @@
                         <div style="font-size:.8rem;color:var(--gray-500)">{{ $theme->slug }}</div>
                         <div style="font-size:.75rem;color:var(--gray-400)">Template: {{ $theme->template_file ?? '-' }}</div>
                     </td>
-                    <td><span class="badge badge-primary">{{ $theme->category_label }}</span></td>
+                    <td>
+                        <span class="badge badge-{{ ($theme->event_type ?? 'wedding') === 'aqiqah' ? 'info' : 'secondary' }}">{{ \App\Models\InvitationTheme::EVENT_TYPES[$theme->event_type ?? 'wedding'] ?? 'Pernikahan' }}</span>
+                        <span class="badge badge-primary">{{ $theme->category_label }}</span>
+                    </td>
                     <td>{{ $theme->is_premium ? 'Rp '.number_format($theme->price,0,',','.') : 'Gratis' }}</td>
-                    <td>{{ $theme->invitations_count }}x</td>
+                    <td>{{ $theme->invitations_count + $theme->aqiqah_invitations_count }}x</td>
                     <td><span class="badge badge-{{ $theme->is_active?'success':'danger' }}">{{ $theme->is_active?'Aktif':'Nonaktif' }}</span></td>
                     <td>
                         <div style="display:flex;gap:.5rem">

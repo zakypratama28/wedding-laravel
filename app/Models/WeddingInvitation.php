@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Storage;
 
 class WeddingInvitation extends Model
@@ -69,14 +69,14 @@ class WeddingInvitation extends Model
         return $this->belongsTo(InvitationTheme::class, 'theme_id');
     }
 
-    public function guests(): HasMany
+    public function guests(): MorphMany
     {
-        return $this->hasMany(Guest::class, 'invitation_id');
+        return $this->morphMany(Guest::class, 'invitable');
     }
 
-    public function wishes(): HasMany
+    public function wishes(): MorphMany
     {
-        return $this->hasMany(GuestWish::class, 'invitation_id');
+        return $this->morphMany(GuestWish::class, 'invitable');
     }
 
     /* ---- Scopes ---- */
@@ -94,6 +94,11 @@ class WeddingInvitation extends Model
     public function getCoupleTitleAttribute(): string
     {
         return "{$this->bride_name} & {$this->groom_name}";
+    }
+
+    public function getDisplayTitleAttribute(): string
+    {
+        return $this->couple_title;
     }
 
     public function getWeddingDateFormattedAttribute(): ?string

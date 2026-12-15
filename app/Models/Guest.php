@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Guest extends Model
 {
     protected $fillable = [
-        'invitation_id', 'name', 'email', 'phone', 'address',
+        'invitation_id', 'invitable_type', 'invitable_id', 'name', 'email', 'phone', 'address',
         'rsvp_status', 'attending_count', 'dietary_notes', 'wishes',
         'invitation_sent', 'invitation_sent_at', 'responded_at',
     ];
@@ -21,6 +22,25 @@ class Guest extends Model
             'responded_at' => 'datetime',
             'attending_count' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Guest $guest) {
+            if (! $guest->invitable_type && $guest->invitation_id) {
+                $guest->invitable_type = WeddingInvitation::class;
+                $guest->invitable_id = $guest->invitation_id;
+            }
+
+            if ($guest->invitable_type === WeddingInvitation::class && ! $guest->invitation_id) {
+                $guest->invitation_id = $guest->invitable_id;
+            }
+        });
+    }
+
+    public function invitable(): MorphTo
+    {
+        return $this->morphTo();
     }
 
     public function invitation(): BelongsTo

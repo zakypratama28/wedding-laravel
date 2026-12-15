@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none">
+    <g fill="#ffffff" opacity=".85">
+        <path d="M38 62c0-13 11-23 25-23 8-13 27-14 37-2 16-4 30 7 31 23 11 1 19 10 19 20H22c0-10 7-17 16-18z"/>
+        <path d="M132 156c0-9 8-17 18-17 6-10 20-10 27-2 12-3 22 5 23 17 8 1 14 8 14 15h-82c0-7 5-12 11-13z" opacity=".55"/>
+        <circle cx="160" cy="46" r="3" opacity=".5"/><circle cx="100" cy="108" r="2" opacity=".6"/><circle cx="52" cy="150" r="2.4" opacity=".5"/>
+    </g>
+</svg>

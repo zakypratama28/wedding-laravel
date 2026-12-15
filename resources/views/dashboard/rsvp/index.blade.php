@@ -7,8 +7,23 @@
     <h2 class="page-title">RSVP Tracker</h2>
 </div>
 
+<div style="display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
+    <a href="{{ route('dashboard.rsvp.index', ['type' => 'wedding']) }}" class="btn btn-sm {{ ($type ?? 'wedding') === 'wedding' ? 'btn-primary' : 'btn-outline' }}">
+        <i class="fas fa-heart"></i> Pernikahan
+    </a>
+    <a href="{{ route('dashboard.rsvp.index', ['type' => 'aqiqah']) }}" class="btn btn-sm {{ ($type ?? 'wedding') === 'aqiqah' ? 'btn-primary' : 'btn-outline' }}">
+        <i class="fas fa-baby"></i> Aqiqah
+    </a>
+</div>
+
 @if($invitations->isEmpty())
-    <div class="card"><div class="empty-state"><i class="fas fa-envelope"></i><h4>Belum Ada Undangan</h4><a href="{{ route('dashboard.invitations.create') }}" class="btn btn-primary">Buat Undangan</a></div></div>
+    <div class="card"><div class="empty-state">
+        <i class="fas fa-envelope"></i>
+        <h4>Belum Ada Undangan {{ ($type ?? 'wedding') === 'aqiqah' ? 'Aqiqah' : 'Pernikahan' }}</h4>
+        <a href="{{ ($type ?? 'wedding') === 'aqiqah' ? route('dashboard.aqiqah.create') : route('dashboard.invitations.create') }}" class="btn btn-primary">
+            {{ ($type ?? 'wedding') === 'aqiqah' ? 'Buat Undangan Aqiqah' : 'Buat Undangan' }}
+        </a>
+    </div></div>
 @else
 {{-- Pilih Undangan --}}
 <div class="card mb-4">
@@ -19,7 +34,7 @@
                 <select name="invitation_id" class="form-control" onchange="this.form.submit()">
                     @foreach($invitations as $inv)
                         <option value="{{ $inv->id }}" {{ $invitation?->id == $inv->id ? 'selected' : '' }}>
-                            {{ $inv->couple_title }} — {{ $inv->wedding_date?->format('d M Y') ?? 'Tanggal belum diset' }}
+                            {{ $inv->display_title }} — {{ (($type ?? 'wedding') === 'aqiqah' ? $inv->event_date : $inv->wedding_date)?->format('d M Y') ?? 'Tanggal belum diset' }}
                         </option>
                     @endforeach
                 </select>

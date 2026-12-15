@@ -8,11 +8,14 @@ use App\Http\Controllers\AIController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Dashboard\AqiqahGuestController;
+use App\Http\Controllers\Dashboard\AqiqahInvitationController;
 use App\Http\Controllers\Dashboard\GuestController;
 use App\Http\Controllers\Dashboard\HomeController;
 use App\Http\Controllers\Dashboard\InvitationController;
 use App\Http\Controllers\Dashboard\ProfileController;
 use App\Http\Controllers\Dashboard\RsvpController;
+use App\Http\Controllers\PublicAqiqahController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +23,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/templates', [PublicController::class, 'templates'])->name('templates');
 Route::get('/faq', [PublicController::class, 'faq'])->name('faq');
+
+// Aqiqah invitation routes (modul terpisah dari pernikahan)
+Route::get('/undangan-aqiqah', [PublicAqiqahController::class, 'landing'])->name('aqiqah.landing');
+Route::get('/undangan-aqiqah/template', [PublicAqiqahController::class, 'templates'])->name('aqiqah.templates');
+Route::get('/demo/aqiqah/{template}', [PublicAqiqahController::class, 'demo'])->name('aqiqah.demo');
+Route::get('/a/{code}', [PublicAqiqahController::class, 'showInvitation'])->name('aqiqah.show');
+Route::post('/a/{code}/rsvp', [PublicAqiqahController::class, 'rsvp'])->name('aqiqah.rsvp')->middleware('throttle:rsvp');
+Route::post('/a/{code}/wish', [PublicAqiqahController::class, 'submitWish'])->name('aqiqah.wish')->middleware('throttle:wish');
 
 // ── Live Invitation Routes ────────────────────────────────────────────────
 Route::get('/demo/floral-romance', [PublicController::class, 'legacyDemo']);
@@ -62,6 +73,20 @@ Route::middleware(['auth', 'customer', 'verified'])->prefix('dashboard')->name('
     Route::get('/invitations/{invitation}/edit', [InvitationController::class, 'edit'])->name('invitations.edit');
     Route::put('/invitations/{invitation}', [InvitationController::class, 'update'])->name('invitations.update');
     Route::delete('/invitations/{invitation}', [InvitationController::class, 'destroy'])->name('invitations.destroy');
+
+    // Aqiqah Invitations
+    Route::prefix('aqiqah')->name('aqiqah.')->group(function () {
+        Route::get('/', [AqiqahInvitationController::class, 'index'])->name('index');
+        Route::get('/create', [AqiqahInvitationController::class, 'create'])->name('create');
+        Route::post('/', [AqiqahInvitationController::class, 'store'])->name('store');
+        Route::get('/{aqiqah}/edit', [AqiqahInvitationController::class, 'edit'])->name('edit');
+        Route::put('/{aqiqah}', [AqiqahInvitationController::class, 'update'])->name('update');
+        Route::delete('/{aqiqah}', [AqiqahInvitationController::class, 'destroy'])->name('destroy');
+
+        Route::get('/{aqiqah}/guests', [AqiqahGuestController::class, 'index'])->name('guests.index');
+        Route::post('/{aqiqah}/guests', [AqiqahGuestController::class, 'store'])->name('guests.store');
+        Route::put('/{aqiqah}/guests/{guest}', [AqiqahGuestController::class, 'update'])->name('guests.update');
+    });
 
     // Guests
     Route::get('/invitations/{invitation}/guests', [GuestController::class, 'index'])->name('guests.index');

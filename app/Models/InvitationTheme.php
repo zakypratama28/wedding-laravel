@@ -15,11 +15,17 @@ class InvitationTheme extends Model
         'traditional' => 'Adat / Tradisional',
         'floral' => 'Floral',
         'islamic' => 'Islami',
+        'fun' => 'Ceria & Anak',
+    ];
+
+    public const EVENT_TYPES = [
+        'wedding' => 'Pernikahan',
+        'aqiqah' => 'Aqiqah',
     ];
 
     protected $fillable = [
         'name', 'slug', 'description', 'thumbnail', 'template_file',
-        'category', 'is_premium', 'is_active', 'price',
+        'category', 'event_type', 'is_premium', 'is_active', 'price',
     ];
 
     protected function casts(): array
@@ -36,9 +42,19 @@ class InvitationTheme extends Model
         return $this->hasMany(WeddingInvitation::class, 'theme_id');
     }
 
+    public function aqiqahInvitations(): HasMany
+    {
+        return $this->hasMany(AqiqahInvitation::class, 'theme_id');
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
+    }
+
+    public function scopeEvent($query, string $eventType)
+    {
+        return $query->where('event_type', $eventType);
     }
 
     public function scopeFree($query)
@@ -51,9 +67,10 @@ class InvitationTheme extends Model
         return $query->where('is_premium', true);
     }
 
-    public static function availableTemplates(): array
+    public static function availableTemplates(string $eventType = 'wedding'): array
     {
-        $files = glob(resource_path('views/invitation-templates/*.blade.php')) ?: [];
+        $folder = $eventType === 'aqiqah' ? 'views/invitation-templates/aqiqah/' : 'views/invitation-templates/';
+        $files = glob(resource_path($folder.'*.blade.php')) ?: [];
 
         $templates = array_map(
             fn (string $file) => basename($file, '.blade.php'),
@@ -62,7 +79,7 @@ class InvitationTheme extends Model
 
         sort($templates);
 
-        return $templates ?: ['elegant-gold'];
+        return $templates ?: ($eventType === 'aqiqah' ? [] : ['elegant-gold']);
     }
 
     public static function categoryLabel(?string $category): string

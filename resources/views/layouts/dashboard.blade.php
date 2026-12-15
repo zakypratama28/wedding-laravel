@@ -19,6 +19,13 @@
             <span>Weddintation</span>
         </div>
         <nav class="sidebar-nav">
+            @php
+                $sidebarWedding = auth()->user()->invitations()->first();
+                $sidebarAqiqah = auth()->user()->aqiqahInvitations()->first();
+                $sidebarGuestsUrl = $sidebarWedding
+                    ? route('dashboard.guests.index', $sidebarWedding)
+                    : ($sidebarAqiqah ? route('dashboard.aqiqah.guests.index', $sidebarAqiqah) : '#');
+            @endphp
             <ul>
                 <li class="nav-section">Menu Utama</li>
                 <li>
@@ -28,12 +35,17 @@
                 </li>
                 <li>
                     <a href="{{ route('dashboard.invitations.index') }}" class="{{ request()->routeIs('dashboard.invitations*') ? 'active' : '' }}">
-                        <i class="fas fa-envelope-open-text"></i><span class="nav-text">Undangan Saya</span>
+                        <i class="fas fa-envelope-open-text"></i><span class="nav-text">Undangan Pernikahan</span>
                     </a>
                 </li>
                 <li>
-                    <a href="{{ request()->routeIs('dashboard.guests*') ? '#' : (auth()->user()->invitations()->first() ? route('dashboard.guests.index', auth()->user()->invitations()->first()) : '#') }}"
-                       class="{{ request()->routeIs('dashboard.guests*') ? 'active' : '' }}">
+                    <a href="{{ route('dashboard.aqiqah.index') }}" class="{{ request()->routeIs('dashboard.aqiqah*') ? 'active' : '' }}">
+                        <i class="fas fa-baby"></i><span class="nav-text">Undangan Aqiqah</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ request()->routeIs('dashboard.guests*', 'dashboard.aqiqah.guests*') ? '#' : $sidebarGuestsUrl }}"
+                       class="{{ request()->routeIs('dashboard.guests*', 'dashboard.aqiqah.guests*') ? 'active' : '' }}">
                         <i class="fas fa-users"></i><span class="nav-text">Daftar Tamu</span>
                     </a>
                 </li>

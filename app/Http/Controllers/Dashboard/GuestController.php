@@ -35,10 +35,9 @@ class GuestController extends Controller
             'attending_count' => 'nullable|integer|min:1|max:20',
         ], ['name.required' => 'Nama tamu wajib diisi.']);
 
-        $data['invitation_id'] = $invitation->id;
         $data['attending_count'] = $data['attending_count'] ?? 1;
 
-        Guest::create($data);
+        $invitation->guests()->create($data);
 
         return redirect()->route('dashboard.guests.index', $invitation)
             ->with('success', 'Tamu berhasil ditambahkan!');
@@ -47,7 +46,7 @@ class GuestController extends Controller
     public function update(Request $request, WeddingInvitation $invitation, Guest $guest)
     {
         $this->authorizeInvitation($invitation);
-        abort_unless($guest->invitation_id === $invitation->id, 404);
+        abort_unless($guest->invitable_type === WeddingInvitation::class && $guest->invitable_id === $invitation->id, 404);
 
         $data = $request->validate([
             'name' => 'required|string|max:100',
@@ -65,11 +64,13 @@ class GuestController extends Controller
 
     public function destroy(Guest $guest)
     {
-        $invitation = $guest->invitation;
-        abort_if($invitation->user_id !== Auth::id(), 403);
+        $invitation = $guest->invitable;
+        abort_if(! $invitation || $invitation->user_id !== Auth::id(), 403);
         $guest->delete();
 
-        return redirect()->route('dashboard.guests.index', $invitation)
+        $isAqiqah = $invitation instanceof \App\Models\AqiqahInvitation;
+
+        return redirect()->route($isAqiqah ? 'dashboard.aqiqah.guests.index' : 'dashboard.guests.index', $invitation)
             ->with('success', 'Tamu berhasil dihapus.');
     }
 }

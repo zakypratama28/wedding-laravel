@@ -12,7 +12,7 @@ class ThemeController extends Controller
 {
     public function index()
     {
-        $themes = InvitationTheme::withCount('invitations')->orderBy('name')->paginate(15);
+        $themes = InvitationTheme::withCount(['invitations', 'aqiqahInvitations'])->orderBy('name')->paginate(15);
 
         return view('admin.themes.index', compact('themes'));
     }
@@ -28,13 +28,15 @@ class ThemeController extends Controller
             'name' => 'required|string|max:100|unique:invitation_themes,name',
             'description' => 'nullable|string',
             'category' => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
-            'template_file' => ['required', Rule::in(InvitationTheme::availableTemplates())],
+            'event_type' => ['nullable', Rule::in(array_keys(InvitationTheme::EVENT_TYPES))],
+            'template_file' => ['required', Rule::in(array_merge(InvitationTheme::availableTemplates('wedding'), InvitationTheme::availableTemplates('aqiqah')))],
             'is_premium' => 'boolean',
             'is_active' => 'boolean',
             'price' => 'nullable|numeric|min:0',
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        $data['event_type'] = $data['event_type'] ?? 'wedding';
         $data['slug'] = Str::slug($data['name']);
         $data['price'] = $data['price'] ?? 0;
         $data['is_premium'] = $request->boolean('is_premium');
@@ -57,13 +59,15 @@ class ThemeController extends Controller
             'name' => "required|string|max:100|unique:invitation_themes,name,{$theme->id}",
             'description' => 'nullable|string',
             'category' => ['required', Rule::in(array_keys(InvitationTheme::CATEGORIES))],
-            'template_file' => ['required', Rule::in(InvitationTheme::availableTemplates())],
+            'event_type' => ['nullable', Rule::in(array_keys(InvitationTheme::EVENT_TYPES))],
+            'template_file' => ['required', Rule::in(array_merge(InvitationTheme::availableTemplates('wedding'), InvitationTheme::availableTemplates('aqiqah')))],
             'is_premium' => 'boolean',
             'is_active' => 'boolean',
             'price' => 'nullable|numeric|min:0',
             'thumbnail' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        $data['event_type'] = $data['event_type'] ?? $theme->event_type ?? 'wedding';
         $data['price'] = $data['price'] ?? 0;
         $data['is_premium'] = $request->boolean('is_premium');
         $data['is_active'] = $request->boolean('is_active');
@@ -79,7 +83,7 @@ class ThemeController extends Controller
 
     public function destroy(InvitationTheme $theme)
     {
-        if ($theme->invitations()->count() > 0) {
+        if ($theme->invitations()->count() > 0 || $theme->aqiqahInvitations()->count() > 0) {
             return back()->with('error', 'Tema sedang digunakan, tidak dapat dihapus.');
         }
         $theme->delete();

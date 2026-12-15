@@ -17,12 +17,24 @@
     </select>
 </div>
 <div class="form-group">
+    <label class="form-label">Jenis Acara *</label>
+    <select name="event_type" class="form-control" required>
+        @foreach(\App\Models\InvitationTheme::EVENT_TYPES as $type => $typeLabel)
+            <option value="{{ $type }}" {{ old('event_type', $theme->event_type ?? 'wedding') === $type ? 'selected' : '' }}>{{ $typeLabel }}</option>
+        @endforeach
+    </select>
+</div>
+<div class="form-group">
     <label class="form-label">Template Undangan *</label>
     <select name="template_file" class="form-control @error('template_file') error @enderror" required>
-        @foreach(\App\Models\InvitationTheme::availableTemplates() as $template)
-            <option value="{{ $template }}" {{ old('template_file', $theme->template_file ?? 'elegant-gold') === $template ? 'selected' : '' }}>
-                {{ ucwords(str_replace('-', ' ', $template)) }}
-            </option>
+        @foreach(\App\Models\InvitationTheme::EVENT_TYPES as $type => $typeLabel)
+            <optgroup label="Template {{ $typeLabel }}">
+                @foreach(\App\Models\InvitationTheme::availableTemplates($type) as $template)
+                    <option value="{{ $template }}" {{ old('template_file', $theme->template_file ?? 'elegant-gold') === $template ? 'selected' : '' }}>
+                        {{ ucwords(str_replace('-', ' ', $template)) }}
+                    </option>
+                @endforeach
+            </optgroup>
         @endforeach
     </select>
     <small style="color:var(--gray-500)">Template Blade yang dipakai di undangan live.</small>

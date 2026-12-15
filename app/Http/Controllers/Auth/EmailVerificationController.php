@@ -91,11 +91,22 @@ class EmailVerificationController extends Controller
 
     private function afterVerificationUrl(): string
     {
-        // Bawa pilihan tema dari halaman /templates melewati proses verifikasi.
+        // Bawa pilihan tema / jenis acara melewati proses verifikasi.
         $themeId = session()->pull('theme_id');
+        $eventType = session()->pull('event_type');
 
-        return $themeId
-            ? route('dashboard.invitations.create', ['theme_id' => $themeId])
+        if ($themeId) {
+            $theme = \App\Models\InvitationTheme::find($themeId);
+
+            if ($theme?->event_type === 'aqiqah') {
+                return route('dashboard.aqiqah.create', ['theme_id' => $themeId]);
+            }
+
+            return route('dashboard.invitations.create', ['theme_id' => $themeId]);
+        }
+
+        return $eventType === 'aqiqah'
+            ? route('dashboard.aqiqah.create')
             : route('dashboard.index');
     }
 }

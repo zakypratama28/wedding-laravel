@@ -45,6 +45,11 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(WeddingInvitation::class);
     }
 
+    public function aqiqahInvitations(): HasMany
+    {
+        return $this->hasMany(AqiqahInvitation::class);
+    }
+
     public function activityLogs(): HasMany
     {
         return $this->hasMany(ActivityLog::class);

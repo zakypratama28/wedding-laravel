@@ -23,6 +23,7 @@
             <ul class="navbar-menu">
                 <li><a href="{{ route('home') }}#features">Fitur</a></li>
                 <li><a href="{{ route('templates') }}">Template</a></li>
+                <li><a href="{{ route('aqiqah.landing') }}">Aqiqah</a></li>
                 <li><a href="{{ route('home') }}#pricing">Harga</a></li>
                 <li><a href="{{ route('faq') }}">FAQ</a></li>
                 @auth
@@ -59,7 +60,7 @@
                         <div class="footer-brand-icon"><i class="fas fa-heart"></i></div>
                         <span class="footer-brand-text">Weddintation</span>
                     </div>
-                    <p class="footer-description">Platform undangan pernikahan digital terlengkap.</p>
+                    <p class="footer-description">Platform undangan digital untuk pernikahan dan aqiqah.</p>
                     <div class="social-links">
                         <a href="https://instagram.com/zkyypratama" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         <a href="https://wa.me/6289513754549" class="social-link" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
@@ -69,6 +70,7 @@
                     <h4 class="footer-title">Produk</h4>
                     <ul class="footer-links">
                         <li><a href="{{ route('templates') }}">Template Design</a></li>
+                        <li><a href="{{ route('aqiqah.landing') }}">Undangan Aqiqah</a></li>
                         <li><a href="{{ route('home') }}#features">Fitur</a></li>
                         <li><a href="{{ route('home') }}#pricing">Harga</a></li>
                     </ul>
