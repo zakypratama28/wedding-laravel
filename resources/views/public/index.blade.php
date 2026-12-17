@@ -158,7 +158,7 @@
                 <a href="{{ route('register') }}" class="btn btn-outline w-100">Mulai Gratis</a>
             </div>
             <div class="pricing-card popular">
-                <span class="pricing-badge">Premium</span>
+                <span class="pricing-badge">Populer</span>
                 <h3 class="pricing-name">Premium</h3>
                 <div class="pricing-price">Rp 150K</div>
                 <p class="pricing-description">Paket lengkap untuk satu undangan</p>
