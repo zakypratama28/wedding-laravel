@@ -14,7 +14,7 @@
 <div>
     <aside class="admin-sidebar" id="sidebar">
         <div class="sidebar-brand">
-            <div class="sidebar-brand-icon"><i class="fas fa-crown"></i></div>
+            <div class="sidebar-brand-icon"><img src="{{ asset('assets/img/logo-weddintation.svg') }}" alt=""></div>
             <div class="sidebar-brand-text">Admin Panel</div>
         </div>
         <nav class="sidebar-nav">

@@ -32,7 +32,7 @@
 @endphp
 
 <div class="auth-card-header">
-    <div class="auth-logo"><i class="fas fa-envelope-open-text"></i></div>
+    <div class="auth-logo"><img src="{{ asset('assets/img/logo-weddintation.svg') }}" alt="Weddintation"></div>
     <h1>Verifikasi Email</h1>
     <p>Kami mengirim 6 digit kode ke<br><strong>{{ auth()->user()->email }}</strong></p>
 </div>

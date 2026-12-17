@@ -12,7 +12,13 @@ class PublicController extends Controller
     {
         $themes = InvitationTheme::active()->event('wedding')->limit(5)->get();
 
-        return view('public.index', compact('themes'));
+        $stats = [
+            'templates' => InvitationTheme::active()->count(),
+            'invitations' => WeddingInvitation::count() + \App\Models\AqiqahInvitation::count(),
+            'guests' => \App\Models\Guest::count(),
+        ];
+
+        return view('public.index', compact('themes', 'stats'));
     }
 
     public function templates()

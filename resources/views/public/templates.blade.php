@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Katalog Template Undangan Digital')
-@section('meta_description', 'Pilih dari 100+ desain template undangan pernikahan digital eksklusif, profesional, dan responsif HP.')
+@section('meta_description', 'Pilih template undangan pernikahan digital eksklusif yang profesional dan responsif di HP.')
 
 @push('styles')
 <style>
@@ -254,8 +254,7 @@
                             <p style="color:#64748b; font-size:0.875rem; margin-bottom:0.75rem">{{ $theme->description }}</p>
                         </div>
                         <div class="template-meta">
-                            <span><i class="fas fa-layer-group text-primary"></i> {{ ucfirst($theme->category) }}</span>
-                            <span style="color:#f59e0b; font-weight:600"><i class="fas fa-star"></i> 4.9 (1.2k+)</span>
+                            <span><i class="fas fa-layer-group text-primary"></i> {{ $theme->category_label }}</span>
                         </div>
                     </div>
                 </div>

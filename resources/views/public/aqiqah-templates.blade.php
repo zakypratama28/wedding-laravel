@@ -71,7 +71,7 @@
     <div class="container">
         <a href="{{ route('aqiqah.landing') }}" class="back-link"><i class="fas fa-arrow-left"></i> Undangan Aqiqah</a>
         <h1>Template Undangan Aqiqah</h1>
-        <p>Pilih suasana yang paling mewakili kebahagiaan keluarga Anda, lalu sesuaikan dengan nama dan foto buah hati.</p>
+        <p>Pilih suasana yang paling mewakili kebahagiaan keluarga Anda dari 7 tema aqiqah, lalu sesuaikan dengan nama dan foto buah hati.</p>
     </div>
 </section>
 

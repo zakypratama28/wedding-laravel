@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-weddintation.svg') }}">
     @vite(['resources/css/app.css', 'resources/css/landing.css'])
     @stack('styles')
 </head>
@@ -17,7 +18,7 @@
     <nav class="navbar" id="navbar">
         <div class="container">
             <a href="{{ route('home') }}" class="navbar-brand">
-                <div class="navbar-brand-icon"><i class="fas fa-heart"></i></div>
+                <div class="navbar-brand-icon"><img src="{{ asset('assets/img/logo-weddintation.svg') }}" alt=""></div>
                 <span class="navbar-brand-text">Weddintation</span>
             </a>
             <ul class="navbar-menu">
@@ -57,7 +58,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">
-                        <div class="footer-brand-icon"><i class="fas fa-heart"></i></div>
+                        <div class="footer-brand-icon"><img src="{{ asset('assets/img/logo-weddintation.svg') }}" alt=""></div>
                         <span class="footer-brand-text">Weddintation</span>
                     </div>
                     <p class="footer-description">Platform undangan digital untuk pernikahan dan aqiqah.</p>

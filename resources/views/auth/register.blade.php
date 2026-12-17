@@ -3,9 +3,9 @@
 
 @section('content')
 <div class="auth-card-header">
-    <div class="auth-logo"><i class="fas fa-heart"></i></div>
+    <div class="auth-logo"><img src="{{ asset('assets/img/logo-weddintation.svg') }}" alt="Weddintation"></div>
     <h1>Buat Akun Baru</h1>
-    <p>Mulai buat undangan pernikahan digital Anda</p>
+    <p>Mulai buat undangan pernikahan atau aqiqah digital Anda</p>
 </div>
 
 @if($errors->any())

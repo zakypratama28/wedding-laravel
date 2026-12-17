@@ -226,11 +226,11 @@ $faqCategories = [
             ],
             [
                 'q' => 'Apakah gratis untuk membuat undangan?',
-                'a' => 'Ya! Anda dapat membuat undangan digital secara gratis dengan paket Basic kami. Paket gratis sudah termasuk 1 template pilihan, RSVP online, dan link undangan yang dapat dibagikan.'
+                'a' => 'Ya! Anda dapat mendaftar dan membuat undangan digital secara gratis. Tersedia 16 template pernikahan dan 7 template aqiqah yang bisa dipilih sesuai kebutuhan.'
             ],
             [
                 'q' => 'Berapa lama undangan digital saya aktif?',
-                'a' => 'Untuk paket gratis, undangan aktif selama 1 tahun setelah tanggal pernikahan. Untuk paket Premium dan Enterprise, undangan aktif selamanya.'
+                'a' => 'Undangan digital dapat langsung dibagikan setelah status undangan diubah menjadi Published. Untuk informasi paket berbayar, silakan hubungi admin.'
             ]
         ]
     ],
@@ -240,7 +240,7 @@ $faqCategories = [
         'questions' => [
             [
                 'q' => 'Berapa banyak template yang tersedia?',
-                'a' => 'Kami menyediakan lebih dari 100+ template dengan berbagai kategori: Elegant, Minimalist, Rustic, Modern, Traditional, dan Floral.'
+                'a' => 'Kami menyediakan 16 template undangan pernikahan dan 7 template undangan aqiqah dengan berbagai kategori: Elegan, Minimalis, Modern, Rustic, Adat/Tradisional, Floral, Islami, dan Ceria/Anak.'
             ],
             [
                 'q' => 'Bisakah saya preview template sebelum memilih?',
@@ -258,11 +258,11 @@ $faqCategories = [
         'questions' => [
             [
                 'q' => 'Metode pembayaran apa saja yang tersedia?',
-                'a' => 'Kami menerima Transfer Bank, Virtual Account, E-Wallet (GoPay, OVO, DANA), dan kartu kredit/debit.'
+                'a' => 'Pembelian paket berbayar belum aktif untuk saat ini. Silakan hubungi admin di WhatsApp 089513754549 untuk informasi paket dan pembayaran.'
             ],
             [
                 'q' => 'Apakah pembayaran sekali atau berlangganan?',
-                'a' => 'Pembayaran hanya sekali untuk satu event pernikahan. Tidak ada biaya berlangganan bulanan.'
+                'a' => 'Paket berbayar masih dalam tahap persiapan. Hubungi admin untuk informasi terbaru.'
             ]
         ]
     ]
@@ -321,8 +321,8 @@ $activeCatData = $faqCategories[$activeCategory] ?? $faqCategories['general'];
                 <!-- CTA -->
                 <div class="faq-cta">
                     <h3 style="font-size:1.5rem; margin-bottom:0.5rem">Masih punya pertanyaan?</h3>
-                    <p style="margin-bottom:1.5rem; opacity:0.9">Tim support kami siap membantu Anda 24/7</p>
-                    <a href="https://wa.me/6281234567890" target="_blank" class="btn" style="background:#fff; color:var(--primary, #0d9488); padding:0.75rem 1.5rem; border-radius:8px; text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:0.5rem">
+                    <p style="margin-bottom:1.5rem; opacity:0.9">Tim support kami siap membantu Anda</p>
+                    <a href="https://wa.me/6289513754549" target="_blank" rel="noopener" class="btn" style="background:#fff; color:var(--primary, #0d9488); padding:0.75rem 1.5rem; border-radius:8px; text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:0.5rem">
                         <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
                     </a>
                 </div>

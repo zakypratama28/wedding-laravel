@@ -167,7 +167,7 @@
         <div class="aq-head">
             <span class="eyebrow">Pilihan Template</span>
             <h2>Template Aqiqah yang Hangat & Elegan</h2>
-            <p>Empat suasana berbeda untuk menyesuaikan karakter keluarga Anda.</p>
+            <p>Tujuh suasana berbeda untuk menyesuaikan karakter keluarga Anda.</p>
         </div>
         <div class="aq-templates">
             @forelse($themes as $theme)

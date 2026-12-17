@@ -1,6 +1,6 @@
 @extends('layouts.app')
-@section('title', 'Platform Undangan Pernikahan Digital')
-@section('meta_description', 'Buat undangan pernikahan digital yang cantik dan elegan. 100+ template, fitur RSVP, dan distribusi WhatsApp otomatis.')
+@section('title', 'Platform Undangan Digital Pernikahan & Aqiqah')
+@section('meta_description', 'Buat undangan pernikahan dan aqiqah digital yang elegan. 16 template pernikahan dan 7 template aqiqah, lengkap dengan RSVP, ucapan doa, galeri foto, musik latar, dan bagikan via WhatsApp.')
 
 @section('content')
 {{-- Hero --}}
@@ -8,9 +8,9 @@
     <div class="container">
         <div class="hero-content">
             <div class="hero-text">
-                <div class="hero-badge"><i class="fas fa-star"></i> Platform Undangan Digital #1 di Indonesia</div>
-                <h1 class="hero-title">Undangan Pernikahan <span>Digital</span> yang Elegan</h1>
-                <p class="hero-description">Buat undangan pernikahan digital yang indah dan modern. Dilengkapi fitur RSVP, galeri foto, musik latar, dan pengiriman otomatis via WhatsApp.</p>
+                <div class="hero-badge"><i class="fas fa-star"></i> Platform Undangan Digital untuk Pernikahan &amp; Aqiqah</div>
+                <h1 class="hero-title">Undangan Pernikahan &amp; Aqiqah <span>Digital</span></h1>
+                <p class="hero-description">Buat undangan pernikahan atau aqiqah digital yang indah dan modern. Dilengkapi fitur RSVP, galeri foto, musik latar, dan mudah dibagikan via WhatsApp.</p>
                 <div class="hero-buttons">
                     <a href="{{ route('templates') }}" class="btn btn-light"><i class="fas fa-heart"></i> Lihat Template Wedding Invitation</a>
                     <a href="{{ route('aqiqah.templates') }}" class="btn btn-outline-light"><i class="fas fa-baby"></i> Lihat Template Aqiqah Invitation</a>
@@ -30,16 +30,16 @@
                         </div>
                     </div>
                     <div class="floating-card card-1">
-                        <div class="floating-card-icon primary"><i class="fas fa-users"></i></div>
-                        <div class="floating-card-text"><strong>1,250+</strong><span>Tamu Undangan</span></div>
+                        <div class="floating-card-icon primary"><i class="fas fa-layer-group"></i></div>
+                        <div class="floating-card-text"><strong>{{ $stats['templates'] }} Template</strong><span>Pernikahan &amp; Aqiqah</span></div>
                     </div>
                     <div class="floating-card card-2">
                         <div class="floating-card-icon success"><i class="fas fa-check-circle"></i></div>
-                        <div class="floating-card-text"><strong>890</strong><span>RSVP Hadir</span></div>
+                        <div class="floating-card-text"><strong>2 Modul</strong><span>Undangan Digital</span></div>
                     </div>
                     <div class="floating-card card-3">
-                        <div class="floating-card-icon accent"><i class="fas fa-heart"></i></div>
-                        <div class="floating-card-text"><strong>4.9/5</strong><span>Rating</span></div>
+                        <div class="floating-card-icon accent"><i class="fas fa-gift"></i></div>
+                        <div class="floating-card-text"><strong>Mulai Gratis</strong><span>Tanpa Biaya Awal</span></div>
                     </div>
                 </div>
             </div>
@@ -51,10 +51,10 @@
 <section class="stats-section">
     <div class="container">
         <div class="stats-grid">
-            <div class="stat-item"><div class="stat-number">50K+</div><div class="stat-label">Undangan Dibuat</div></div>
-            <div class="stat-item"><div class="stat-number">100+</div><div class="stat-label">Template Design</div></div>
-            <div class="stat-item"><div class="stat-number">1M+</div><div class="stat-label">Tamu Undangan</div></div>
-            <div class="stat-item"><div class="stat-number">4.9</div><div class="stat-label">Rating Pengguna</div></div>
+            <div class="stat-item"><div class="stat-number">{{ number_format($stats['templates']) }}</div><div class="stat-label">Template Aktif</div></div>
+            <div class="stat-item"><div class="stat-number">{{ number_format($stats['invitations']) }}</div><div class="stat-label">Undangan Dibuat</div></div>
+            <div class="stat-item"><div class="stat-number">{{ number_format($stats['guests']) }}</div><div class="stat-label">Tamu Tercatat</div></div>
+            <div class="stat-item"><div class="stat-number">2</div><div class="stat-label">Modul Undangan</div></div>
         </div>
     </div>
 </section>
@@ -68,12 +68,12 @@
         </div>
         <div class="features-grid">
             @foreach([
-                ['fas fa-palette','100+ Template Cantik','Pilihan template undangan dengan berbagai tema yang dapat disesuaikan.'],
-                ['fas fa-edit','Editor Mudah','Edit undangan dengan mudah tanpa keahlian desain.'],
+                ['fas fa-palette', $stats['templates'].' Template Pilihan', '16 tema pernikahan dan 7 tema aqiqah yang bisa disesuaikan.'],
+                ['fas fa-edit','Editor Mudah','Kelola data acara, foto, lokasi, tema, dan musik langsung dari dashboard.'],
                 ['fas fa-check-double','RSVP Online','Kelola konfirmasi kehadiran tamu secara real-time.'],
-                ['fab fa-whatsapp','Kirim via WhatsApp','Kirim undangan langsung ke WhatsApp tamu dengan satu klik.'],
-                ['fas fa-images','Galeri Foto','Tampilkan foto prewedding dalam galeri interaktif.'],
-                ['fas fa-music','Background Musik','Tambahkan lagu romantis sebagai musik latar belakang.'],
+                ['fab fa-whatsapp','Bagikan via WhatsApp','Kirim tautan undangan personal ke WhatsApp tamu dengan satu klik.'],
+                ['fas fa-images','Galeri Foto','Tampilkan foto momen pernikahan atau buah hati dalam galeri interaktif.'],
+                ['fas fa-music','Background Musik','Tambahkan musik pilihan sebagai latar belakang undangan.'],
             ] as [$icon, $title, $desc])
             <div class="feature-card">
                 <div class="feature-icon"><i class="{{ $icon }}"></i></div>
@@ -147,41 +147,43 @@
             <div class="pricing-card">
                 <h3 class="pricing-name">Basic</h3>
                 <div class="pricing-price">Gratis</div>
-                <p class="pricing-description">Untuk mencoba fitur dasar</p>
+                <p class="pricing-description">Untuk mulai membuat undangan digital</p>
                 <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> 1 Template Gratis</li>
-                    <li><i class="fas fa-check"></i> 50 Tamu Undangan</li>
-                    <li><i class="fas fa-check"></i> RSVP Online</li>
-                    <li class="disabled"><i class="fas fa-times"></i> Custom Domain</li>
-                    <li class="disabled"><i class="fas fa-times"></i> Background Musik</li>
+                    <li><i class="fas fa-check"></i> Template gratis pilihan</li>
+                    <li><i class="fas fa-check"></i> RSVP &amp; ucapan doa</li>
+                    <li><i class="fas fa-check"></i> Galeri foto &amp; musik</li>
+                    <li><i class="fas fa-check"></i> Amplop digital</li>
+                    <li><i class="fas fa-check"></i> Bagikan via WhatsApp</li>
                 </ul>
                 <a href="{{ route('register') }}" class="btn btn-outline w-100">Mulai Gratis</a>
             </div>
             <div class="pricing-card popular">
-                <span class="pricing-badge">Most Popular</span>
+                <span class="pricing-badge">Premium</span>
                 <h3 class="pricing-name">Premium</h3>
-                <div class="pricing-price">Rp 199K</div>
-                <p class="pricing-description">Untuk undangan yang lengkap</p>
+                <div class="pricing-price">Rp 150K</div>
+                <p class="pricing-description">Paket lengkap untuk satu undangan</p>
                 <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Semua Template Premium</li>
-                    <li><i class="fas fa-check"></i> Unlimited Tamu</li>
-                    <li><i class="fas fa-check"></i> RSVP + WhatsApp Blast</li>
-                    <li><i class="fas fa-check"></i> Custom Domain</li>
-                    <li><i class="fas fa-check"></i> Background Musik</li>
+                    <li><i class="fas fa-check"></i> Akses semua template premium</li>
+                    <li><i class="fas fa-check"></i> Tamu undangan unlimited</li>
+                    <li><i class="fas fa-check"></i> RSVP &amp; ucapan doa</li>
+                    <li><i class="fas fa-check"></i> Galeri foto &amp; musik latar</li>
+                    <li><i class="fas fa-check"></i> Amplop digital</li>
                 </ul>
-                <a href="{{ route('register') }}" class="btn btn-primary w-100">Pilih Paket</a>
+                <p style="margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.82rem;line-height:1.5"><i class="fas fa-info-circle"></i> Paket belum aktif. Hubungi admin <strong>089513754549</strong>.</p>
+                <a href="https://wa.me/6289513754549?text={{ rawurlencode('Halo Admin Weddintation, saya ingin bertanya tentang Paket Premium (Rp 150.000).') }}" target="_blank" rel="noopener" class="btn btn-primary w-100">Hubungi Admin</a>
             </div>
             <div class="pricing-card">
                 <h3 class="pricing-name">Enterprise</h3>
-                <div class="pricing-price">Rp 499K</div>
-                <p class="pricing-description">Untuk wedding organizer</p>
+                <div class="pricing-price">Rp 250K</div>
+                <p class="pricing-description">Untuk wedding organizer &amp; reseller</p>
                 <ul class="pricing-features">
-                    <li><i class="fas fa-check"></i> Semua Fitur Premium</li>
-                    <li><i class="fas fa-check"></i> 10 Project Undangan</li>
-                    <li><i class="fas fa-check"></i> Priority Support</li>
-                    <li><i class="fas fa-check"></i> API Access</li>
+                    <li><i class="fas fa-check"></i> Semua fitur paket Premium</li>
+                    <li><i class="fas fa-check"></i> Kelola beberapa project undangan</li>
+                    <li><i class="fas fa-check"></i> Prioritas bantuan admin</li>
+                    <li><i class="fas fa-check"></i> Konsultasi kebutuhan project</li>
                 </ul>
-                <a href="#" class="btn btn-outline w-100">Hubungi Kami</a>
+                <p style="margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.82rem;line-height:1.5"><i class="fas fa-info-circle"></i> Paket belum aktif. Hubungi admin <strong>089513754549</strong>.</p>
+                <a href="https://wa.me/6289513754549?text={{ rawurlencode('Halo Admin Weddintation, saya ingin bertanya tentang Paket Enterprise (Rp 250.000).') }}" target="_blank" rel="noopener" class="btn btn-outline w-100">Hubungi Admin</a>
             </div>
         </div>
     </div>
@@ -192,7 +194,7 @@
     <div class="container">
         <div class="cta-content">
             <h2 class="cta-title">Siap Membuat Undangan Impian Anda?</h2>
-            <p class="cta-description">Bergabung dengan ribuan pasangan yang telah mempercayakan undangan pernikahan kepada kami.</p>
+            <p class="cta-description">Buat undangan pernikahan atau aqiqah digital Anda, lalu bagikan tautannya kepada keluarga dan kerabat.</p>
             <a href="{{ route('register') }}" class="btn btn-light btn-lg"><i class="fas fa-rocket"></i> Mulai Sekarang - Gratis!</a>
         </div>
     </div>

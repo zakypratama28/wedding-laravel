@@ -15,7 +15,7 @@
     {{-- Sidebar --}}
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-            <div class="sidebar-brand-icon"><i class="fas fa-heart"></i></div>
+            <div class="sidebar-brand-icon"><img src="{{ asset('assets/img/logo-weddintation.svg') }}" alt=""></div>
             <span>Weddintation</span>
         </div>
         <nav class="sidebar-nav">

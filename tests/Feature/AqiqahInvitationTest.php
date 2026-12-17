@@ -226,9 +226,37 @@ class AqiqahInvitationTest extends TestCase
             ->assertOk()
             ->assertSee('Lihat Template Wedding Invitation')
             ->assertSee('Lihat Template Aqiqah Invitation')
+            ->assertSee('assets/img/logo-weddintation.svg', false)
             ->assertSee('assets/img/themes/elegant-gold.jpg', false)
             ->assertSee('Undangan Aqiqah Digital')
-            ->assertDontSee('Modul Baru');
+            ->assertSee('Template Aktif')
+            ->assertSee('Modul Undangan')
+            ->assertSee('Rp 150K')
+            ->assertSee('Rp 250K')
+            ->assertSee('Paket belum aktif')
+            ->assertSee('089513754549')
+            ->assertDontSee('Modul Baru')
+            ->assertDontSee('#1 di Indonesia')
+            ->assertDontSee('50K+')
+            ->assertDontSee('1M+')
+            ->assertDontSee('100+')
+            ->assertDontSee('Rp 199K')
+            ->assertDontSee('Rp 499K')
+            ->assertDontSee('WhatsApp Blast')
+            ->assertDontSee('API Access');
+    }
+
+    public function test_logo_and_auth_pages_use_new_brand_mark(): void
+    {
+        $this->assertFileExists(public_path('assets/img/logo-weddintation.svg'));
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('assets/img/logo-weddintation.svg', false);
+
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('assets/img/logo-weddintation.svg', false);
     }
 
     public function test_theme_choice_redirects_to_aqiqah_editor_after_login(): void
