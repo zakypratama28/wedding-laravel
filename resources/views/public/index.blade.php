@@ -13,7 +13,7 @@
                 <p class="hero-description">Buat undangan pernikahan atau aqiqah digital yang indah dan modern. Dilengkapi fitur RSVP, galeri foto, musik latar, dan mudah dibagikan via WhatsApp.</p>
                 <div class="hero-buttons">
                     <a href="{{ route('templates') }}" class="btn btn-light"><i class="fas fa-heart"></i> Lihat Template Wedding Invitation</a>
-                    <a href="{{ route('aqiqah.templates') }}" class="btn btn-outline-light"><i class="fas fa-baby"></i> Lihat Template Aqiqah Invitation</a>
+                    <a href="{{ route('aqiqah.landing') }}" class="btn btn-outline-light"><i class="fas fa-baby"></i> Lihat Template Aqiqah Invitation</a>
                 </div>
             </div>
             <div class="hero-image">
@@ -129,9 +129,41 @@
                 </div>
             </div>
             <div style="display:flex;gap:.65rem;flex-wrap:wrap">
-                <a href="{{ route('aqiqah.templates') }}" class="btn btn-outline-light"><i class="fas fa-eye"></i> Lihat Template Aqiqah</a>
+                <a href="{{ route('aqiqah.landing') }}" class="btn btn-outline-light"><i class="fas fa-eye"></i> Lihat Template Aqiqah</a>
                 <a href="{{ route('aqiqah.landing') }}" class="btn btn-light"><i class="fas fa-baby"></i> Undangan Aqiqah</a>
             </div>
+        </div>
+    </div>
+</section>
+
+{{-- Aqiqah Template Design --}}
+<section class="templates-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">Template Design Aqiqah</span>
+            <h2 class="section-title">Template Undangan Aqiqah</h2>
+        </div>
+        <div class="templates-showcase">
+            @forelse($aqiqahThemes as $theme)
+            <a href="{{ route('aqiqah.demo', $theme->template_file ?: $theme->slug) }}" target="_blank" rel="noopener" class="template-preview-card">
+                <div class="template-preview-image">
+                    @if($theme->thumbnail)
+                        <img src="{{ asset('assets/img/'.$theme->thumbnail) }}" alt="Template undangan aqiqah {{ $theme->name }}" loading="lazy">
+                    @else
+                        <i class="fas fa-image"></i>
+                    @endif
+                </div>
+                <div class="template-preview-info">
+                    <div class="template-preview-name">{{ $theme->name }}</div>
+                    <div class="template-preview-category">{{ $theme->category_label }}</div>
+                </div>
+            </a>
+            @empty
+            <p style="color:#64748b">Template aqiqah sedang disiapkan.</p>
+            @endforelse
+        </div>
+        <div class="text-center" style="margin-top:2rem">
+            <a href="{{ route('aqiqah.templates') }}" class="btn btn-primary btn-lg"><i class="fas fa-th-large"></i> Lihat Semua Template Aqiqah</a>
         </div>
     </div>
 </section>

@@ -11,6 +11,7 @@ class PublicController extends Controller
     public function index()
     {
         $themes = InvitationTheme::active()->event('wedding')->limit(5)->get();
+        $aqiqahThemes = InvitationTheme::active()->event('aqiqah')->orderBy('category')->limit(5)->get();
 
         $stats = [
             'templates' => InvitationTheme::active()->count(),
@@ -18,7 +19,7 @@ class PublicController extends Controller
             'guests' => \App\Models\Guest::count(),
         ];
 
-        return view('public.index', compact('themes', 'stats'));
+        return view('public.index', compact('themes', 'aqiqahThemes', 'stats'));
     }
 
     public function templates()
