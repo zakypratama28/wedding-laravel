@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="{{ asset('assets/themes/romantic-01/css/animations.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/themes/romantic-01/css/e-gallery.min.css') }}">
 <link rel="stylesheet" href="{{ asset('assets/themes/romantic-01/css/widget-icon-box.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/romantic-01/css/inline-widgets.css') }}">
     <style>
         /* Romantic 01 runtime helpers */
         .clicktoshow2, .clicktoshow3 { cursor: pointer; }
@@ -570,50 +571,7 @@ dari usiaku dan usiamu."</h2>		</div>
 		</div>
 					</div>
 		</section>
-				<section class="elementor-section elementor-inner-section elementor-element elementor-element-5915ad0f elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="5915ad0f" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:6388,&quot;url&quot;:&quot;\/assets\/themes\/romantic-01\/img\/pexels-fadhil-wy-7163869.jpg&quot;},{&quot;id&quot;:6389,&quot;url&quot;:&quot;\/assets\/themes\/romantic-01\/img\/pexels-fadhil-wy-7163870.jpg&quot;},{&quot;id&quot;:6390,&quot;url&quot;:&quot;\/assets\/themes\/romantic-01\/img\/pexels-fadhil-wy-7163871.jpg&quot;}],&quot;background_slideshow_transition_duration&quot;:2500,&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_duration&quot;:5000,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;}">
-						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-c763eeb" data-id="c763eeb" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-92d2e47 elementor-widget elementor-widget-spacer" data-id="92d2e47" data-element_type="widget" data-widget_type="spacer.default">
-				<div class="elementor-widget-container">
-					<div class="elementor-spacer">
-			<div class="elementor-spacer-inner"></div>
-		</div>
-				</div>
-				</div>
-				<div class="elementor-element elementor-element-31b15b0 animated-slow elementor-view-default elementor-invisible elementor-widget elementor-widget-icon" data-id="31b15b0" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="icon.default">
-				<div class="elementor-widget-container">
-					<div class="elementor-icon-wrapper">
-			<div class="elementor-icon">
-			<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>WEDDING ARCH</title><g><path d="M81.581,33.512a24.761,24.761,0,0,1,2.958,3.68,1.75,1.75,0,1,0,2.926-1.921,28.291,28.291,0,0,0-3.378-4.2,1.75,1.75,0,0,0-2.506,2.443Z"></path><path d="M121.5,119.75H107.06V115.5a1.745,1.745,0,0,0-1.5-1.725V98.332a4.055,4.055,0,0,0,3.472-1.021c1.291-1.291,1.4-3.4.438-5.515,2.179-.817,3.59-2.382,3.59-4.208s-1.406-3.385-3.578-4.2c.983-2.124.866-4.2-.45-5.519-1.18-1.181-3.042-1.362-4.972-.65V50.64A40.128,40.128,0,0,0,78.526,13.312,8.616,8.616,0,0,0,64,7.1a8.611,8.611,0,0,0-14.522,6.215A40.128,40.128,0,0,0,23.94,50.64V77.216c-1.931-.712-3.793-.531-4.973.649-1.291,1.291-1.4,3.4-.437,5.515-2.18.817-3.59,2.383-3.59,4.208s1.411,3.391,3.59,4.208c-.963,2.12-.854,4.224.437,5.515a4.056,4.056,0,0,0,3.473,1.021v15.443a1.745,1.745,0,0,0-1.5,1.725v4.25H6.5a1.75,1.75,0,0,0,0,3.5h115a1.75,1.75,0,0,0,0-3.5ZM96.56,100.091a3.657,3.657,0,0,0,5.5,0V113.75h-5.5Zm10-19.751c.154.155.135,1.471-1.24,3.069a1.75,1.75,0,0,0,1.2,2.886c2.1.158,3.045,1.075,3.045,1.293s-.945,1.136-3.045,1.293a1.75,1.75,0,0,0-1.2,2.887c1.374,1.6,1.393,2.913,1.238,3.068s-1.471.135-3.067-1.239a1.75,1.75,0,0,0-2.886,1.2c-.158,2.1-1.076,3.046-1.294,3.046s-1.136-.944-1.293-3.046a1.75,1.75,0,0,0-2.887-1.2c-1.595,1.373-2.909,1.4-3.068,1.239s-.135-1.471,1.239-3.068a1.75,1.75,0,0,0-1.2-2.887c-2.1-.157-3.045-1.075-3.045-1.293S90,86.453,92.105,86.3a1.75,1.75,0,0,0,1.2-2.886c-1.375-1.6-1.394-2.914-1.24-3.069s1.467-.138,3.068,1.24a1.751,1.751,0,0,0,2.887-1.2c.157-2.1,1.074-3.046,1.293-3.046s1.136.944,1.294,3.046a1.75,1.75,0,0,0,2.886,1.2C105.087,80.205,106.4,80.184,106.558,80.34ZM54.242,21.709l5.118,5.118C54.844,38.7,46.185,51.16,39.43,58.407a1.75,1.75,0,1,0,2.56,2.386A112.874,112.874,0,0,0,61.6,30.619c-1.81,20.157-7.36,34.5-17.4,44.951-.653.672-1.324,1.334-2.005,1.976-.883.832-1.81,1.637-2.765,2.421a3.684,3.684,0,0,0-1.012-2.1c-1.182-1.181-3.043-1.362-4.973-.649V50.64A30.758,30.758,0,0,1,54.242,21.709Zm19.516,0A30.757,30.757,0,0,1,94.56,50.64V77.215c-1.931-.713-3.792-.531-4.972.65a3.73,3.73,0,0,0-1.03,2.087c-.947-.781-1.87-1.58-2.747-2.406-.682-.642-1.354-1.3-2-1.968C73.76,65.115,68.21,50.776,66.4,30.617A112.871,112.871,0,0,0,86.01,60.793a1.75,1.75,0,0,0,2.56-2.386c-6.755-7.247-15.414-19.7-19.93-31.58ZM40.027,83.95a58.405,58.405,0,0,0,4.564-3.857Q45.668,79.077,46.712,78C55.784,68.56,61.38,56.248,64,39.8c2.62,16.447,8.217,28.759,17.294,38.207.688.709,1.4,1.407,2.116,2.085a58.575,58.575,0,0,0,4.561,3.857,4.332,4.332,0,0,0-2.411,3.637A4.14,4.14,0,0,0,87.5,90.921c-.185.3-.359.593-.521.888-3.647,6.448-5.977,17.028-6.2,27.941H47.228C47,108.837,44.67,98.257,41.033,91.825q-.252-.454-.531-.9a4.14,4.14,0,0,0,1.938-3.333A4.332,4.332,0,0,0,40.027,83.95ZM100.56,50.64V74.074a3.428,3.428,0,0,0-2.5,0V50.64A34.293,34.293,0,0,0,76.449,18.972a8.808,8.808,0,0,0,.687-.909c.015-.022.027-.046.041-.068a8.527,8.527,0,0,0,.638-1.2A36.622,36.622,0,0,1,100.56,50.64ZM54.47,9.75a5.123,5.123,0,0,1,7.239,0L62.763,10.8a1.75,1.75,0,0,0,2.474,0l1.054-1.054a5.118,5.118,0,0,1,7.238,7.239L64,26.518l-9.529-9.53A5.124,5.124,0,0,1,54.47,9.75ZM50.19,16.8a8.533,8.533,0,0,0,1.351,2.163A34.305,34.305,0,0,0,29.94,50.64V74.066a3.624,3.624,0,0,0-1.25-.228,3.508,3.508,0,0,0-1.25.236V50.64A36.624,36.624,0,0,1,50.19,16.8ZM21.442,94.836c-.154-.154-.135-1.471,1.239-3.068a1.75,1.75,0,0,0-1.2-2.887c-2.1-.157-3.046-1.075-3.046-1.293s.944-1.135,3.046-1.293a1.75,1.75,0,0,0,1.2-2.887c-1.374-1.6-1.393-2.914-1.239-3.068s1.472-.134,3.068,1.24a1.75,1.75,0,0,0,2.887-1.2c.158-2.1,1.075-3.046,1.293-3.046s1.136.944,1.293,3.046a1.751,1.751,0,0,0,2.887,1.2c1.6-1.375,2.913-1.394,3.068-1.24s.135,1.471-1.239,3.068A1.75,1.75,0,0,0,35.9,86.3c2.1.158,3.045,1.075,3.045,1.293S38,88.724,35.9,88.881a1.751,1.751,0,0,0-1.2,2.887c1.374,1.6,1.393,2.913,1.239,3.068s-1.472.135-3.068-1.239a1.751,1.751,0,0,0-2.887,1.2c-.157,2.1-1.075,3.046-1.293,3.046s-1.135-.944-1.293-3.046a1.75,1.75,0,0,0-2.887-1.2C22.913,94.972,21.6,94.99,21.442,94.836Zm7.248,6.5a3.87,3.87,0,0,0,2.75-1.214V113.75h-5.5V100.091A3.859,3.859,0,0,0,28.69,101.338ZM24.44,119.75v-2.5h8.5v2.5Zm12,0V115.5a1.745,1.745,0,0,0-1.5-1.725V98.333a4.056,4.056,0,0,0,3.473-1.022,3.542,3.542,0,0,0,.805-1.281c2.654,6.031,4.321,14.718,4.513,23.72ZM88.783,96.031a3.523,3.523,0,0,0,.8,1.279,4.058,4.058,0,0,0,3.473,1.023v15.442a1.744,1.744,0,0,0-1.5,1.725v4.25H84.269C84.462,110.754,86.126,102.072,88.783,96.031ZM95.06,119.75v-2.5h8.5v2.5Z"></path><path d="M99.31,82.238a5.35,5.35,0,1,0,5.35,5.35A5.355,5.355,0,0,0,99.31,82.238Zm0,7.2a1.85,1.85,0,1,1,1.85-1.85A1.852,1.852,0,0,1,99.31,89.438Z"></path><path d="M28.69,92.938a5.35,5.35,0,1,0-5.35-5.35A5.356,5.356,0,0,0,28.69,92.938Zm0-7.2a1.85,1.85,0,1,1-1.85,1.85A1.852,1.852,0,0,1,28.69,85.738Z"></path></g></svg>			</div>
-		</div>
-				</div>
-				</div>
-				<div class="elementor-element elementor-element-2dbe0f2 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="2dbe0f2" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-			<h2 class="elementor-heading-title elementor-size-default">Live Streaming</h2>		</div>
-				</div>
-				<div class="elementor-element elementor-element-567cd03 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="567cd03" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:100}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-			<h2 class="elementor-heading-title elementor-size-default">Momen kebahagiaan prosesi  Pernikahan akan kami tayangkan secara virtual melalui Youtube Live.</h2>		</div>
-				</div>
-				<div class="elementor-element elementor-element-3ca80cb elementor-align-center animated-slow elementor-invisible elementor-widget elementor-widget-button" data-id="3ca80cb" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_animation_delay&quot;:250}" data-widget_type="button.default">
-				<div class="elementor-widget-container">
-					<div class="elementor-button-wrapper">
-			<a class="elementor-button elementor-button-link elementor-size-sm elementor-animation-grow" href="#">
-						<span class="elementor-button-content-wrapper">
-						<span class="elementor-button-icon">
-				<i aria-hidden="true" class="fab fa-youtube"></i>			</span>
-									<span class="elementor-button-text">Join Streaming</span>
-					</span>
-					</a>
-		</div>
-				</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
+				
 					</div>
 		</div>
 					</div>
@@ -647,7 +605,11 @@ dari usiaku dan usiamu."</h2>		</div>
 				</div>
 				@php
     $storyItems = $invitation->love_story_milestones ?: [];
-    $storyPhotoFallbacks = ['pexels-fadhil-wy-6971227.jpg','pexels-fadhil-wy-6971226.jpg','CMW-05.jpg'];
+    $storyPhotoFallbacks = [
+        ['pexels-fadhil-wy-6971227.jpg','pexels-fadhil-wy-6971229.jpg','cover-04.jpg'],
+        ['pexels-fadhil-wy-6971226.jpg','pexels-fadhil-wy-6971225.jpg','CMW-04.jpg','CMP-04.jpg'],
+        ['CMW-05.jpg','CMP-05.jpg','pexels-fadhil-wy-7163867.jpg','pexels-fadhil-wy-7163867-2.jpg'],
+    ];
     $galleryPhotos = $invitation->gallery_photo_urls;
     if (count($galleryPhotos) === 0) { $galleryPhotos = ['pexels-fadhil-wy-7163868-2.jpg','pexels-fadhil-wy-7163867-2.jpg','pexels-fadhil-wy-7163871.jpg','CMW-05.jpg','CMP-05.jpg','cover-05.jpg']; $galleryPhotos = array_map(fn($f) => asset('assets/themes/romantic-01/img/'.$f), $galleryPhotos); }
     if (empty($storyItems)) {
@@ -661,21 +623,24 @@ dari usiaku dan usiamu."</h2>		</div>
 @foreach($storyItems as $i => $story)
 @php
     $story['title'] = $story['title'] ?? ($story['date'] ?? 'Momen');
-    $story['photo_url'] = !empty($story['photo']) ? (str_starts_with($story['photo'], 'http') ? $story['photo'] : asset('storage/'.$story['photo'])) : asset('assets/themes/romantic-01/img/'.$storyPhotoFallbacks[$i % count($storyPhotoFallbacks)]);
+    $variant = $i % 3;
+    $storyPhotos = $storyPhotoFallbacks[$variant];
+    $story['photo_url'] = !empty($story['photo']) ? (str_starts_with($story['photo'], 'http') ? $story['photo'] : asset('storage/'.$story['photo'])) : asset('assets/themes/romantic-01/img/'.$storyPhotos[$i % count($storyPhotos)]);
 @endphp
+@if($variant === 0)
 <section class="elementor-section elementor-inner-section elementor-element elementor-element-9d9c770 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="9d9c770-{{ $i }}" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
 						<div class="elementor-container elementor-column-gap-default">
-					<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-2aaf38e elementor-invisible" data-id="2aaf38e" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;animation_delay&quot;:150}">
+					<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-2aaf38e elementor-invisible" data-id="2aaf38e-{{ $i }}" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;animation_delay&quot;:150}">
 			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-0e76e00 e-transform elementor-widget elementor-widget-heading" data-id="0e76e00" data-element_type="widget" data-settings="{&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:-90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="heading.default">
+						<div class="elementor-element elementor-element-0e76e00 e-transform elementor-widget elementor-widget-heading" data-id="0e76e00-{{ $i }}" data-element_type="widget" data-settings="{&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:-90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-			<h2 class="elementor-heading-title elementor-size-default">{{ $story['title'] ?? '' }}</h2>		</div>
+			<h2 class="elementor-heading-title elementor-size-default" style="font-size: {{ max(22, min(45, (int) (45 * 9 / max(9, mb_strlen($story['title'] ?? ''))))) }}px; line-height: 1.1;">{{ $story['title'] ?? '' }}</h2>		</div>
 				</div>
 					</div>
 		</div>
-				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-bfc2365 elementor-invisible" data-id="bfc2365" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-image:url('{{ $story['photo_url'] ?? asset('assets/themes/romantic-01/img/pexels-fadhil-wy-6971227.jpg') }}');background-size:cover;background-position:center;">
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-bfc2365 elementor-invisible" data-id="bfc2365-{{ $i }}" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-image:url('{{ $story['photo_url'] ?? '' }}');background-size:cover;background-position:center;">
 			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-bac7e56 elementor-widget elementor-widget-spacer" data-id="bac7e56" data-element_type="widget" data-widget_type="spacer.default">
+						<div class="elementor-element elementor-element-bac7e56 elementor-widget elementor-widget-spacer" data-id="bac7e56-{{ $i }}" data-element_type="widget" data-widget_type="spacer.default">
 				<div class="elementor-widget-container">
 					<div class="elementor-spacer">
 			<div class="elementor-spacer-inner"></div>
@@ -684,20 +649,96 @@ dari usiaku dan usiamu."</h2>		</div>
 				</div>
 					</div>
 		</div>
-				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-c862727" data-id="c862727" data-element_type="column">
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-c862727" data-id="c862727-{{ $i }}" data-element_type="column">
 			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-beae723 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="beae723" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default">
+						<div class="elementor-element elementor-element-beae723 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="beae723-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
 			<h2 class="elementor-heading-title elementor-size-default">{{ $story['date'] ?? '' }}</h2>		</div>
 				</div>
-				<div class="elementor-element elementor-element-b8b9a2d elementor-invisible elementor-widget elementor-widget-text-editor" data-id="b8b9a2d" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:750}" data-widget_type="text-editor.default">
+				<div class="elementor-element elementor-element-b8b9a2d elementor-invisible elementor-widget elementor-widget-text-editor" data-id="b8b9a2d-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:750}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
-							<p>{{ $story['description'] ?? "" }}</p></div>
+<p>{{ $story['description'] ?? '' }}</p>
+						</div>
 				</div>
 					</div>
 		</div>
 					</div>
 		</section>
+@elseif($variant === 1)
+<section class="elementor-section elementor-inner-section elementor-element elementor-element-9155dba elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="9155dba-{{ $i }}" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-7326d96" data-id="7326d96-{{ $i }}" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-b4e9d58 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="b4e9d58-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">{{ $story['date'] ?? '' }}</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-f4fbaaf elementor-invisible elementor-widget elementor-widget-text-editor" data-id="f4fbaaf-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:750}" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+<p>{{ $story['description'] ?? '' }}</p>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-0618d3d elementor-invisible" data-id="0618d3d-{{ $i }}" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-image:url('{{ $story['photo_url'] ?? '' }}');background-size:cover;background-position:center;">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-9b164df elementor-widget elementor-widget-spacer" data-id="9b164df-{{ $i }}" data-element_type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-ed46fe4 elementor-invisible" data-id="ed46fe4-{{ $i }}" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;animation_delay&quot;:150}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0984f2c e-transform elementor-widget elementor-widget-heading" data-id="0984f2c-{{ $i }}" data-element_type="widget" data-settings="{&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:-90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default" style="font-size: {{ max(22, min(45, (int) (45 * 9 / max(9, mb_strlen($story['title'] ?? ''))))) }}px; line-height: 1.1;">{{ $story['title'] ?? '' }}</h2>		</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+@else
+<section class="elementor-section elementor-inner-section elementor-element elementor-element-fd9e793 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="fd9e793-{{ $i }}" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-8df49eb elementor-invisible" data-id="8df49eb-{{ $i }}" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;animation_delay&quot;:150}">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1dc4c30 e-transform elementor-widget elementor-widget-heading" data-id="1dc4c30-{{ $i }}" data-element_type="widget" data-settings="{&quot;_transform_rotateZ_effect&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:-90,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_tablet&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;_transform_rotateZ_effect_mobile&quot;:{&quot;unit&quot;:&quot;deg&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default" style="font-size: {{ max(22, min(45, (int) (45 * 9 / max(9, mb_strlen($story['title'] ?? ''))))) }}px; line-height: 1.1;">{{ $story['title'] ?? '' }}</h2>		</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-2a8d55b elementor-invisible" data-id="2a8d55b-{{ $i }}" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-image:url('{{ $story['photo_url'] ?? '' }}');background-size:cover;background-position:center;">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-864814e elementor-widget elementor-widget-spacer" data-id="864814e-{{ $i }}" data-element_type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-dab3f7a" data-id="dab3f7a-{{ $i }}" data-element_type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-adcaf68 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="adcaf68-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+			<h2 class="elementor-heading-title elementor-size-default">{{ $story['date'] ?? '' }}</h2>		</div>
+				</div>
+				<div class="elementor-element elementor-element-315dcd6 elementor-invisible elementor-widget elementor-widget-text-editor" data-id="315dcd6-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:750}" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+<p>{{ $story['description'] ?? '' }}</p>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+@endif
 @endforeach
 
 					</div>
@@ -1043,9 +1084,9 @@ memberikan do'a restu kepada kedua mempelai.</h2>		</div>
 @forelse($bankCards as $bank)
 <section class="elementor-section elementor-inner-section elementor-element elementor-element-44715bc6 elementor-section-boxed elementor-section-height-default elementor-section-height-default showclick2" data-id="44715bc6-{{ $loop->index ?? '' }}" data-element_type="section">
   <div class="elementor-container elementor-column-gap-default">
-    <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-3f8b448d elementor-invisible" data-id="3f8b448d" data-element_type="column">
+    <div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-3f8b448d" data-id="3f8b448d" data-element_type="column">
       <div class="elementor-widget-wrap elementor-element-populated">
-        <div class="elementor-element elementor-element-1167359 elementor-invisible elementor-widget elementor-widget-image" data-element_type="widget" data-widget_type="image.default">
+        <div class="elementor-element elementor-element-1167359 elementor-widget elementor-widget-image" data-element_type="widget" data-widget_type="image.default">
           <div class="elementor-widget-container">
             @if($bankLogo($bank['name']))
               <img loading="lazy" decoding="async" alt="{{ $bank['name'] }}" class="attachment-large size-large" src="{{ $bankLogo($bank['name']) }}">
@@ -1054,10 +1095,10 @@ memberikan do'a restu kepada kedua mempelai.</h2>		</div>
             @endif
           </div>
         </div>
-        <div class="elementor-element elementor-element-34518a6 elementor-invisible elementor-widget elementor-widget-heading" data-element_type="widget" data-widget_type="heading.default">
+        <div class="elementor-element elementor-element-34518a6 elementor-widget elementor-widget-heading" data-element_type="widget" data-widget_type="heading.default">
           <div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $bank['holder'] }}</h2></div>
         </div>
-        <div class="elementor-element elementor-element-2b9b833a elementor-align-right elementor-invisible elementor-widget elementor-widget-weddingpress-copy-text" data-element_type="widget" data-widget_type="weddingpress-copy-text.default">
+        <div class="elementor-element elementor-element-2b9b833a elementor-align-right elementor-widget elementor-widget-weddingpress-copy-text" data-element_type="widget" data-widget_type="weddingpress-copy-text.default">
           <div class="elementor-widget-container">
             <div class="elementor-image img"></div>
             <div class="head-title"></div>

@@ -161,16 +161,17 @@
 
   // ---------- Swiper carousels ----------
   function initSwipers() {
+    try {
     if (!window.Swiper) return;
     // gallery hero carousel: fade 1 slide
-    var gallerySwiperEl = document.querySelector('.elementor-element-1df56db .elementor-image-carousel');
+    var gallerySwiperEl = document.querySelector('.elementor-element-1df56db .elementor-image-carousel-wrapper');
     if (gallerySwiperEl && !gallerySwiperEl.swiper) {
-      new Swiper(gallerySwiperEl, { slidesPerView: 1, loop: true, effect: 'fade', fadeEffect: { crossFade: true }, autoplay: { delay: 5000, disableOnInteraction: false }, speed: 500 });
+      new Swiper(gallerySwiperEl, { slidesPerView: 1, effect: 'fade', fadeEffect: { crossFade: true }, rewind: true, autoplay: { delay: 5000, disableOnInteraction: false }, speed: 500 });
     }
     // protokol carousel: 4 slides with navigation & pagination
     var proto = document.querySelector('.elementor-element-63d8d98');
     if (proto) {
-      var protoWrapper = proto.querySelector('.elementor-image-carousel');
+      var protoWrapper = proto.querySelector('.elementor-image-carousel-wrapper');
       var prev = proto.querySelector('.elementor-swiper-button-prev');
       var next = proto.querySelector('.elementor-swiper-button-next');
       var pag = proto.querySelector('.swiper-pagination');
@@ -185,6 +186,7 @@
         });
       }
     }
+    } catch (e) {}
   }
   initSwipers();
 
