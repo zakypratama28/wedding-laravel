@@ -12,11 +12,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // ── Roles ──────────────────────────────────────────
+        // â”€â”€ Roles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         $admin = Role::firstOrCreate(['name' => 'admin'], ['description' => 'Administrator with full access']);
         $customer = Role::firstOrCreate(['name' => 'customer'], ['description' => 'Regular customer']);
 
-        // ── Admin User ─────────────────────────────────────
+        // â”€â”€ Admin User â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         User::firstOrCreate(
             ['email' => 'admin@wedding.com'],
             [
@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // ── Themes ─────────────────────────────────────────
+        // â”€â”€ Themes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         $themes = [
             [
                 'name' => 'Elegant Gold',
@@ -104,13 +104,13 @@ class DatabaseSeeder extends Seeder
                 'thumbnail' => 'themes/ivory-elegance.png',
             ],
             [
-                'name' => 'Islamic Royal Gold',
-                'slug' => 'islamic-gold',
-                'category' => 'islamic',
-                'description' => 'Desain islami mewah bernuansa royal gold terinspirasi IndoInvite, dilengkapi ayat suci Al-Quran dan ornamen kubah masjid.',
+                'name' => 'Romantic 01',
+                'slug' => 'romantic-01',
+                'category' => 'modern',
+                'description' => 'Tema romantis modern dengan cover slide, hitung mundur, cerita perjalanan cinta, galeri, guestbook, dan amplop digital.',
                 'is_premium' => true,
                 'price' => 149000,
-                'thumbnail' => 'themes/islamic-gold.jpg',
+                'thumbnail' => 'themes/romantic-01.jpg',
             ],
             [
                 'name' => 'Tayang Perdana',
