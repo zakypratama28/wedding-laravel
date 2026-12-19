@@ -5,643 +5,380 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Wedding Invitation - {{ $invitation->couple_title }}">
     <title>{{ $invitation->couple_title }} - Wedding Invitation</title>
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Josefin+Sans:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Animate.css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    
+    <style>body{margin:0;overflow-x:hidden;}</style>
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/bdt-uikit.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/ep-helper.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/style.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/reset.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/theme.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/header-footer.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/frontend.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/post-7079.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/elementor-icons.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widgets.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/all.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/v4-shims.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-spacer.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/zoomIn.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-heading.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/fadeInUp.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/fadeInDown.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/swiper.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/e-swiper.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-image-carousel.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-image.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/fadeInLeft.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/fadeIn.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-video.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-image-gallery.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-divider.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/widget-icon-box.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/post-8033.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/elementor-ase-repeater.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/roboto.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/robotoslab.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/pinyonscript.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/montserrat.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/playfairdisplay.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/playfairdisplaysc.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/poppins.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/crimsonpro.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/fontawesome.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/brands.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/solid.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/regular.min.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/themes/elegant-gold/css/wishes.css') }}">
     <style>
-        :root {
-            --gold: #c9a45c;
-            --gold-light: #d4b577;
-            --gold-dark: #a88a42;
-            --dark: #1a1a1a;
-            --dark-light: #2d2d2d;
-            --white: #ffffff;
-            --cream: #fdf8f0;
-            --text-dark: #333333;
-            --text-light: #666666;
-            --font-display: 'Cormorant Garamond', serif;
-            --font-body: 'Josefin Sans', sans-serif;
-            --font-script: 'Great Vibes', cursive;
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: var(--font-body); font-size: 16px; line-height: 1.8; color: var(--text-dark); background: var(--cream); overflow-x: hidden; }
-        
-        /* Guest Personal Banner */
-        .guest-banner { background: #111; color: var(--gold); text-align: center; padding: 0.75rem 1rem; font-size: 0.9rem; letter-spacing: 1px; border-bottom: 1px solid var(--gold); position: relative; z-index: 1001; }
-        .guest-banner strong { color: #fff; text-transform: capitalize; }
-
-        /* Navigation */
-        .navbar { position: fixed; top: 38px; left: 0; right: 0; z-index: 1000; padding: 1.25rem 0; transition: all 0.4s ease; }
-        .navbar.scrolled { background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(10px); padding: 0.75rem 0; top: 0; }
-        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; }
-        .nav-logo { font-family: var(--font-script); font-size: 2rem; color: var(--white); text-decoration: none; }
-        .nav-menu { display: flex; list-style: none; gap: 2.5rem; }
-        .nav-menu a { color: var(--white); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s ease; }
-        .nav-menu a:hover { color: var(--gold); }
-        .mobile-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
-        
-        /* Hero Section */
-        .hero { height: 100vh; min-height: 700px; background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('{{ $invitation->cover_photo_url }}') center/cover fixed; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); position: relative; padding: 0 1rem; }
-        .hero-subtitle { font-family: var(--font-body); font-size: 1rem; letter-spacing: 8px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
-        .hero-title { font-family: var(--font-display); font-size: 5rem; font-weight: 400; margin-bottom: 1rem; line-height: 1.1; }
-        .hero-ampersand { font-family: var(--font-script); font-size: 4rem; color: var(--gold); display: block; margin: 0.5rem 0; }
-        .hero-date { font-size: 1.125rem; letter-spacing: 4px; margin-bottom: 2rem; }
-        .hero-btn { display: inline-block; padding: 1rem 3rem; border: 2px solid var(--gold); color: var(--gold); text-decoration: none; font-size: 0.875rem; letter-spacing: 3px; text-transform: uppercase; transition: all 0.3s ease; background: rgba(0,0,0,0.3); }
-        .hero-btn:hover { background: var(--gold); color: var(--dark); }
-        .scroll-down { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: var(--white); font-size: 1.5rem; animation: bounce 2s infinite; text-decoration: none; }
-        
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-            40% { transform: translateX(-50%) translateY(-10px); }
-            60% { transform: translateX(-50%) translateY(-5px); }
-        }
-        
-        /* Section Styles */
-        .section { padding: 6rem 2rem; }
-        .section-dark { background: var(--dark); color: var(--white); }
-        .section-light { background: var(--cream); }
-        .container { max-width: 1100px; margin: 0 auto; }
-        .section-header { text-align: center; margin-bottom: 4rem; }
-        .section-subtitle { font-family: var(--font-script); font-size: 2.5rem; color: var(--gold); margin-bottom: 0.5rem; }
-        .section-title { font-family: var(--font-display); font-size: 2.75rem; font-weight: 400; margin-bottom: 1rem; }
-        .section-desc { max-width: 600px; margin: 0 auto; color: var(--text-light); }
-        .section-dark .section-desc { color: rgba(255, 255, 255, 0.7); }
-        
-        /* Couple Section */
-        .couple-section { background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('{{ $invitation->cover_photo_url }}') center/cover fixed; padding: 8rem 2rem; text-align: center; color: var(--white); }
-        .couple-date { font-size: 1.5rem; letter-spacing: 4px; color: var(--gold); margin-bottom: 1rem; }
-        .couple-tagline { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 3rem; }
-        .couple-profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 900px; margin: 0 auto; }
-        .couple-profile { text-align: center; background: rgba(26,26,26,0.6); padding: 2.5rem 1.5rem; border-radius: 12px; border: 1px solid rgba(201,164,92,0.3); backdrop-filter: blur(5px); }
-        .couple-img { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 5px solid var(--gold); margin-bottom: 1.5rem; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
-        .couple-name { font-family: var(--font-display); font-size: 2rem; margin-bottom: 0.5rem; color: var(--gold); }
-        .couple-bio { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; line-height: 1.6; }
-        
-        /* Countdown */
-        .countdown { display: flex; justify-content: center; gap: 2rem; margin: 3rem 0; flex-wrap: wrap; }
-        .countdown-item { text-align: center; background: rgba(26,26,26,0.8); padding: 1rem 1.5rem; border-radius: 8px; border: 1px solid var(--gold); min-width: 90px; }
-        .countdown-number { font-family: var(--font-display); font-size: 3.5rem; color: var(--gold); display: block; line-height: 1; }
-        .countdown-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
-        
-        /* Events Section */
-        .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-        .event-card { background: var(--white); padding: 3rem; text-align: center; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); transition: transform 0.3s ease, box-shadow 0.3s ease; border-top: 4px solid var(--gold); }
-        .event-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12); }
-        .event-icon { width: 80px; height: 80px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; color: var(--white); }
-        .event-title { font-family: var(--font-display); font-size: 1.75rem; margin-bottom: 0.5rem; }
-        .event-date { color: var(--gold-dark); font-weight: 600; margin-bottom: 1rem; }
-        .event-location { color: var(--text-light); }
-        
-        /* Story Timeline */
-        .timeline { position: relative; padding: 2rem 0; max-width: 900px; margin: 0 auto; }
-        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 2px; height: 100%; background: var(--gold); }
-        .timeline-item { display: flex; margin-bottom: 4rem; position: relative; }
-        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
-        .timeline-content { width: 45%; padding: 2rem; background: var(--dark-light); border-radius: 8px; position: relative; border-left: 3px solid var(--gold); text-align: left; }
-        .timeline-item:nth-child(odd) .timeline-content { text-align: right; border-left: none; border-right: 3px solid var(--gold); }
-        .timeline-dot { position: absolute; width: 20px; height: 20px; background: var(--gold); border-radius: 50%; top: 2rem; }
-        .timeline-item:nth-child(odd) .timeline-dot { left: -62px; }
-        .timeline-item:nth-child(even) .timeline-dot { right: -62px; }
-        .timeline-date { color: var(--gold); font-size: 0.875rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
-        .timeline-title { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 1rem; color: #fff; }
-        .timeline-desc { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; }
-        
-        /* Gallery Grid */
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .gallery-item { position: relative; overflow: hidden; border-radius: 8px; aspect-ratio: 1; box-shadow: 0 8px 25px rgba(0,0,0,0.1); border: 2px solid #fff; }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-        .gallery-item:hover img { transform: scale(1.1); }
-        .gallery-overlay { position: absolute; inset: 0; background: rgba(201, 164, 92, 0.8); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
-        .gallery-item:hover .gallery-overlay { opacity: 1; }
-        .gallery-overlay i { font-size: 2.5rem; color: var(--white); }
-        
-        /* RSVP Section */
-        .rsvp-section { background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url('{{ $invitation->cover_photo_url }}') center/cover fixed; padding: 8rem 2rem; text-align: center; }
-        .rsvp-form { max-width: 550px; margin: 0 auto; text-align: left; }
-        .form-group { margin-bottom: 1.5rem; }
-        .form-control { width: 100%; padding: 1rem 1.5rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255, 255, 255, 0.3); color: var(--white); font-family: var(--font-body); font-size: 1rem; border-radius: 6px; transition: border-color 0.3s ease; }
-        .form-control::placeholder { color: rgba(255, 255, 255, 0.5); }
-        .form-control:focus { outline: none; border-color: var(--gold); }
-        .form-control option { background: #222; color: #fff; }
-        .btn-gold { display: inline-block; width: 100%; padding: 1rem 3rem; background: var(--gold); color: var(--dark); border: none; font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; border-radius: 6px; }
-        .btn-gold:hover { background: var(--gold-dark); color: #fff; }
-        
-        /* Wishes List */
-        .wishes-list { max-width: 700px; margin: 3rem auto 0; text-align: left; }
-        .wish-card { background: rgba(255,255,255,0.95); padding: 1.25rem 1.5rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 4px solid var(--gold); }
-        .wish-author { font-weight: 700; color: var(--dark); font-size: 1rem; }
-        .wish-text { color: #444; margin-top: 0.25rem; font-size: 0.95rem; }
-
-        /* Floating Audio Player */
-        .music-player { position: fixed; bottom: 25px; right: 25px; z-index: 9999; }
-        .music-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--gold); color: var(--dark); border: 2px solid #fff; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 20px rgba(0,0,0,0.3); transition: all 0.3s ease; }
-        .music-btn.playing { animation: spin 4s linear infinite; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
-        /* Footer */
-        .footer { background: var(--dark); padding: 4rem 2rem; text-align: center; color: var(--white); border-top: 1px solid rgba(201,164,92,0.3); }
-        .footer-logo { font-family: var(--font-script); font-size: 3rem; color: var(--gold); margin-bottom: 1.5rem; }
-        .footer-text { color: rgba(255, 255, 255, 0.6); font-size: 0.875rem; }
-        
-        /* Zigzag Story */
-        .story-section { background: var(--dark); padding: 6rem 2rem; }
-        .story-item { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 5rem; }
-        .story-item:last-child { margin-bottom: 0; }
-        .story-item.reverse { direction: rtl; }
-        .story-item.reverse > * { direction: ltr; }
-        .story-photo { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; }
-        .story-photo img { width: 100%; height: 100%; object-fit: cover; }
-        .story-photo::before { content: ''; position: absolute; inset: -8px; border: 2px solid var(--gold); border-radius: 16px; z-index: -1; opacity: 0.5; }
-        .story-no-photo { background: rgba(201,164,92,0.1); border: 2px dashed rgba(201,164,92,0.4); border-radius: 12px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; }
-        .story-year { font-size: 0.8rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; }
-        .story-title { font-family: var(--font-display); font-size: 2rem; color: #fff; margin-bottom: 1rem; }
-        .story-desc { color: rgba(255,255,255,0.75); line-height: 1.8; }
-        .story-icon { width: 50px; height: 50px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
-        .story-icon i { color: var(--dark); font-size: 1.25rem; }
-
-        /* Amplop Digital */
-        .amplop-section { background: var(--dark-light); padding: 6rem 2rem; border-top: 1px solid rgba(201,164,92,0.2); border-bottom: 1px solid rgba(201,164,92,0.2); }
-        .amplop-card { max-width: 520px; margin: 0 auto; background: rgba(201,164,92,0.07); border: 1px solid rgba(201,164,92,0.35); border-radius: 16px; padding: 2.5rem 2rem; text-align: center; }
-        .amplop-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 8px 25px rgba(201,164,92,0.3); }
-        .amplop-icon i { font-size: 1.75rem; color: var(--dark); }
-        .amplop-bank { font-size: 1.5rem; font-family: var(--font-display); color: var(--gold); margin-bottom: 0.4rem; }
-        .amplop-rekening { font-size: 2rem; font-weight: 700; color: #fff; letter-spacing: 2px; margin-bottom: 0.4rem; font-family: var(--font-body); }
-        .amplop-atas-nama { font-size: 0.95rem; color: rgba(255,255,255,0.65); letter-spacing: 1px; margin-bottom: 1.75rem; }
-        .btn-copy { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 2.2rem; background: var(--gold); color: var(--dark); font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; }
-        .btn-copy:hover { background: var(--gold-dark); color: #fff; }
-        .amplop-note { margin-top: 1.25rem; font-size: 0.82rem; color: rgba(255,255,255,0.45); letter-spacing: 0.5px; }
-
-        /* Responsive */
-        @media (max-width: 992px) {
-            .nav-menu { display: none; }
-            .mobile-toggle { display: block; }
-            .hero-title { font-size: 3.5rem; }
-            .couple-profiles { grid-template-columns: 1fr; gap: 2.5rem; }
-            .events-grid { grid-template-columns: 1fr; }
-            .timeline::before { left: 0; }
-            .timeline-item, .timeline-item:nth-child(odd) { flex-direction: row; }
-            .timeline-content { width: 100%; margin-left: 2rem; text-align: left !important; border-left: 3px solid var(--gold) !important; border-right: none !important; }
-            .timeline-dot, .timeline-item:nth-child(odd) .timeline-dot, .timeline-item:nth-child(even) .timeline-dot { left: -11px; right: auto; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 576px) {
-            .hero-title { font-size: 2.75rem; }
-            .hero-ampersand { font-size: 2.5rem; }
-            .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; max-width: 360px; margin: 0 auto; }
-            .countdown-item { min-width: 0; padding: 0.75rem 0.25rem; }
-            .countdown-number { font-size: 1.6rem; }
-            .countdown-label { font-size: 0.65rem; }
-            .section { padding: 4rem 1.25rem; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .story-item, .story-item.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2rem; }
-            .story-photo, .story-no-photo { aspect-ratio: 16/9; }
-        }
+        /* Luxury 01 runtime helpers */
+        #amplop{display:none;}
+        .js-animate-pending{visibility:hidden;}
+        .js-animate-ready{visibility:visible;animation-duration:1.25s;animation-fill-mode:both;}
+        .animated-slow.js-animate-ready{animation-duration:2s;}
     </style>
 </head>
-<body>
-
-    @php
-        $guestName = isset($guestName) ? $guestName : request('to', request('guest', 'Tamu Undangan'));
-    @endphp
-
+<body class="elementor-default elementor-template-canvas elementor-kit-7079 elementor-page elementor-page-8033">
 @php
+    $guestName = isset($guestName) ? $guestName : request('to', request('guest', 'Tamu Undangan'));
     $musicUrl = $invitation->background_music_url;
     $musicType = $invitation->background_music_type;
 @endphp
+<div data-elementor-type="wp-post" data-elementor-id="8033" class="elementor elementor-8033" data-elementor-post-type="wdk"><section class="elementor-section elementor-top-section elementor-element elementor-element-5864cbb1 elementor-section-full_width elementor-section-height-min-height elementor-section-items-stretch elementor-section-stretched elementor-section-height-default" data-id="5864cbb1" data-element_type="section" data-settings="{&quot;stretch_section&quot;:&quot;section-stretched&quot;}"><div class="elementor-container elementor-column-gap-no"><div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-771bffec elementor-hidden-mobile" data-id="771bffec" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><section class="elementor-section elementor-inner-section elementor-element elementor-element-40242531 elementor-section-full_width elementor-section-height-min-height elementor-hidden-mobile wdk-sticky-section-positon--top elementor-section-height-default" data-id="40242531" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-41d7d183" data-id="41d7d183" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><section class="elementor-section elementor-inner-section elementor-element elementor-element-7e36bdd0 elementor-section-height-min-height elementor-section-boxed elementor-section-height-default" data-id="7e36bdd0" data-element_type="section"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-1293d5b3" data-id="1293d5b3" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-43278d71 elementor-widget elementor-widget-spacer" data-id="43278d71" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-9495f03 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="9495f03" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">Our Wedding Invitation</h2></div></div><div class="elementor-element elementor-element-7765173d animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="7765173d" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $invitation->couple_title }}</h2></div></div><div class="elementor-element elementor-element-61aeab25 elementor-widget elementor-widget-heading" data-id="61aeab25" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">{{ $invitation->opening_quote ?: "What counts in making a happy marriage is not so much how compatible you are, but how you deal with incompatibility. A great marriage is not when the perfect couple comes together. It is when an imperfect couple learns to enjoy their differences." }}</p></div></div><div class="elementor-element elementor-element-5b361cfe elementor-widget elementor-widget-heading" data-id="5b361cfe" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Kepada Yth. Bapak / Ibu /Saudara/i</p></div></div><div class="elementor-element elementor-element-3487df31 elementor-widget elementor-widget-heading" data-id="3487df31" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">{{ $guestName }}</p></div></div></div></div></div></section></div></div></div></section></div></div><div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-6e7a1fa9" data-id="6e7a1fa9" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><section class="elementor-section elementor-inner-section elementor-element elementor-element-56ff1190 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="56ff1190" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_slide_duration&quot;:500,&quot;background_slideshow_transition_duration&quot;:5000,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:8107,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754217.webp') }}&quot;},{&quot;id&quot;:8110,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754252.webp') }}&quot;}],&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;}"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-no"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-7134202a" data-id="7134202a" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-554f0791 elementor-widget elementor-widget-spacer" data-id="554f0791" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-cc60431 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="cc60431" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">The Wedding of</h2></div></div><div class="elementor-element elementor-element-56a494ef animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="56a494ef" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $invitation->couple_title }}</h2></div></div><div class="elementor-element elementor-element-36542de4 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="36542de4" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $invitation->wedding_date_formatted ?? "Tanggal Bahagia" }}</h2></div></div><div class="elementor-element elementor-element-73ade2b2 elementor-widget elementor-widget-spacer" data-id="73ade2b2" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><section class="elementor-section elementor-inner-section elementor-element elementor-element-46ddf429 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="46ddf429" data-element_type="section"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-2a9aa9d3" data-id="2a9aa9d3" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-5649c1be elementor-widget elementor-widget-spacer" data-id="5649c1be" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><section class="elementor-section elementor-inner-section elementor-element elementor-element-52123f42 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="52123f42" data-element_type="section"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-4fd28cb6" data-id="4fd28cb6" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-70b6de91 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="70b6de91" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_animation_delay&quot;:100}" data-widget_type="heading.default"><div class="elementor-widget-container"><h1 class="elementor-heading-title elementor-size-default">{{ strtoupper(mb_substr($invitation->bride_name, 0, 1)) }}</h1></div></div></div></div><div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-8b01f2d" data-id="8b01f2d" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-2406a802 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="2406a802" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_animation_delay&quot;:100}" data-widget_type="heading.default"><div class="elementor-widget-container"><h1 class="elementor-heading-title elementor-size-default">{{ strtoupper(mb_substr($invitation->groom_name, 0, 1)) }}</h1></div></div></div></div></div></section><div class="elementor-element elementor-element-2fb0dcb9 elementor-widget elementor-widget-spacer" data-id="2fb0dcb9" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div>@php
+    $carouselPhotos = $invitation->gallery_photo_urls;
+    if (count($carouselPhotos) === 0) { $carouselPhotos = collect(array (
+  0 => 'pexels-ba-tik-3754242-150x150.webp',
+  1 => 'pexels-ba-tik-3754163-150x150.webp',
+  2 => 'pexels-ba-tik-3754284-150x150.webp',
+  3 => 'pexels-ba-tik-3754281-150x150.webp',
+  4 => 'pexels-ba-tik-3754295-150x150.webp',
+  5 => 'pexels-ba-tik-3754179-150x150.webp',
+  6 => 'pexels-ba-tik-3754169-150x150.webp',
+  7 => 'pexels-ba-tik-3754270-150x150.webp',
+  8 => 'pexels-ba-tik-3754272-150x150.webp',
+  9 => 'pexels-ba-tik-3754283-150x150.webp',
+  10 => 'pexels-ba-tik-3754257-150x150.webp',
+  11 => 'pexels-ba-tik-3754241-150x150.webp',
+  12 => 'pexels-ba-tik-3754244-150x150.webp',
+  13 => 'pexels-ba-tik-3754224-150x150.webp',
+  14 => 'pexels-ba-tik-3754217-150x150.webp',
+  15 => 'pexels-ba-tik-3754193-150x150.webp',
+  16 => 'pexels-ba-tik-3754254-150x150.webp',
+  17 => 'pexels-ba-tik-3754252-150x150.webp',
+))->map(fn($f) => asset('assets/themes/elegant-gold/img/'.$f))->all(); }
+    $carouselPhotos = array_slice($carouselPhotos, 0, 18);
+@endphp
 
-    <!-- Guest Personal Banner -->
-    <div class="guest-banner">
-        Kpd Yth. Bapak/Ibu/Saudara/i: <strong>{{ $guestName }}</strong>
+<div class="elementor-element elementor-element-6b699526 elementor-widget elementor-widget-image-carousel" data-id="6b699526" data-element_type="widget" data-settings="{&quot;slides_to_show_mobile&quot;:&quot;3&quot;,&quot;slides_to_scroll_mobile&quot;:&quot;3&quot;,&quot;navigation&quot;:&quot;none&quot;,&quot;autoplay_speed&quot;:500,&quot;speed&quot;:5000,&quot;image_spacing_custom_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:7,&quot;sizes&quot;:[]},&quot;autoplay&quot;:&quot;yes&quot;,&quot;pause_on_hover&quot;:&quot;yes&quot;,&quot;pause_on_interaction&quot;:&quot;yes&quot;,&quot;infinite&quot;:&quot;yes&quot;,&quot;image_spacing_custom&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:20,&quot;sizes&quot;:[]},&quot;image_spacing_custom_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="image-carousel.default"><div class="elementor-widget-container"><div class="elementor-image-carousel-wrapper swiper" role="region" aria-roledescription="carousel" aria-label="Image Carousel" dir="rtl"><div class="elementor-image-carousel swiper-wrapper" aria-live="off">
+@foreach($carouselPhotos as $ci => $photoUrl)
+<div class="swiper-slide" role="group" aria-roledescription="slide" aria-label="{{ $ci + 1 }} of {{ count($carouselPhotos) }}"><figure class="swiper-slide-inner"><img decoding="async" class="swiper-slide-image" src="{{ $photoUrl }}" alt="Galeri {{ $ci + 1 }}" width="150" height="150" /></figure></div>
+@endforeach
+</div></div></div></div></div></div></div></section></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-331f5cf4 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="331f5cf4" data-element_type="section"><div class="elementor-container elementor-column-gap-no"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-5bee2c97" data-id="5bee2c97" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-background-overlay"></div><div class="elementor-element elementor-element-b535d3f elementor-widget elementor-widget-heading" data-id="b535d3f" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Bride &amp; Groom</span></div></div><div class="elementor-element elementor-element-7e398c73 elementor-widget elementor-widget-heading" data-id="7e398c73" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/I untuk menghadiri acara pernikahan kami :</p></div></div><section class="elementor-section elementor-inner-section elementor-element elementor-element-605ac820 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="605ac820" data-element_type="section"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-5ddae4cc" data-id="5ddae4cc" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-3ff98c78 elementor-widget elementor-widget-spacer" data-id="3ff98c78" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-717b8409 animated-slow elementor-invisible elementor-widget elementor-widget-image" data-id="717b8409" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="image.default"><div class="elementor-widget-container">
+<img decoding="async" src="{{ $invitation->bride_photo_url }}" alt="{{ $invitation->bride_name }}" class="attachment-full size-full" width="640" height="960"></div></div><div class="elementor-element elementor-element-5eb723af animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="5eb723af" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">{{ $invitation->bride_name }}</span></div></div><div class="elementor-element elementor-element-19d197cc animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="19d197cc" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">{{ $invitation->bride_name }}</span></div></div><div class="elementor-element elementor-element-37698bb5 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="37698bb5" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Putri dari <br>Bapak {{ $invitation->bride_father ?? "-" }} <br>dan Ibu {{ $invitation->bride_mother ?? "-" }}</span></div></div><div class="elementor-element elementor-element-233111fe elementor-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="233111fe" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper">
+<a class="elementor-button elementor-button-link elementor-size-xs" href="{{ $invitation->bride_instagram ? 'https://www.instagram.com/'.ltrim($invitation->bride_instagram, '@') : '#' }}" target="_blank" rel="noopener noreferrer nofollow">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-icon">
+<i aria-hidden="true" class="fab fa-instagram"></i>			</span>
+<span class="elementor-button-text">{{ $invitation->bride_instagram ? "@".ltrim($invitation->bride_instagram, "@") : "@Instagram" }}</span>
+</span>
+</a></div></div></div><div class="elementor-element elementor-element-50060a65 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="50060a65" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">&amp;</span></div></div><div class="elementor-element elementor-element-19113060 animated-slow elementor-invisible elementor-widget elementor-widget-image" data-id="19113060" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="image.default"><div class="elementor-widget-container">
+<img decoding="async" src="{{ $invitation->groom_photo_url }}" alt="{{ $invitation->groom_name }}" class="attachment-full size-full" width="640" height="960"></div></div><div class="elementor-element elementor-element-47f87b7 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="47f87b7" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">{{ $invitation->groom_name }}</span></div></div><div class="elementor-element elementor-element-1077356b animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="1077356b" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">{{ $invitation->groom_name }}</span></div></div><div class="elementor-element elementor-element-988bdd1 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="988bdd1" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Putra dari <br>Bapak {{ $invitation->groom_father ?? "-" }} <br>dan Ibu {{ $invitation->groom_mother ?? "-" }}</span></div></div><div class="elementor-element elementor-element-7ccb4375 elementor-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="7ccb4375" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper">
+<a class="elementor-button elementor-button-link elementor-size-xs" href="{{ $invitation->groom_instagram ? 'https://www.instagram.com/'.ltrim($invitation->groom_instagram, '@') : '#' }}" target="_blank" rel="noopener noreferrer nofollow">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-icon">
+<i aria-hidden="true" class="fab fa-instagram"></i>			</span>
+<span class="elementor-button-text">{{ $invitation->groom_instagram ? "@".ltrim($invitation->groom_instagram, "@") : "@Instagram" }}</span>
+</span>
+</a></div></div></div><div class="elementor-element elementor-element-4d53b6c0 elementor-widget elementor-widget-spacer" data-id="4d53b6c0" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div></div></div></div></section></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-1609b0f elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="1609b0f" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-no"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-418356af" data-id="418356af" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-background-overlay"></div><div class="elementor-element elementor-element-13c9c594 elementor-widget elementor-widget-spacer" data-id="13c9c594" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-4666c863 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="4666c863" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Count The Date</span></div></div><div class="elementor-element elementor-element-42dc0cb elementor-widget elementor-widget-wdk-countdown" data-id="42dc0cb" data-element_type="widget" data-widget_type="wdk-countdown.default"><div class="elementor-widget-container"><div class="wdk-elements-countdown-wrapper"><div class="wdk-elements-countdown-container wdk-elements-countdown-label-block "><ul id="wdk-elements-countdown-42dc0cb" class="wdk-elements-countdown-items" data-date="{{ $invitation->wedding_date ? $invitation->wedding_date->format('M d Y') . ' ' . ($invitation->wedding_time ?: '09:00') . ':00' : '' }}"><li class="wdk-elements-countdown-item"><div class="wdk-elements-countdown-days"><span data-days class="wdk-elements-countdown-digits">00</span><span class="wdk-elements-countdown-label">Hari</span></div></li><li class="wdk-elements-countdown-item"><div class="wdk-elements-countdown-hours"><span data-hours class="wdk-elements-countdown-digits">00</span><span class="wdk-elements-countdown-label">Jam</span></div></li><li class="wdk-elements-countdown-item"><div class="wdk-elements-countdown-minutes"><span data-minutes class="wdk-elements-countdown-digits">00</span><span class="wdk-elements-countdown-label">Menit</span></div></li><li class="wdk-elements-countdown-item"><div class="wdk-elements-countdown-seconds"><span data-seconds class="wdk-elements-countdown-digits">00</span><span class="wdk-elements-countdown-label">Detik</span></div></li></ul><div class="clearfix"></div></div></div></div></div><div class="elementor-element elementor-element-fd73489 elementor-align-center elementor-invisible elementor-widget elementor-widget-wdk-calendar" data-id="fd73489" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="wdk-calendar.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper">
+<a href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text={{ rawurlencode($invitation->couple_title . " - Wedding") }}&amp;dates={{ $invitation->wedding_date ? ($invitation->wedding_date->copy()->setTimeFromTimeString($invitation->wedding_time ?? "09:00")->utc()->format("Ymd\THis\Z") . "%2F" . $invitation->wedding_date->copy()->setTimeFromTimeString($invitation->wedding_time ?? "09:00")->addHours(2)->utc()->format("Ymd\THis\Z")) : "" }}&amp;details={{ rawurlencode("Undangan Pernikahan " . $invitation->couple_title) }}&amp;location={{ rawurlencode(trim(($invitation->venue_name ?? "") . " " . ($invitation->venue_address ?? ""))) }}" class="elementor-button-link elementor-button elementor-size-xs" target="_blank" rel="nofollow" role="button">
+<span class="elementor-button-content-wrapper wdk-flexbox">
+<span class="elementor-button-text">Simpan di Kalender</span>
+</span>
+</a></div></div></div><div class="elementor-element elementor-element-5c3e44dc animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="5c3e44dc" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInDown&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">" Dan di antara tanda-tanda kekuasaan-Nya diciptakan-Nya untukmu pasangan hidup dari jenismu sendiri supaya kamu dapat ketenangan hati dan dijadikannya kasih sayang di antara kamu. Sesungguhnya yang demikian menjadi tanda-tanda kebesaran-Nya bagi orang-orang yang berpikir.</p></div></div><div class="elementor-element elementor-element-420e1ad7 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="420e1ad7" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">( QS.Ar - Rum 21 )</p></div></div><div class="elementor-element elementor-element-52ea991f elementor-widget elementor-widget-spacer" data-id="52ea991f" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-6c2e7fe3 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="6c2e7fe3" data-element_type="section"><div class="elementor-container elementor-column-gap-no"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-49629b6b" data-id="49629b6b" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-background-overlay"></div><section class="elementor-section elementor-inner-section elementor-element elementor-element-4c514335 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="4c514335" data-element_type="section"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-569dc287" data-id="569dc287" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-background-overlay"></div><div class="elementor-element elementor-element-426985f elementor-widget elementor-widget-spacer" data-id="426985f" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-3cde407b elementor-widget elementor-widget-spacer" data-id="3cde407b" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-e1a7cf7 elementor-widget elementor-widget-heading" data-id="e1a7cf7" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Akad Nikah</span></div></div><div class="elementor-element elementor-element-2985530b animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="2985530b" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $invitation->akad_date?->translatedFormat("l, d F Y") ?? $invitation->wedding_date_formatted ?? "-" }}</h2></div></div><div class="elementor-element elementor-element-29175bc7 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="29175bc7" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">Pukul : {{ $invitation->akad_time ?? "09:00" }} WIB</h2></div></div><div class="elementor-element elementor-element-545289ed animated-slow elementor-view-default elementor-invisible elementor-widget elementor-widget-icon" data-id="545289ed" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="icon.default"><div class="elementor-widget-container"><div class="elementor-icon-wrapper"><div class="elementor-icon">
+<i aria-hidden="true" class="fas fa-map-marked-alt"></i></div></div></div></div><div class="elementor-element elementor-element-38191680 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="38191680" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Lokasi Acara :<br> {{ $invitation->venue_name ?? "-" }} <br> {{ $invitation->venue_address ?? "-" }}</p></div></div><div class="elementor-element elementor-element-4060acbe elementor-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="4060acbe" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper">
+<a class="elementor-button elementor-button-link elementor-size-xs" href="{{ $invitation->venue_map_link ?? '#' }}" target="_blank" rel="noopener">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-icon">
+<i aria-hidden="true" class="fas fa-map-marker-alt"></i>			</span>
+<span class="elementor-button-text">Lihat Lokasi</span>
+</span>
+</a></div></div></div><div class="elementor-element elementor-element-2ef56e6c elementor-widget elementor-widget-spacer" data-id="2ef56e6c" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-1c9fc1e3 elementor-widget elementor-widget-heading" data-id="1c9fc1e3" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Resepsi</span></div></div><div class="elementor-element elementor-element-486380bb animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="486380bb" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $invitation->wedding_date_formatted ?? "-" }}</h2></div></div><div class="elementor-element elementor-element-85ea0d5 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="85ea0d5" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">Pukul : {{ $invitation->wedding_time ?? "11:00" }} WIB</h2></div></div><div class="elementor-element elementor-element-246dec13 animated-slow elementor-view-default elementor-invisible elementor-widget elementor-widget-icon" data-id="246dec13" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="icon.default"><div class="elementor-widget-container"><div class="elementor-icon-wrapper"><div class="elementor-icon">
+<i aria-hidden="true" class="fas fa-map-marked-alt"></i></div></div></div></div><div class="elementor-element elementor-element-37b28fd0 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="37b28fd0" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Lokasi Acara :<br> {{ $invitation->reception_venue ?? $invitation->venue_name ?? "-" }} <br> {{ $invitation->reception_address ?? $invitation->venue_address ?? "-" }}</p></div></div><div class="elementor-element elementor-element-d537e2 elementor-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="d537e2" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper">
+<a class="elementor-button elementor-button-link elementor-size-xs" href="{{ $invitation->venue_map_link ?? '#' }}" target="_blank" rel="noopener">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-icon">
+<i aria-hidden="true" class="fas fa-map-marker-alt"></i>			</span>
+<span class="elementor-button-text">Lihat Lokasi</span>
+</span>
+</a></div></div></div><div class="elementor-element elementor-element-29ee0e7c elementor-widget elementor-widget-spacer" data-id="29ee0e7c" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-7d997823 animated-slow elementor-section-full_width elementor-section-height-default elementor-section-height-default elementor-invisible" data-id="7d997823" data-element_type="section" data-settings="{&quot;animation&quot;:&quot;fadeInDown&quot;,&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:8100,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754169.webp') }}&quot;},{&quot;id&quot;:8099,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754179.webp') }}&quot;}],&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_duration&quot;:5000,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;,&quot;background_slideshow_transition_duration&quot;:500}"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-676cefd4" data-id="676cefd4" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-background-overlay"></div><div class="elementor-element elementor-element-7993eba elementor-widget elementor-widget-spacer" data-id="7993eba" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-197d9e05 elementor-widget elementor-widget-heading" data-id="197d9e05" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Live Streaming</p></div></div><div class="elementor-element elementor-element-7c6fe3c2 elementor-widget elementor-widget-heading" data-id="7c6fe3c2" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Kami mengajak anda yang tidak hadir langsung untuk bergabung pada momen spesial kami melalui siaran langsung secara live virtual di platform berikut</span></div></div><div class="elementor-element elementor-element-445a9891 elementor-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="445a9891" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper">
+<a class="elementor-button elementor-size-xs" role="button">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-text">@instagram</span>
+</span>
+</a></div></div></div></div></div></div></section></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-7a3d19d5 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7a3d19d5" data-element_type="section"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-60a82740" data-id="60a82740" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-1ac62901 elementor-widget elementor-widget-spacer" data-id="1ac62901" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-7ad3af67 elementor-widget elementor-widget-image" data-id="7ad3af67" data-element_type="widget" data-widget_type="image.default"><div class="elementor-widget-container">
+<img decoding="async" alt="" class="attachment-full size-full wp-image-8096" height="960" data-sizes="(max-width: 640px) 100vw, 640px" src="{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754284.webp') }}" srcset="{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754284.webp') }} 640w, {{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754284-200x300.webp') }} 200w" width="640"></div></div><div class="elementor-element elementor-element-1882dd57 elementor-widget elementor-widget-image" data-id="1882dd57" data-element_type="widget" data-widget_type="image.default"><div class="elementor-widget-container">
+<img loading="lazy" decoding="async" alt="" class="attachment-full size-full wp-image-8100" height="960" data-sizes="(max-width: 640px) 100vw, 640px" src="{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754169.webp') }}" srcset="{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754169.webp') }} 640w, {{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754169-200x300.webp') }} 200w" width="640"></div></div><div class="elementor-element elementor-element-ed63494 elementor-widget elementor-widget-heading" data-id="ed63494" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">Love Story</h2></div></div><div class="elementor-element elementor-element-7745a9e7 elementor-widget elementor-widget-spacer" data-id="7745a9e7" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div>@php
+    $milestones = $invitation->love_story_milestones ?: [];
+    if (empty($milestones)) { $milestones = [
+        ['date' => 'Juli 2019', 'description' => '"tidak ada pasangan yang benar benar cocok, yang ada ialah pasangan yang hatinya begitu luas untuk menerima ketidak cocokan."'],
+        ['date' => 'November 2022', 'description' => '"lemah dalam berkata , kabur dalam pandangan namun tetap utuh dalam sanubari."'],
+        ['date' => 'Oktober 2023', 'description' => '"tiada hubungan terindah seorang laki laki dan wanita kecuali hubungan dalam pernikahan."'],
+        ['date' => 'Desember 2023', 'description' => '"tiada hubungan terindah seorang laki laki dan wanita kecuali hubungan dalam pernikahan."'],
+    ]; }
+@endphp
+@foreach($milestones as $i => $m)
+<section class="elementor-section elementor-inner-section elementor-element elementor-element-19a0032e elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="19a0032e-{{ $i }}" data-element_type="section"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-42d75c06-{{ $i }}" data-id="42d75c06-{{ $i }}" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-54278b50-{{ $i }} elementor-invisible elementor-widget elementor-widget-heading" data-id="54278b50-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInLeft&quot;,&quot;_animation_delay&quot;:500}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $m["date"] ?? "" }}</h2></div></div><div class="elementor-element elementor-element-72cfad28-{{ $i }} elementor-invisible elementor-widget elementor-widget-heading" data-id="72cfad28-{{ $i }}" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">@if(!empty($m["title"]))<strong style="display:block">{{ $m["title"] }}</strong>@endif{{ $m["description"] ?? "" }}</h2></div></div></div></div></div></section>
+@endforeach
+</div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-737e869 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="737e869" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-container elementor-column-gap-no"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-55742db" data-id="55742db" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-background-overlay"></div><div class="elementor-element elementor-element-135de185 elementor-widget elementor-widget-spacer" data-id="135de185" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-74415772 elementor-widget elementor-widget-heading" data-id="74415772" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Wedding  Gallery</p></div></div><div class="elementor-element elementor-element-7c59570b elementor-widget elementor-widget-spacer" data-id="7c59570b" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-25aa1222 elementor-widget elementor-widget-video" data-id="25aa1222" data-element_type="widget" data-settings="{&quot;youtube_url&quot;:&quot;https:\/\/www.youtube.com\/watch?v=XHOmBV4js_E&quot;,&quot;video_type&quot;:&quot;youtube&quot;,&quot;controls&quot;:&quot;yes&quot;}" data-widget_type="video.default"><div class="elementor-widget-container"><div class="elementor-wrapper elementor-open-inline"><iframe class="elementor-video" src="https://www.youtube.com/embed/XHOmBV4js_E?controls=1" title="Video Wedding" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></div>@php
+    $galleryPhotos = array_slice($invitation->gallery_photo_urls, 0, 6);
+    if (count($galleryPhotos) === 0) { $galleryPhotos = collect(array (
+  0 => 'pexels-ba-tik-3754224.webp',
+  1 => 'pexels-ba-tik-3754244.webp',
+  2 => 'pexels-ba-tik-3754252.webp',
+  3 => 'pexels-ba-tik-3754297.webp',
+  4 => 'pexels-ba-tik-3754284.webp',
+  5 => 'pexels-ba-tik-3754169.webp',
+))->map(fn($f) => asset('assets/themes/elegant-gold/img/'.$f))->all(); }
+@endphp
+
+<div class="elementor-element elementor-element-3d56b38 gallery-spacing-custom elementor-widget elementor-widget-image-gallery" data-id="3d56b38" data-element_type="widget" data-widget_type="image-gallery.default"><div class="elementor-widget-container"><div class="elementor-image-gallery"><div id='gallery-1' class='gallery galleryid-8033 gallery-columns-2 gallery-size-medium_large'>
+@foreach($galleryPhotos as $gi => $photoUrl)
+<figure class='gallery-item'><div class='gallery-icon portrait'>
+<img loading="lazy" decoding="async" width="640" height="960" src="{{ $photoUrl }}" class="attachment-medium_large size-medium_large" alt="Galeri {{ $gi + 1 }}" /></div></figure>
+@endforeach
+</div></div></div></div></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-18e2fc3 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="18e2fc3" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-67e64847 frosted2" data-id="67e64847" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-background-overlay"></div><div class="elementor-element elementor-element-181cf3cf elementor-widget elementor-widget-spacer" data-id="181cf3cf" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-104a656d elementor-widget elementor-widget-heading" data-id="104a656d" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Wedding Gift</p></div></div><div class="elementor-element elementor-element-372d6bfc elementor-widget elementor-widget-spacer" data-id="372d6bfc" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-62f79155 elementor-invisible elementor-widget elementor-widget-heading" data-id="62f79155" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container">
+<span class="elementor-heading-title elementor-size-default">Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi gift</span></div></div><section class="elementor-section elementor-inner-section elementor-element elementor-element-5a445d58 animated-slow elementor-section-boxed elementor-section-height-default elementor-section-height-default elementor-invisible" data-id="5a445d58" data-element_type="section" data-settings="{&quot;animation&quot;:&quot;zoomIn&quot;,&quot;animation_mobile&quot;:&quot;fadeInUp&quot;}"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-61ebc047" data-id="61ebc047" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-15951970 elementor-align-center elementor-invisible elementor-widget elementor-widget-button" data-id="15951970" data-element_type="widget" id="btnAmplop" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="button.default"><div class="elementor-widget-container"><div class="elementor-button-wrapper">
+<a class="elementor-button elementor-button-link elementor-size-xs" href="#amplop">
+<span class="elementor-button-content-wrapper">
+<span class="elementor-button-icon">
+<i aria-hidden="true" class="fas fa-gift"></i>			</span>
+<span class="elementor-button-text">Kirim Gift</span>
+</span>
+</a></div></div></div><div class="elementor-element elementor-element-e052579 elementor-widget elementor-widget-spacer" data-id="e052579" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-f0f7889 animated-slow elementor-section-boxed elementor-section-height-default elementor-section-height-default elementor-invisible" data-id="f0f7889" data-element_type="section" id="amplop" data-settings="{&quot;animation&quot;:&quot;zoomIn&quot;,&quot;animation_mobile&quot;:&quot;zoomIn&quot;,&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-f4ae800" data-id="f4ae800" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-widget-wrap elementor-element-populated">
+@php
+    $bankLogo = function ($name) {
+        $n = strtoupper((string) $name);
+        if (str_contains($n, 'BCA')) return asset('assets/themes/elegant-gold/img/BANK-BCA.webp');
+        if (str_contains($n, 'BNI')) return asset('assets/themes/elegant-gold/img/BANK-BNI.webp');
+        return null;
+    };
+    $bankCards = [];
+    if ($invitation->bank_name && $invitation->bank_account_number) {
+        $bankCards[] = ['name' => $invitation->bank_name, 'number' => $invitation->bank_account_number, 'holder' => $invitation->bank_account_name];
+    }
+    if ($invitation->bank_name_2 && $invitation->bank_account_number_2) {
+        $bankCards[] = ['name' => $invitation->bank_name_2, 'number' => $invitation->bank_account_number_2, 'holder' => $invitation->bank_account_name_2];
+    }
+@endphp
+@forelse($bankCards as $bank)
+<div class="elementor-element elementor-align-center elementor-mobile-align-center animated-slow elementor-invisible elementor-widget elementor-widget-wdk-copy" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="wdk-copy.default">
+    <div class="elementor-widget-container">
+        <div class="elementor-image img">
+            @if($bankLogo($bank['name']))
+                <img decoding="async" src="{{ $bankLogo($bank['name']) }}" title="BANK {{ strtoupper($bank['name']) }}" alt="BANK {{ strtoupper($bank['name']) }}" loading="lazy">
+            @endif
+        </div>
+        <div class="head-title">{{ $bank['name'] }}</div>
+        <div class="head-title" style="font-size:.85rem;opacity:.8">{{ $bank['holder'] }}</div>
+        <div class="elementor-button-wrapper">
+            <div class="copy-content spancontent">{{ $bank['number'] }}</div>
+            <a style="cursor:pointer;" onclick="copyText(this)" data-message="berhasil disalin" class="elementor-button" role="button">
+                <div class="elementor-button-content-wrapper">
+                    <span class="elementor-button-icon elementor-align-icon-left"><i aria-hidden="true" class="far fa-copy"></i></span>
+                    <span class="elementor-button-text">Salin No Rekening</span>
+                </div>
+            </a>
+        </div>
     </div>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">{{ substr($invitation->bride_name, 0, 1) }} & {{ substr($invitation->groom_name, 0, 1) }}</a>
-            <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#couple">Mempelai</a></li>
-                <li><a href="#events">Acara</a></li>
-                <li><a href="#story">Cerita</a></li>
-                <li><a href="#gallery">Galeri</a></li>
-                @if($invitation->bank_name)<li><a href="#amplop">Amplop</a></li>@endif
-                <li><a href="#rsvp">RSVP</a></li>
-            </ul>
-            <button class="mobile-toggle" onclick="toggleMenu()">
-                <i class="fas fa-bars"></i>
-            </button>
+</div>
+@empty
+<p style="color:#fff;text-align:center">Informasi rekening belum tersedia.</p>
+@endforelse
+@if($bankCards)
+<div class="elementor-element elementor-invisible elementor-widget elementor-widget-heading" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default">
+    <div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Konfirmasi Pengiriman</p></div>
+</div>
+@php
+    $ownerPhone = optional($invitation->user)->phone;
+    $waNumber = $ownerPhone ? preg_replace('/[^0-9]/', '', $ownerPhone) : '';
+    if (str_starts_with($waNumber, '0')) { $waNumber = '62'.substr($waNumber, 1); }
+@endphp
+@if($waNumber)
+<div class="elementor-element elementor-align-center elementor-mobile-align-center animated-slow elementor-invisible elementor-widget elementor-widget-wdk-whatsapp" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_mobile&quot;:&quot;zoomIn&quot;}" data-widget_type="wdk-whatsapp.default">
+    <div class="elementor-widget-container">
+        <div class="elementor-button-wrapper">
+            <a href="https://api.whatsapp.com/send?phone={{ $waNumber }}&amp;text={{ rawurlencode('Saya mau konfirmasi pengiriman amplop digital, dengan transfer sejumlah ...') }}" class="elementor-button-link elementor-button elementor-size-sm" target="_blank" rel="noopener noreferrer nofollow">
+                <span class="elementor-button-content-wrapper elementor-button-content-wrapper">
+                    <span class="elementor-button-icon elementor-button-icon elementor-align-icon-left"><i aria-hidden="true" class="fab fa-whatsapp"></i></span>
+                    <span class="elementor-button-text">Klik Whatsapp</span>
+                </span>
+            </a>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <p class="hero-subtitle animate__animated animate__fadeInDown">We Are Getting Married</p>
-            <h1 class="hero-title animate__animated animate__fadeIn animate__delay-1s">
-                {{ $invitation->bride_name }}
-                <span class="hero-ampersand">&</span>
-                {{ $invitation->groom_name }}
-            </h1>
-            <p class="hero-date animate__animated animate__fadeIn animate__delay-2s">
-                {{ $invitation->wedding_date_formatted ?? 'Tanggal Bahagia' }} â€¢ {{ $invitation->venue_name ?? 'Lokasi Acara' }}
-            </p>
-            <a href="#rsvp" class="hero-btn animate__animated animate__fadeInUp animate__delay-3s"><i class="fas fa-envelope-open-text"></i> Save The Date</a>
-        </div>
-        <a href="#couple" class="scroll-down">
-            <i class="fas fa-chevron-down"></i>
-        </a>
-    </section>
-
-    <!-- Couple Section -->
-    <section class="couple-section" id="couple">
-        <div class="container">
-            <p class="couple-date">{{ $invitation->wedding_date_formatted ?? 'Hari Bahagia Kami' }}</p>
-            <h2 class="couple-tagline">We Invite You to Celebrate Our Wedding</h2>
-            
-            <!-- Countdown Timer -->
-            <div class="countdown" id="countdown">
-                <div class="countdown-item">
-                    <span class="countdown-number" id="days">00</span>
-                    <span class="countdown-label">Hari</span>
+    </div>
+</div>
+@endif
+@endif
+<div class="elementor-element elementor-element-10bfdd6 elementor-widget elementor-widget-spacer" data-id="10bfdd6" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-7d415f9 elementor-widget elementor-widget-html" data-id="7d415f9" data-element_type="widget" data-widget_type="html.default"><div class="elementor-widget-container"></div></div></div></div></div></section></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-7e0bdba8 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7e0bdba8" data-element_type="section"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-69e4b602" data-id="69e4b602" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-324176ff elementor-widget elementor-widget-spacer" data-id="324176ff" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-598a841f elementor-widget elementor-widget-heading" data-id="598a841f" data-element_type="widget" data-widget_type="heading.default"><div class="elementor-widget-container"><p class="elementor-heading-title elementor-size-default">Doa &amp; Ucapan</p></div></div><div class="elementor-element elementor-element-2ed027c elementor-widget elementor-widget-wdk-wishes" data-id="2ed027c" data-element_type="widget" data-settings="{&quot;attendence&quot;:&quot;yes&quot;}" data-widget_type="wdk-wishes.default">
+  <div class="elementor-widget-container">
+    @php
+      $attendCount = $invitation->guests->where('rsvp_status', 'attending')->count();
+      $notAttendCount = $invitation->guests->where('rsvp_status', 'not_attending')->count();
+      $maybeCount = $invitation->guests->where('rsvp_status', 'maybe')->count();
+    @endphp
+    <div class='wdk-wrapper wdk-facebook wdk-border' style='overflow: hidden;'>
+      <div class='wdk-wrap-link'><div class='header-lf'><a class='wdk-link wdk-icon-link wdk-icon-link-true' href='#wdk-box' title='{{ $invitation->wishes->count() }} Wishes'><span>{{ $invitation->wishes->count() }}</span> Wishes</a></div></div>
+      <div class='wdk-wrap-comments' style='display:block;'>
+        <div class='wdk-clearfix wdk-wrap-form'>
+          <div class='wdk-container-form wdk-no-login'>
+            <div class='respond wdk-clearfix'>
+              <div class="wdk-comment-attendence">
+                <div class="wdk_comment_count_card_wrap">
+                  <div class="wdk_comment_count_card_row">
+                    <div class="wdk_comment_count_card wdk_card-hadir"><span>{{ $attendCount }}</span><span>Hadir</span></div>
+                    <div class="wdk_comment_count_card wdk_card-tidak_hadir"><span>{{ $notAttendCount }}</span><span>Tidak hadir</span></div>
+                    <div class="wdk_comment_count_card wdk_card-masih_ragu"><span>{{ $maybeCount }}</span><span>Masih Ragu</span></div>
+                  </div>
                 </div>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="hours">00</span>
-                    <span class="countdown-label">Jam</span>
-                </div>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="minutes">00</span>
-                    <span class="countdown-label">Menit</span>
-                </div>
-                <div class="countdown-item">
-                    <span class="countdown-number" id="seconds">00</span>
-                    <span class="countdown-label">Detik</span>
-                </div>
-            </div>
-            
-            <div class="couple-profiles">
-                <!-- Mempelai Wanita -->
-                <div class="couple-profile">
-                    <img src="{{ $invitation->bride_photo_url }}" alt="{{ $invitation->bride_name }}" class="couple-img">
-                    <h3 class="couple-name">{{ $invitation->bride_name }}</h3>
-                    <p class="couple-bio">
-                        Putri tercinta dari:<br>
-                        <strong>Bapak {{ $invitation->bride_father ?? '-' }}</strong> & <strong>Ibu {{ $invitation->bride_mother ?? '-' }}</strong>
-                    </p>
-                </div>
-
-                <!-- Mempelai Pria -->
-                <div class="couple-profile">
-                    <img src="{{ $invitation->groom_photo_url }}" alt="{{ $invitation->groom_name }}" class="couple-img">
-                    <h3 class="couple-name">{{ $invitation->groom_name }}</h3>
-                    <p class="couple-bio">
-                        Putra tercinta dari:<br>
-                        <strong>Bapak {{ $invitation->groom_father ?? '-' }}</strong> & <strong>Ibu {{ $invitation->groom_mother ?? '-' }}</strong>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Events Section -->
-    <section class="section section-light" id="events">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Save The Date</p>
-                <h2 class="section-title">Waktu & Lokasi Acara</h2>
-                <p class="section-desc">Kami mengundang Anda untuk hadir dan memberikan doa restu pada hari bahagia kami.</p>
-            </div>
-            
-            <div class="events-grid">
-                <!-- Akad Nikah -->
-                <div class="event-card">
-                    <div class="event-icon">
-                        <i class="fas fa-ring"></i>
-                    </div>
-                    <h3 class="event-title">Akad Nikah</h3>
-                    <p class="event-date">
-                        {{ $invitation->akad_date?->format('d F Y') ?? $invitation->wedding_date_formatted ?? '-' }} â€¢ {{ $invitation->akad_time ?? '09:00' }} WIB
-                    </p>
-                    <p class="event-location">
-                        <i class="fas fa-map-marker-alt" style="color:var(--gold)"></i>
-                        <strong>{{ $invitation->venue_name ?? 'Tempat Akad' }}</strong><br>
-                        {{ $invitation->venue_address ?? '-' }}
-                    </p>
-                </div>
-
-                <!-- Resepsi -->
-                <div class="event-card">
-                    <div class="event-icon">
-                        <i class="fas fa-glass-cheers"></i>
-                    </div>
-                    <h3 class="event-title">Resepsi Pernikahan</h3>
-                    <p class="event-date">
-                        {{ $invitation->wedding_date_formatted ?? '-' }} â€¢ {{ $invitation->wedding_time ?? '11:00' }} WIB
-                    </p>
-                    <p class="event-location">
-                        <i class="fas fa-map-marker-alt" style="color:var(--gold)"></i>
-                        <strong>{{ $invitation->reception_venue ?? $invitation->venue_name ?? 'Tempat Resepsi' }}</strong><br>
-                        {{ $invitation->reception_address ?? $invitation->venue_address ?? '-' }}
-                    </p>
-                </div>
-            </div>
-
-            @if($invitation->venue_map_link)
-                <div style="text-align:center; margin-top:3rem">
-                    <a href="{{ $invitation->venue_map_link }}" target="_blank" class="hero-btn" style="background:var(--gold); color:var(--dark); text-decoration:none">
-                        <i class="fas fa-map-marked-alt"></i> Buka Petunjuk Lokasi (Google Maps)
-                    </a>
-                </div>
-            @endif
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section class="section section-light" id="gallery">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Our Moments</p>
-                <h2 class="section-title">Galeri Foto Pernikahan</h2>
-                <p class="section-desc">Momen-momen indah yang telah kami lalui bersama.</p>
-            </div>
-            
-            <div class="gallery-grid">
-                @foreach($invitation->gallery_photo_urls as $idx => $photoUrl)
-                    <div class="gallery-item">
-                        <img src="{{ $photoUrl }}" alt="Galeri Foto {{ $idx + 1 }}">
-                        <div class="gallery-overlay">
-                            <i class="fas fa-heart"></i>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <!-- Story Section -->
-    @if($invitation->love_story_milestones && count($invitation->love_story_milestones) > 0)
-    <section class="story-section" id="story">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Our Love Story</p>
-                <h2 class="section-title" style="color:#fff">Kisah Cinta Kami</h2>
-                <p class="section-desc">Perjalanan cinta kami dari awal bertemu hingga memutuskan menikah.</p>
-            </div>
-            @foreach($invitation->love_story_milestones as $index => $milestone)
-            @php $isReverse = $index % 2 !== 0; @endphp
-            <div class="story-item {{ $isReverse ? 'reverse' : '' }}">
-                <!-- Foto -->
-                <div>
-                    @if(!empty($milestone['photo']))
-                        <div class="story-photo">
-                            <img src="{{ str_starts_with($milestone['photo'], 'http') ? $milestone['photo'] : asset('storage/' . $milestone['photo']) }}" alt="{{ $milestone['title'] ?? 'Momen Cinta' }}">
-                        </div>
-                    @else
-                        <div class="story-no-photo">
-                            <i class="fas fa-heart" style="font-size:3rem;color:var(--gold);opacity:0.4"></i>
-                        </div>
-                    @endif
-                </div>
-                <!-- Konten -->
-                <div class="story-content">
-                    <div class="story-icon"><i class="fas fa-heart"></i></div>
-                    @if(!empty($milestone['date']))<p class="story-year">{{ $milestone['date'] }}</p>@endif
-                    <h3 class="story-title">{{ $milestone['title'] ?? 'Momen Spesial' }}</h3>
-                    @if(!empty($milestone['description']))<p class="story-desc">{{ $milestone['description'] }}</p>@endif
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </section>
-    @elseif($invitation->love_story)
-    <section class="story-section" id="story">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle">Our Love Story</p>
-                <h2 class="section-title" style="color:#fff">Kisah Cinta Kami</h2>
-            </div>
-            <div style="max-width:700px;margin:0 auto;text-align:center;color:rgba(255,255,255,0.8);line-height:1.9;font-size:1.05rem">
-                {!! nl2br(e($invitation->love_story)) !!}
-            </div>
-        </div>
-    </section>
-    @endif
-
-    <!-- Amplop Digital Section -->
-    @if($invitation->bank_name)
-    <section class="amplop-section" id="amplop">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle" style="color:var(--gold)">Amplop Digital</p>
-                <h2 class="section-title" style="color:#fff">Kirim Hadiah Pernikahan</h2>
-                <p class="section-desc" style="color:rgba(255,255,255,0.65)">Doa restu Anda adalah hadiah terbesar kami. Namun jika berkenan mengirimkan amplop digital, kami menyediakan informasi rekening di bawah ini.</p>
-            </div>
-            <div class="amplop-card">
-                <div class="amplop-icon">
-                    <i class="fas fa-wallet"></i>
-                </div>
-                <p class="amplop-bank">{{ $invitation->bank_name }}</p>
-                <p class="amplop-rekening">{{ $invitation->bank_account_number }}</p>
-                <p class="amplop-atas-nama">a/n {{ $invitation->bank_account_name }}</p>
-                <button class="btn-copy" onclick="copyRekening('{{ $invitation->bank_account_number }}', this)">
-                    <i class="fas fa-copy"></i> Salin Nomor Rekening
-                </button>
-                <p class="amplop-note"><i class="fas fa-shield-alt"></i> Terimakasih atas kebaikan hati Anda 🙏</p>
-            </div>
-        </div>
-    </section>
-    @endif
-
-    <!-- RSVP Section -->
-    <section class="rsvp-section" id="rsvp">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-subtitle" style="color: var(--gold);">RSVP</p>
-                <h2 class="section-title" style="color: var(--white);">Konfirmasi Kehadiran</h2>
-                <p class="section-desc" style="color: rgba(255,255,255,0.8);">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
-            </div>
-
-            @if(session('rsvp_success'))
-                <div style="background:rgba(16,185,129,0.25); border:1px solid #10b981; color:#fff; padding:1.25rem; border-radius:8px; margin:0 auto 2rem; max-width:550px; text-align:center">
-                    <i class="fas fa-check-circle"></i> {{ session('rsvp_success') }}
-                </div>
-            @endif
-            @if(session('wish_success'))
-                <div style="background:rgba(201,164,92,0.25); border:1px solid var(--gold); color:#fff; padding:1.25rem; border-radius:8px; margin:0 auto 2rem; max-width:550px; text-align:center">
-                    <i class="fas fa-heart"></i> {{ session('wish_success') }}
-                </div>
-            @endif
-            
-            <form method="POST" action="{{ route('invitation.rsvp', $invitation->invitation_code) }}" class="rsvp-form">
+              </div>
+              @if(session('rsvp_success'))
+                <div class="wdk-ajax-success" style="padding:.7rem 1rem;margin:.5rem 0;background:#e8f7ee;color:#11663a;border-radius:8px">{{ session('rsvp_success') }}</div>
+              @endif
+              @if(session('wish_success'))
+                <div class="wdk-ajax-success" style="padding:.7rem 1rem;margin:.5rem 0;background:#e8f7ee;color:#11663a;border-radius:8px">{{ session('wish_success') }}</div>
+              @endif
+              @if($errors->any())
+                <div class="wdk-ajax-error" style="padding:.7rem 1rem;margin:.5rem 0;background:#fdecea;color:#a61b1b;border-radius:8px">{{ $errors->first() }}</div>
+              @endif
+              <form method="POST" action="{{ route('invitation.rsvp', $invitation->invitation_code) }}" id="commentform-8033">
                 @csrf
-                <div class="form-group">
-                    <input type="text" name="name" class="form-control" value="{{ old('name', $guestName !== 'Tamu Undangan' ? $guestName : '') }}" required placeholder="Nama Lengkap Anda">
+                <p class="comment-form-author wdk-field-1">
+                  <input id="author" name="name" type="text" aria-required="true" class="wdk-input" placeholder="Nama" value="{{ old('name', $guestName !== 'Tamu Undangan' ? $guestName : '') }}" required>
+                </p>
+                <div class="wdk-wrap-textarea">
+                  <textarea id="wdk-textarea-8033" class="waci_comment wdk-textarea autosize-textarea" name="message" placeholder="Ucapan" rows="2">{{ old('message') }}</textarea>
                 </div>
-                <div class="form-group">
-                    <input type="tel" name="phone" class="form-control" value="{{ old('phone') }}" placeholder="Nomor WhatsApp / HP">
+                <div class="wdk-clearfix wdk-wrap-select wdk-field-wrap wdk-select-attending">
+                  <select class="waci_comment wdk-select" name="rsvp_status" id="konfirmasi" required>
+                    <option value="" disabled {{ old('rsvp_status') ? '' : 'selected' }}>Konfirmasi Kehadiran</option>
+                    <option value="attending" {{ old('rsvp_status') === 'attending' ? 'selected' : '' }}>Hadir</option>
+                    <option value="not_attending" {{ old('rsvp_status') === 'not_attending' ? 'selected' : '' }}>Tidak hadir</option>
+                    <option value="maybe" {{ old('rsvp_status') === 'maybe' ? 'selected' : '' }}>Masih Ragu</option>
+                  </select>
                 </div>
-                <div class="form-group">
-                    <select name="rsvp_status" class="form-control" required>
-                        <option value="attending">Ya, Saya Akan Hadir</option>
-                        <option value="not_attending">Maaf, Tidak Bisa Hadir</option>
-                        <option value="maybe">Masih Ragu / Mungkin</option>
-                    </select>
+                <div class='wdk-wrap-submit wdk-clearfix'>
+                  <p class='form-submit'>
+                    <input name='submit' id='submit-8033' value='Kirim' type='submit' class="wdk-form-btn" />
+                  </p>
                 </div>
-                <div class="form-group">
-                    <input type="number" name="attending_count" class="form-control" value="1" min="1" max="10" placeholder="Jumlah Tamu Hadir">
-                </div>
-                <div class="form-group">
-                    <textarea name="message" class="form-control" rows="4" placeholder="Tuliskan ucapan & doa restu untuk kedua mempelai..."></textarea>
-                </div>
-                <button type="submit" class="btn-gold"><i class="fas fa-paper-plane"></i> Kirim RSVP & Doa</button>
-            </form>
-
-            <!-- Wishes List -->
-            @if($invitation->wishes->isNotEmpty())
-            <div class="wishes-list">
-                <h3 style="font-family:var(--font-display); font-size:2rem; color:var(--gold); margin-bottom:1.5rem; text-align:center">
-                    <i class="fas fa-comments"></i> Ucapan Doa dari Sahabat & Kerabat
-                </h3>
-                @foreach($invitation->wishes as $wish)
-                    <div class="wish-card">
-                        <div class="wish-author"><i class="fas fa-user-circle" style="color:var(--gold)"></i> {{ $wish->guest_name }}</div>
-                        <div class="wish-text">{{ $wish->message }}</div>
-                    </div>
-                @endforeach
+              </form>
             </div>
-            @endif
+          </div>
         </div>
-    </section>
-
-    <!-- Floating Background Music Player -->
-    <div class="music-player">
-        <audio id="bgMusic" loop preload="auto">
-            <source src="{{ $musicUrl }}" type="{{ $musicType }}">
-        </audio>
-        <button id="musicToggle" class="music-btn" onclick="toggleAudio()" title="Putar/Hentikan Musik">
-            <i class="fas fa-music" id="musicIcon"></i>
-        </button>
+        <div id='wdk-box' class='wdk-box'>
+          <ul id='wdk-container-comment-8033' class='wdk-container-comments wdk-order-DESC wdk-multiple-comments' data-order='DESC' style="display:block; list-style:none; margin:0; padding:0;">
+            @forelse($invitation->wishes as $wish)
+            <li class="comment even thread-even depth-1 wdk-item-comment">
+              <div class="wdk-comment wdk-clearfix">
+                <div class="wdk-comment-avatar">
+                  <img src="{{ asset('assets/themes/elegant-gold/img/LOGO_TK.webp') }}" width="28" height="28" alt="">
+                </div>
+                <div class="wdk-comment-content">
+                  <div class="wdk-comment-info">
+                    <span class="wdk-commenter-name" title="{{ $wish->guest_name }}">{{ $wish->guest_name }}</span>
+                  </div>
+                  <div class="wdk-comment-text"><p>{{ $wish->message }}</p></div>
+                  <div class="wdk-comment-actions">
+                    <span class="wdk-comment-time"><i class="far fa-clock"></i> {{ $wish->created_at?->diffForHumans() }}</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            @empty
+            <li class="wdk-item-comment" style="padding:1rem;color:#64748b;text-align:center">Belum ada ucapan. Jadilah yang pertama memberi doa restu.</li>
+            @endforelse
+          </ul>
+        </div>
+      </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p class="footer-logo">{{ $invitation->bride_name }} & {{ $invitation->groom_name }}</p>
-        <p class="footer-text">
-            Thank you for being part of our special day!<br>
-            Undangan Digital Pernikahan {{ $invitation->couple_title }}
-        </p>
-    </footer>
-
-    <script>
-        // Navbar scroll effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Countdown Timer
-        function updateCountdown() {
-            @if($invitation->wedding_date)
-                const weddingTarget = new Date('{{ $invitation->wedding_date->format('Y-m-d') }}T{{ $invitation->wedding_time ?? '09:00' }}:00').getTime();
-            @else
-                const weddingTarget = new Date().getTime() + (30 * 24 * 60 * 60 * 1000);
-            @endif
-
-            const now = new Date().getTime();
-            const distance = weddingTarget - now;
-
-            if (distance > 0) {
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-                document.getElementById('days').textContent = days.toString().padStart(2, '0');
-                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
-                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
-            }
-        }
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        // Music Player Toggle
-        let audioPlayed = false;
-        function toggleAudio() {
-            const audio = document.getElementById('bgMusic');
-            const btn = document.getElementById('musicToggle');
-            const icon = document.getElementById('musicIcon');
-
-            if (audio.paused) {
-                audio.play().then(() => {
-                    btn.classList.add('playing');
-                    icon.className = 'fas fa-pause';
-                }).catch(err => console.log('Autoplay prevented:', err));
-            } else {
-                audio.pause();
-                btn.classList.remove('playing');
-                icon.className = 'fas fa-music';
-            }
-        }
-
-        // Auto play audio on first user click anywhere
-        document.addEventListener('click', function autoPlayOnce() {
-            if (!audioPlayed) {
-                const audio = document.getElementById('bgMusic');
-                audio.play().then(() => {
-                    const btn = document.getElementById('musicToggle');
-                    const icon = document.getElementById('musicIcon');
-                    btn.classList.add('playing');
-                    icon.className = 'fas fa-pause';
-                }).catch(() => {});
-                audioPlayed = true;
-            }
-        }, { once: true });
-
-        // Mobile menu toggle
-        function toggleMenu() {
-            const menu = document.querySelector('.nav-menu');
-            menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
-        }
-
-        // Copy Rekening to Clipboard
-        function copyRekening(nomor, btn) {
-            navigator.clipboard.writeText(nomor).then(() => {
-                const original = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
-                btn.style.background = '#10b981';
-                btn.style.color = '#fff';
-                setTimeout(() => {
-                    btn.innerHTML = original;
-                    btn.style.background = '';
-                    btn.style.color = '';
-                }, 2000);
-            }).catch(() => {
-                // Fallback for older browsers
-                const el = document.createElement('textarea');
-                el.value = nomor;
-                document.body.appendChild(el);
-                el.select();
-                document.execCommand('copy');
-                document.body.removeChild(el);
-                btn.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
-                setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Salin Nomor Rekening'; }, 2000);
-            });
-        }
-    </script>
-    @include('invitation-templates.partials.quick-nav')
+  </div>
+</div><div class="elementor-element elementor-element-6605092c elementor-widget elementor-widget-spacer" data-id="6605092c" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-8074b80 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="8074b80" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_slide_duration&quot;:500,&quot;background_slideshow_transition_duration&quot;:5000,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:8093,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754270.webp') }}&quot;},{&quot;id&quot;:8096,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754284.webp') }}&quot;},{&quot;id&quot;:8102,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754283.webp') }}&quot;}],&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;}"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-no"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-3ac1f0f2" data-id="3ac1f0f2" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-widget-wrap elementor-element-populated"><section class="elementor-section elementor-inner-section elementor-element elementor-element-56ec1499 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="56ec1499" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;slideshow&quot;,&quot;background_slideshow_gallery&quot;:[{&quot;id&quot;:8118,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754297.webp') }}&quot;},{&quot;id&quot;:8110,&quot;url&quot;:&quot;{{ asset('assets/themes/elegant-gold/img/pexels-ba-tik-3754252.webp') }}&quot;}],&quot;background_slideshow_loop&quot;:&quot;yes&quot;,&quot;background_slideshow_slide_duration&quot;:5000,&quot;background_slideshow_slide_transition&quot;:&quot;fade&quot;,&quot;background_slideshow_transition_duration&quot;:500}"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-59c4642c" data-id="59c4642c" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-38e45336 elementor-widget elementor-widget-spacer" data-id="38e45336" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-c58daf0 elementor-widget elementor-widget-spacer" data-id="c58daf0" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div><div class="elementor-element elementor-element-40b3434b animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="40b3434b" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">Thank You</h2></div></div><div class="elementor-element elementor-element-38915994 elementor-widget-divider--view-line_icon elementor-view-default elementor-widget-divider--element-align-center elementor-widget elementor-widget-divider" data-id="38915994" data-element_type="widget" data-widget_type="divider.default"><div class="elementor-widget-container"><div class="elementor-divider">
+<span class="elementor-divider-separator"><div class="elementor-icon elementor-divider__element">
+<i aria-hidden="true" class="fas fa-heart"></i></div>
+</span></div></div></div><div class="elementor-element elementor-element-35b40199 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="35b40199" data-element_type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;zoomIn&quot;,&quot;_animation&quot;:&quot;fadeInUp&quot;}" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">{{ $invitation->couple_title }}</h2></div></div><div class="elementor-element elementor-element-6af7201 elementor-widget elementor-widget-spacer" data-id="6af7201" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-7c37097f elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7c37097f" data-element_type="section"><div class="elementor-background-overlay"></div><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-8a4df43" data-id="8a4df43" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-6531ac19 elementor-widget elementor-widget-spacer" data-id="6531ac19" data-element_type="widget" data-widget_type="spacer.default"><div class="elementor-widget-container"><div class="elementor-spacer"><div class="elementor-spacer-inner"></div></div></div></div></div></div></div></section></div></div></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-42b703b elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="42b703b" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-container elementor-column-gap-default"><article class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-0375865" data-id="0375865" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-dd86f53 elementor-widget elementor-widget-image" data-id="dd86f53" data-element_type="widget" data-widget_type="image.default"><div class="elementor-widget-container">
+<img loading="lazy" decoding="async" alt="" class="attachment-large size-large wp-image-7137" height="143" src="{{ asset('assets/themes/elegant-gold/img/LOGO_TK.webp') }}" width="150"></div></div><div class="elementor-element elementor-element-68f8a56 elementor-invisible elementor-widget elementor-widget-icon-box" data-id="68f8a56" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="icon-box.default"><div class="elementor-widget-container"><div class="elementor-icon-box-wrapper"><div class="elementor-icon-box-content"><h3 class="elementor-icon-box-title">
+<a href="https://weddintation.pertamaport.my.id" target="_blank" rel="noopener noreferrer">
+Created By:						</a></h3><p class="elementor-icon-box-description">
+Weddintation</p></div></div></div></div></div></article></div></section><section class="elementor-section elementor-inner-section elementor-element elementor-element-7d3a22e elementor-section-full_width elementor-section-content-middle elementor-section-height-default elementor-section-height-default" data-id="7d3a22e" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}"><div class="elementor-container elementor-column-gap-default"><div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-a34ada2" data-id="a34ada2" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-7937eb4 elementor-view-stacked elementor-widget__width-auto elementor-fixed elementor-shape-circle elementor-widget elementor-widget-wdk-audio" data-id="7937eb4" data-element_type="widget" data-settings="{&quot;loop&quot;:&quot;yes&quot;,&quot;_position&quot;:&quot;fixed&quot;}" data-widget_type="wdk-audio.default">
+  <div class="elementor-widget-container">
+    @if($musicUrl)
+    <div id="audio-container" class="audio-box">
+      <audio id="song" loop preload="auto">
+        <source src="{{ $musicUrl }}" type="{{ $musicType }}">
+      </audio>
+      <div class="elementor-icon-wrapper" id="unmute-sound" style="display: none;">
+        <div class="elementor-icon"><i aria-hidden="true" class="fa fa-play-circle"></i></div>
+      </div>
+      <div class="elementor-icon-wrapper" id="mute-sound" style="display: none;">
+        <div class="elementor-icon"><i aria-hidden="true" class="fa fa-stop-circle"></i></div>
+      </div>
+    </div>
+    @endif
+  </div>
+</div></div></div><div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-cbd4f82" data-id="cbd4f82" data-element_type="column"><div class="elementor-widget-wrap elementor-element-populated"><div class="elementor-element elementor-element-8f85867 elementor-widget elementor-widget-wdk-cover" data-id="8f85867" data-element_type="widget" data-widget_type="wdk-cover.default">
+  <div class="elementor-widget-container">
+    <div class="modalx" data-sampul="{{ $invitation->cover_photo_url }}" style="background-image: url('{{ $invitation->cover_photo_url }}');">
+      <div class="overlayy"></div>
+      <div class="content-modalx">
+        <div class="info_modalx">
+          <div class="elementor-image img"></div>
+          <div class="wdk-txt-the-wedding" style="width:auto !important">The Wedding of</div>
+          <div class="wdk-mempelai" style="width: auto !important;">{{ $invitation->couple_title }}</div>
+          <div class="wdk-tgl" style="width: auto !important;">{{ $invitation->wedding_date_formatted ?? '' }}</div>
+          <div class="wdk-dear" style="width: auto !important;">Kpd Bpk/Ibu/Saudara/i</div>
+          <div class="wdk-name namatamu" style="width: auto !important;">{{ $guestName }}</div>
+          <div class="wdk-button-wrapper" id="wdk-button-wrapper">
+            <button class="elementor-button" type="button">
+              <span><i aria-hidden="true" class="far fa-envelope-open"></i></span>
+              Buka Undangan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></div><div class="elementor-column elementor-col-33 elementor-inner-column elementor-element elementor-element-de6c2bc" data-id="de6c2bc" data-element_type="column"><div class="elementor-widget-wrap"></div></div></div></section></div></div></div></section></div>
+<script src="{{ asset('assets/themes/elegant-gold/js/jquery.min.js') }}"></script>
+<script src="{{ asset('assets/themes/elegant-gold/js/swiper.min.js') }}"></script>
+<script src="{{ asset('assets/themes/elegant-gold/js/luxury-01.js') }}"></script>
 </body>
 </html>
-
-
-
