@@ -745,7 +745,10 @@ dari usiaku dan usiamu."</h2>		</div>
 		</div>
 					</div>
 		</section>
-				<section class="elementor-section elementor-top-section elementor-element elementor-element-305484a5 elementor-section-height-min-height elementor-section-content-bottom elementor-section-items-bottom elementor-section-boxed elementor-section-height-default" data-id="305484a5" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-image:url('{{ asset('assets/themes/romantic-01/img/pexels-fadhil-wy-7163871.jpg') }}');background-size:cover;background-position:center;">
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-305484a5 elementor-section-height-min-height elementor-section-content-bottom elementor-section-items-bottom elementor-section-boxed elementor-section-height-default elementor-section-stretched" data-id="305484a5" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;video&quot;,&quot;background_video_link&quot;:&quot;https:\/\/www.youtube.com\/watch?v=CPUROf1XCLs&quot;,&quot;background_video_start&quot;:1,&quot;background_video_end&quot;:60,&quot;background_play_on_mobile&quot;:&quot;yes&quot;,&quot;background_privacy_mode&quot;:&quot;yes&quot;}">
+								<div class="elementor-background-video-container">
+									<div class="elementor-background-video-embed"><iframe class="elementor-background-video-embed" src="https://www.youtube.com/embed/CPUROf1XCLs?start=1&end=60&autoplay=1&mute=1&controls=0&loop=1&playlist=CPUROf1XCLs&playsinline=1&rel=0&showinfo=0&modestbranding=1&enablejsapi=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video Undangan" style="position:absolute;top:50%;left:50%;width:max(100%, 177.78vh);height:max(100%, 56.25vw);min-width:100%;min-height:100%;transform:translate(-50%,-50%);pointer-events:none;"></iframe></div>
+								</div>
 								<div class="elementor-background-overlay"></div>
 						<div class="elementor-shape elementor-shape-top" data-negative="false">
 			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
@@ -794,16 +797,8 @@ dari usiaku dan usiamu."</h2>		</div>
 </div>
 			</div>
 				</div>
-				<div class="elementor-element elementor-element-41d4d4c animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="41d4d4c" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:100}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-			<h2 class="elementor-heading-title elementor-size-default">photo by</h2>		</div>
-				</div>
-				<div class="elementor-element elementor-element-1870e7f elementor-widget elementor-widget-image" data-id="1870e7f" data-element_type="widget" data-widget_type="image.default">
-				<div class="elementor-widget-container">
-														<a href="https://www.pexels.com/@fadhil-wy_-31298376/" target="_blank" rel="noopener">
-							<img loading="lazy" decoding="async" alt="" class="attachment-large size-large wp-image-6264" height="287" sizes="(max-width: 800px) 100vw, 800px" src="/assets/themes/romantic-01/img/Pexels-logo.png" srcset="/assets/themes/romantic-01/img/Pexels-logo.png 950w, /assets/themes/romantic-01/img/Pexels-logo-300x108.png 300w, /assets/themes/romantic-01/img/Pexels-logo-768x276.png 768w" width="800">								</a>
-													</div>
-				</div>
+				
+				
 					</div>
 		</div>
 					</div>
