@@ -178,7 +178,7 @@
         <div class="pricing-grid">
             <div class="pricing-card">
                 <h3 class="pricing-name">Basic</h3>
-                <div class="pricing-price">Gratis</div>
+                <div class="pricing-price">Rp 80K</div>
                 <p class="pricing-description">Untuk mulai membuat undangan digital</p>
                 <ul class="pricing-features">
                     <li><i class="fas fa-check"></i> Template gratis pilihan</li>
@@ -187,12 +187,13 @@
                     <li><i class="fas fa-check"></i> Amplop digital</li>
                     <li><i class="fas fa-check"></i> Bagikan via WhatsApp</li>
                 </ul>
-                <a href="{{ route('register') }}" class="btn btn-outline w-100">Mulai Gratis</a>
+                <p style="margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.82rem;line-height:1.5"><i class="fas fa-info-circle"></i> Payment online belum tersedia saat ini, silakan contact Admin Zaky <strong>089513754549</strong>.</p>
+                <a href="https://wa.me/6289513754549?text={{ rawurlencode('Halo Admin Zaky, saya ingin memesan Paket Basic (Rp 80.000).') }}" target="_blank" rel="noopener" class="btn btn-outline w-100">Hubungi Admin</a>
             </div>
             <div class="pricing-card popular">
-                <span class="pricing-badge">Populer</span>
+                <span class="pricing-badge">Terlaris</span>
                 <h3 class="pricing-name">Premium</h3>
-                <div class="pricing-price">Rp 150K</div>
+                <div class="pricing-price">Rp 110K</div>
                 <p class="pricing-description">Paket lengkap untuk satu undangan</p>
                 <ul class="pricing-features">
                     <li><i class="fas fa-check"></i> Akses semua template premium</li>
@@ -201,12 +202,12 @@
                     <li><i class="fas fa-check"></i> Galeri foto &amp; musik latar</li>
                     <li><i class="fas fa-check"></i> Amplop digital</li>
                 </ul>
-                <p style="margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.82rem;line-height:1.5"><i class="fas fa-info-circle"></i> Paket belum aktif. Hubungi admin <strong>089513754549</strong>.</p>
-                <a href="https://wa.me/6289513754549?text={{ rawurlencode('Halo Admin Weddintation, saya ingin bertanya tentang Paket Premium (Rp 150.000).') }}" target="_blank" rel="noopener" class="btn btn-primary w-100">Hubungi Admin</a>
+                <p style="margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.82rem;line-height:1.5"><i class="fas fa-info-circle"></i> Payment online belum tersedia saat ini, silakan contact Admin Zaky <strong>089513754549</strong>.</p>
+                <a href="https://wa.me/6289513754549?text={{ rawurlencode('Halo Admin Zaky, saya ingin memesan Paket Premium (Rp 110.000).') }}" target="_blank" rel="noopener" class="btn btn-primary w-100">Hubungi Admin</a>
             </div>
             <div class="pricing-card">
                 <h3 class="pricing-name">Enterprise</h3>
-                <div class="pricing-price">Rp 250K</div>
+                <div class="pricing-price">Rp 135K</div>
                 <p class="pricing-description">Untuk wedding organizer &amp; reseller</p>
                 <ul class="pricing-features">
                     <li><i class="fas fa-check"></i> Semua fitur paket Premium</li>
@@ -214,8 +215,8 @@
                     <li><i class="fas fa-check"></i> Prioritas bantuan admin</li>
                     <li><i class="fas fa-check"></i> Konsultasi kebutuhan project</li>
                 </ul>
-                <p style="margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.82rem;line-height:1.5"><i class="fas fa-info-circle"></i> Paket belum aktif. Hubungi admin <strong>089513754549</strong>.</p>
-                <a href="https://wa.me/6289513754549?text={{ rawurlencode('Halo Admin Weddintation, saya ingin bertanya tentang Paket Enterprise (Rp 250.000).') }}" target="_blank" rel="noopener" class="btn btn-outline w-100">Hubungi Admin</a>
+                <p style="margin:0 0 1rem;padding:.7rem .9rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.82rem;line-height:1.5"><i class="fas fa-info-circle"></i> Payment online belum tersedia saat ini, silakan contact Admin Zaky <strong>089513754549</strong>.</p>
+                <a href="https://wa.me/6289513754549?text={{ rawurlencode('Halo Admin Zaky, saya ingin memesan Paket Enterprise (Rp 135.000).') }}" target="_blank" rel="noopener" class="btn btn-outline w-100">Hubungi Admin</a>
             </div>
         </div>
     </div>
