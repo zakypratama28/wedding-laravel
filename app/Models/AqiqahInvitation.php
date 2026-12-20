@@ -187,8 +187,7 @@ TEXT;
         }
 
         foreach ([
-            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a',
-            'music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.mp3',
+            'music/mahalul-qiyam.mp3',
         ] as $musicFile) {
             if (file_exists(public_path($musicFile))) {
                 return $musicFile;
