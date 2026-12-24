@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\InvitationTheme;
 use App\Models\WeddingInvitation;
+use App\Services\WeddingGameData;
 use Illuminate\Http\Request;
 
 class PublicController extends Controller
@@ -125,8 +126,22 @@ class PublicController extends Controller
         $invitation->setRelation('wishes', collect());
         $invitation->setRelation('guests', collect());
 
+        if ($template === 'pixel-love-story') {
+            $gameConfig = WeddingGameData::config();
+            $couple = $gameConfig['couple'] ?? [];
+            $invitation->fill([
+                'bride_name' => $couple['bride_name'] ?? 'Elsa',
+                'groom_name' => $couple['groom_name'] ?? 'Dimas',
+                'bride_father' => $couple['bride_parents']['father'] ?? 'Bapak [ISI]',
+                'bride_mother' => $couple['bride_parents']['mother'] ?? 'Ibu [ISI]',
+                'groom_father' => $couple['groom_parents']['father'] ?? 'Bapak [ISI]',
+                'groom_mother' => $couple['groom_parents']['mother'] ?? 'Ibu [ISI]',
+                'bank_account_name' => $couple['bride_name'] ?? 'Elsa',
+            ]);
+        }
+
         $guestName = request('to', request('guest', 'Tamu Undangan'));
-        $html = view('invitation-templates.'.$template, compact('invitation', 'guestName'))->render();
+        $html = view('invitation-templates.'.$template, compact('invitation', 'guestName') + ['isDemo' => true])->render();
 
         if (! request()->boolean('clean')) {
             $notice = $this->previewNotice();
@@ -202,7 +217,7 @@ class PublicController extends Controller
             $templateView = 'invitation-templates.elegant-gold';
         }
 
-        return view($templateView, compact('invitation', 'guestName'));
+        return view($templateView, compact('invitation', 'guestName') + ['isDemo' => false]);
     }
 
     public function submitRsvp(Request $request, string $code)

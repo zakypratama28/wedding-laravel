@@ -1,0 +1,62 @@
+{
+    "couple": {
+        "bride_name": "Elsa",
+        "groom_name": "Dimas",
+        "bride_parents": {
+            "father": "Bapak [ISI]",
+            "mother": "Ibu [ISI]"
+        },
+        "groom_parents": {
+            "father": "Bapak [ISI]",
+            "mother": "Ibu [ISI]"
+        }
+    },
+    "events": {
+        "akad_date": "[ISI] Tanggal Akad",
+        "akad_time": "[ISI] Jam",
+        "resepsi_date": "[ISI] Tanggal Resepsi",
+        "resepsi_time": "[ISI] Jam",
+        "venue_name": "[ISI] Nama Lokasi",
+        "venue_address": "[ISI] Alamat Lokasi",
+        "maps_url": ""
+    },
+    "banks": [
+        {
+            "bank": "[ISI] Bank / E-Wallet",
+            "number": "[ISI] Nomor Rekening",
+            "holder": "[ISI] Atas Nama"
+        }
+    ],
+    "qris_image": "assets/img/themes/pixel-love-story/qris-placeholder.svg",
+    "photo_folder": "assets/img/themes/pixel-love-story/photos",
+    "merchandise": [
+        {
+            "name": "Tote Bag Eksklusif",
+            "description": "Tas kanvas edisi Dimas & Elsa",
+            "stock": 10,
+            "weight": 1
+        },
+        {
+            "name": "Tumbler Edisi Terbatas",
+            "description": "Tumbler edisi terbatas",
+            "stock": 8,
+            "weight": 1
+        },
+        {
+            "name": "Gantungan Kunci Pixel",
+            "description": "Gantungan kunci pixel Dimas & Elsa",
+            "stock": 15,
+            "weight": 1
+        },
+        {
+            "name": "Bingkai Foto Mini",
+            "description": "Bingkai foto mini kenangan",
+            "stock": 5,
+            "weight": 1
+        }
+    ],
+    "greeting_template": "Selamat datang, [Nama Tamu]! Terima kasih sudah hadir dan mendoakan kami.",
+    "game": {
+        "spin_daily_limit": 1
+    }
+}

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\InvitationController as AdminInvitation;
+use App\Http\Controllers\Admin\PixelGameController as AdminPixelGameController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AIController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Dashboard\HomeController;
 use App\Http\Controllers\Dashboard\InvitationController;
 use App\Http\Controllers\Dashboard\ProfileController;
 use App\Http\Controllers\Dashboard\RsvpController;
+use App\Http\Controllers\PixelGameController;
 use App\Http\Controllers\PublicAqiqahController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +46,8 @@ Route::get('/demo/{template}', [PublicController::class, 'demo'])->name('invitat
 Route::get('/v/{code}', [PublicController::class, 'showInvitation'])->name('invitation.show');
 Route::post('/v/{code}/rsvp', [PublicController::class, 'submitRsvp'])->name('invitation.rsvp')->middleware('throttle:rsvp');
 Route::post('/v/{code}/wish', [PublicController::class, 'submitWish'])->name('invitation.wish')->middleware('throttle:wish');
+Route::get('/v/{code}/game/state', [PixelGameController::class, 'state'])->name('game.state')->middleware('throttle:60,1');
+Route::post('/v/{code}/game/spin', [PixelGameController::class, 'spin'])->name('game.spin')->middleware('throttle:20,1');
 
 // ── Auth Routes ────────────────────────────────────────────────────────────
 Route::middleware('guest')->group(function () {
@@ -129,6 +133,17 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/themes/{theme}/edit', [ThemeController::class, 'edit'])->name('themes.edit');
     Route::put('/themes/{theme}', [ThemeController::class, 'update'])->name('themes.update');
     Route::delete('/themes/{theme}', [ThemeController::class, 'destroy'])->name('themes.destroy');
+
+    // Game Pixel: stok hadiah, token tamu, klaim
+    Route::prefix('game')->name('game.')->group(function () {
+        Route::get('/', [AdminPixelGameController::class, 'index'])->name('index');
+        Route::post('/prizes', [AdminPixelGameController::class, 'storePrize'])->name('prizes.store');
+        Route::put('/prizes/{prize}', [AdminPixelGameController::class, 'updatePrize'])->name('prizes.update');
+        Route::delete('/prizes/{prize}', [AdminPixelGameController::class, 'destroyPrize'])->name('prizes.destroy');
+        Route::post('/tokens', [AdminPixelGameController::class, 'storeToken'])->name('tokens.store');
+        Route::post('/tokens/{token}/claim', [AdminPixelGameController::class, 'toggleClaim'])->name('tokens.claim');
+        Route::delete('/tokens/{token}', [AdminPixelGameController::class, 'destroyToken'])->name('tokens.destroy');
+    });
 
     Route::get('/ai/playground', [AIController::class, 'playground'])->name('ai.playground');
     Route::post('/ai/chat', [AIController::class, 'chat'])->name('ai.chat');

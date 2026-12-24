@@ -41,6 +41,11 @@
                         <i class="fas fa-palette"></i><span class="nav-text">Tema</span>
                     </a>
                 </li>
+                <li>
+                    <a href="{{ route('admin.game.index') }}" class="{{ request()->routeIs('admin.game*') ? 'active' : '' }}">
+                        <i class="fas fa-gamepad"></i><span class="nav-text">Game Pixel</span>
+                    </a>
+                </li>
                 <li class="nav-section">Akun</li>
                 <li>
                     <a href="{{ route('home') }}" target="_blank">

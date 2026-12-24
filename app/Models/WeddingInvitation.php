@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Storage;
 
@@ -77,6 +78,16 @@ class WeddingInvitation extends Model
     public function wishes(): MorphMany
     {
         return $this->morphMany(GuestWish::class, 'invitable');
+    }
+
+    public function gamePrizes(): HasMany
+    {
+        return $this->hasMany(GamePrize::class, 'invitation_id');
+    }
+
+    public function gameTokens(): HasMany
+    {
+        return $this->hasMany(GameGuestToken::class, 'invitation_id');
     }
 
     /* ---- Scopes ---- */

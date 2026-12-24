@@ -11,6 +11,7 @@ export default defineConfig({
                 'resources/css/dashboard.css',
                 'resources/css/admin.css',
                 'resources/js/app.js',
+                'resources/js/pixel-game.js',
             ],
             refresh: true,
         }),
