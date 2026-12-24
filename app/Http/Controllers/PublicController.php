@@ -11,7 +11,7 @@ class PublicController extends Controller
 {
     public function index()
     {
-        $themes = InvitationTheme::active()->event('wedding')->limit(5)->get();
+        $themes = InvitationTheme::active()->event('wedding')->latest('id')->limit(5)->get();
         $aqiqahThemes = InvitationTheme::active()->event('aqiqah')->orderBy('category')->limit(5)->get();
 
         $stats = [

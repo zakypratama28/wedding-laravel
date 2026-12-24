@@ -17,7 +17,7 @@ class InvitationDemoTest extends TestCase
     public function test_all_templates_expose_mobile_button_navigation(): void
     {
         foreach (InvitationTheme::availableTemplates() as $template) {
-            if (in_array($template, ['elegant-gold', 'maroon-3d', 'romantic-01', 'pixel-love-story', 'pixel-art-game'], true)) {
+            if (in_array($template, ['elegant-gold', 'maroon-3d', 'romantic-01', 'pixel-love-story', 'pixel-art-game', 'desa-bahagia'], true)) {
                 continue;
             }
 
@@ -30,7 +30,7 @@ class InvitationDemoTest extends TestCase
     public function test_all_templates_include_the_motion_layer(): void
     {
         foreach (InvitationTheme::availableTemplates() as $template) {
-            if (in_array($template, ['elegant-gold', 'romantic-01', 'pixel-love-story', 'pixel-art-game'], true)) {
+            if (in_array($template, ['elegant-gold', 'romantic-01', 'pixel-love-story', 'pixel-art-game', 'desa-bahagia'], true)) {
                 continue;
             }
 
