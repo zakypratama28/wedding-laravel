@@ -91,10 +91,6 @@
         }
     }
 
-    $prizes = $isDemo
-        ? array_map(fn ($name) => ['id' => null, 'name' => $name, 'stock' => 1, 'description' => ''], $artDefaults['prizes'] ?? [])
-        : ($gameData['prizes'] ?? []);
-
     $rsvpList = $isDemo ? ($artDefaults['rsvp_list'] ?? []) : collect($invitation->wishes ?? [])->map(fn ($w) => [
         'name' => $w->guest_name,
         'status' => 'Ucapan',
@@ -103,9 +99,6 @@
 
     $pixelArt = [
         'demo' => $isDemo,
-        'token' => $gameData['token'],
-        'state_url' => $gameData['state_url'],
-        'spin_url' => $gameData['spin_url'],
         'rsvp_url' => (! $isDemo && $invitation->invitation_code) ? route('invitation.rsvp', $invitation->invitation_code) : null,
         'csrf' => csrf_token(),
         'guest_name' => $guestValue,
@@ -115,7 +108,6 @@
         'banks' => $banks,
         'ewallet' => $ewallet,
         'gallery' => array_values($galleryItems),
-        'prizes' => $prizes,
         'rsvp_list' => $rsvpList,
     ];
 @endphp
@@ -457,7 +449,7 @@
       line-height: 1;
     }
 
-    /* Progress Bar 5 Stations */
+    /* Progress Bar 4 Stations */
     .hud-progress {
       display: flex;
       align-items: center;
@@ -835,43 +827,6 @@
       color: #fff;
     }
 
-    /* Spin Wheel */
-    .wheel-wrap {
-      position: relative;
-      width: 260px;
-      height: 260px;
-      margin: 8px auto 14px auto;
-    }
-
-    #wheel-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .wheel-pointer {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
-      border-top: 24px solid var(--pink-dark);
-      filter: drop-shadow(0 3px 0 #fff);
-      z-index: 5;
-    }
-
-    .ticket-box {
-      background: linear-gradient(135deg, #fff9e6, #ffe8b3);
-      border: 4px dashed var(--pink-dark);
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-      margin-top: 10px;
-    }
-
     /* ================= RPG DIALOGUE BOX ================= */
     #rpg-dialogue {
       position: fixed;
@@ -1044,8 +999,7 @@
         <div class="pos-dot next" id="dot-0" title="1. Papan Mading" onclick="focusHint(0)">📋</div>
         <div class="pos-dot" id="dot-1" title="2. Galeri Foto" onclick="focusHint(1)">🖼️</div>
         <div class="pos-dot" id="dot-2" title="3. Kotak Hadiah" onclick="focusHint(2)">🎁</div>
-        <div class="pos-dot" id="dot-3" title="4. Putar Hadiah" onclick="focusHint(3)">🎡</div>
-        <div class="pos-dot" id="dot-4" title="5. Pelaminan" onclick="focusHint(4)">💑</div>
+        <div class="pos-dot" id="dot-3" title="4. Pelaminan" onclick="focusHint(3)">💑</div>
       </div>
 
       <div class="hud-right">
@@ -1217,22 +1171,16 @@
     /* =========================================================================
        2. GLOBAL GAME STATE & CONFIG
     ========================================================================= */
-    const WORLD_WIDTH = 3600;
+    const WORLD_WIDTH = 3000;
     const STATE = {
       screen: 'loading', // loading | select | playing
       guestName: DATA.guest_name || 'Tamu Spesial',
       gender: 'male',
-      visited: [false, false, false, false, false],
+      visited: [false, false, false, false],
       giftSent: false,
       giftAmount: 0,
-      spinDone: false,
-      wonPrize: null,
-      claimCode: null,
       modalOpen: false,
       dialogueOpen: false,
-      tokenState: null,
-      tokenChecked: false,
-      spins: (DATA.prizes || []).slice(),
       rsvpList: (DATA.rsvp_list || []).slice()
     };
 
@@ -1240,8 +1188,7 @@
       { id: 0, x: 560,  label: 'PAPAN MADING',   icon: '📋', color: '#f5b942' },
       { id: 1, x: 1200, label: 'GALERI FOTO',    icon: '🖼️', color: '#ff8fa8' },
       { id: 2, x: 1840, label: 'KOTAK HADIAH',   icon: '🎁', color: '#ffd166' },
-      { id: 3, x: 2480, label: 'SPIN HADIAH',    icon: '🎡', color: '#72efdd' },
-      { id: 4, x: 3180, label: 'PELAMINAN',      icon: '💑', color: '#ff6b8b' }
+      { id: 3, x: 2560, label: 'PELAMINAN',      icon: '💑', color: '#ff6b8b' }
     ];
 
     const PLAYER = {
@@ -1728,7 +1675,7 @@
       ctx.fillStyle = '#2d4f34';
       ctx.fillRect(0, groundY + 38, viewW, viewH - groundY - 38);
 
-      // 7. Render 5 Interactive Stations
+      // 7. Render 4 Interactive Stations
       renderStations();
 
       // 8. Render Player NPC
@@ -1827,28 +1774,7 @@
           ctx.fillRect(sx - 20, groundY - 86 + bounce, 16, 12);
           ctx.fillRect(sx + 4, groundY - 86 + bounce, 16, 12);
         } else if (idx === 3) {
-          // POS 4: Stan Spin Wheel
-          ctx.fillStyle = '#5c3a21';
-          ctx.fillRect(sx - 44, groundY - 44, 88, 44);
-          ctx.fillStyle = '#f5b942';
-          ctx.fillRect(sx - 48, groundY - 50, 96, 10);
-          // Spinning Mini Wheel
-          ctx.save();
-          ctx.translate(sx, groundY - 94);
-          ctx.rotate(gameTime * 1.4);
-          const cols = ['#ff6b8b', '#ffd166', '#72efdd', '#a7c957'];
-          for (let k = 0; k < 8; k++) {
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.arc(0, 0, 38, (k * Math.PI) / 4, ((k + 1) * Math.PI) / 4);
-            ctx.fillStyle = cols[k % 4];
-            ctx.fill();
-          }
-          ctx.restore();
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(sx - 6, groundY - 100, 12, 12);
-        } else if (idx === 4) {
-          // POS 5: Pelaminan Megah Dimas & Elsa
+          // POS 4: Pelaminan Megah Dimas & Elsa
           // Red Carpet
           ctx.fillStyle = '#c1121f';
           ctx.fillRect(sx - 130, groundY + 4, 240, 26);
@@ -1881,7 +1807,7 @@
 
         // Floating Interactive Badge above Station
         const floatY = Math.sin(gameTime * 4 + idx) * 5;
-        const badgeY = (idx === 4 ? groundY - 196 : groundY - 152) + floatY;
+        const badgeY = (idx === 3 ? groundY - 196 : groundY - 152) + floatY;
         const isNear = nearbyStation && nearbyStation.id === idx;
 
         ctx.fillStyle = isNear ? '#ff6b8b' : '#fff8e7';
@@ -2000,7 +1926,7 @@
     ========================================================================= */
     function markVisited(idx) {
       STATE.visited[idx] = true;
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 4; i++) {
         const dot = document.getElementById('dot-' + i);
         dot.classList.remove('done', 'next');
         if (STATE.visited[i]) dot.classList.add('done');
@@ -2022,8 +1948,7 @@
       if (nearbyStation.id === 0) openMadingModal();
       else if (nearbyStation.id === 1) openGalleryModal();
       else if (nearbyStation.id === 2) openGiftModal();
-      else if (nearbyStation.id === 3) openSpinModal();
-      else if (nearbyStation.id === 4) startPelaminanDialogue();
+      else if (nearbyStation.id === 3) startPelaminanDialogue();
     }
 
     function openModal(title, html) {
@@ -2357,274 +2282,7 @@
     }
 
     /* =========================================================================
-       12. POS 4: LUCKY WHEEL MERCHANDISE
-    ========================================================================= */
-    const WHEEL_COLORS = ['#ff6b8b', '#ffd166', '#72efdd', '#a7c957', '#ff9f1c', '#b5838d', '#8ecae6', '#f4a261'];
-    let wheelAngle = 0;
-    let spinning = false;
-
-    function prizeName(prize) {
-      return typeof prize === 'string' ? prize : (prize && prize.name ? prize.name : '');
-    }
-
-    function prizeList() {
-      return (STATE.spins || []).map(p => typeof p === 'string' ? { name: p } : p).filter(p => p && p.name);
-    }
-
-    function openSpinModal() {
-      const liveDisabled = STATE.spinDone || !DATA.demo;
-      const html = `
-        <div style="text-align:center;">
-          <div>Putar roda keberuntungan untuk mendapatkan <b>Merchandise Spesial</b> dari ${COUPLE_LABEL}!</div>
-          <div class="wheel-wrap">
-            <div class="wheel-pointer"></div>
-            <canvas id="wheel-canvas" width="260" height="260"></canvas>
-          </div>
-          <button id="btn-spin-now" class="pixel-btn pink" style="width:100%;" onclick="startSpin()" ${liveDisabled ? 'disabled' : ''}>
-            ${STATE.spinDone ? '✅ SUDAH MEMUTAR HADIAH' : (DATA.demo ? '🎡 PUTAR HADIAH!' : 'Mengecek token tamu...')}
-          </button>
-          <div id="ticket-area"></div>
-        </div>
-      `;
-      openModal('🎡 PUTARAN HADIAH MERCHANDISE', html);
-      drawWheel();
-      if (DATA.demo) {
-        if (STATE.spinDone && STATE.wonPrize) renderTicket();
-      } else {
-        prepareLiveWheel();
-      }
-    }
-
-    async function prepareLiveWheel() {
-      const btn = document.getElementById('btn-spin-now');
-      const area = document.getElementById('ticket-area');
-      const ts = await fetchTokenState();
-      drawWheel();
-      if (!btn) return;
-
-      if (!ts || !ts.token_valid) {
-        btn.textContent = 'LINK TAMU TIDAK VALID';
-        if (area) area.innerHTML = '<div style="font-size:17px; color:var(--brown-light); margin-top:8px;">Roda hadiah membutuhkan link undangan resmi berisi token tamu. Minta link khusus ke admin.</div>';
-        return;
-      }
-
-      if (ts.already_spun) {
-        STATE.spinDone = true;
-        STATE.wonPrize = ts.prize ? ts.prize.name : STATE.wonPrize;
-        STATE.claimCode = ts.claim_code || STATE.claimCode;
-        btn.disabled = true;
-        btn.textContent = '✅ SUDAH MEMUTAR HADIAH';
-        renderTicket();
-        return;
-      }
-
-      if (ts.can_spin) {
-        btn.disabled = false;
-        btn.textContent = '🎡 PUTAR HADIAH!';
-      } else {
-        btn.disabled = true;
-        btn.textContent = 'STOK HADIAH HABIS';
-        if (area) area.innerHTML = '<div style="font-size:17px; color:var(--brown-light); margin-top:8px;">Stok hadiah sedang habis. Silakan hubungi admin.</div>';
-      }
-    }
-
-    async function fetchTokenState() {
-      if (STATE.tokenChecked) return STATE.tokenState;
-      STATE.tokenChecked = true;
-      if (!DATA.token || !DATA.state_url) {
-        STATE.tokenState = { token_valid: false };
-        return STATE.tokenState;
-      }
-      try {
-        const response = await fetch(DATA.state_url + '?token=' + encodeURIComponent(DATA.token), { headers: { 'Accept': 'application/json' } });
-        const json = await response.json();
-        STATE.tokenState = json;
-        if (Array.isArray(json.prizes) && json.prizes.length) STATE.spins = json.prizes;
-        if (json.already_spun) {
-          STATE.spinDone = true;
-          STATE.wonPrize = json.prize ? json.prize.name : null;
-          STATE.claimCode = json.claim_code || null;
-        }
-        return json;
-      } catch (e) {
-        STATE.tokenState = { token_valid: false };
-        return STATE.tokenState;
-      }
-    }
-
-    function drawWheel() {
-      const c = document.getElementById('wheel-canvas');
-      if (!c) return;
-      const prizes = prizeList();
-      if (!prizes.length) return;
-      const w = c.getContext('2d');
-      const cx = 130, cy = 130, r = 122;
-      const arc = (Math.PI * 2) / prizes.length;
-
-      w.clearRect(0, 0, 260, 260);
-      for (let i = 0; i < prizes.length; i++) {
-        const a = wheelAngle + i * arc;
-        w.beginPath();
-        w.moveTo(cx, cy);
-        w.arc(cx, cy, r, a, a + arc);
-        w.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
-        w.fill();
-        w.strokeStyle = '#5c3a21';
-        w.lineWidth = 3;
-        w.stroke();
-
-        // Label
-        w.save();
-        w.translate(cx, cy);
-        w.rotate(a + arc / 2);
-        w.textAlign = 'right';
-        w.fillStyle = '#2c1e16';
-        w.font = 'bold 12px monospace';
-        w.fillText(prizeName(prizes[i]).split(' ')[0].slice(0, 9), r - 12, 4);
-        w.restore();
-      }
-      // Center Hub
-      w.beginPath();
-      w.arc(cx, cy, 20, 0, Math.PI * 2);
-      w.fillStyle = '#fff8e7';
-      w.fill();
-      w.lineWidth = 4;
-      w.strokeStyle = '#5c3a21';
-      w.stroke();
-    }
-
-    function animateWheelTo(targetIdx, done) {
-      const prizes = prizeList();
-      const arc = (Math.PI * 2) / prizes.length;
-      const start = wheelAngle;
-      const twoPi = Math.PI * 2;
-      const startNorm = ((start % twoPi) + twoPi) % twoPi;
-      const desiredNorm = ((Math.PI * 1.5 - (targetIdx + 0.5) * arc) % twoPi + twoPi) % twoPi;
-      let delta = desiredNorm - startNorm;
-      if (delta < 0) delta += twoPi;
-      const finalAngle = start + twoPi * (5 + Math.floor(Math.random() * 3)) + delta;
-      const duration = 3600;
-      const t0 = performance.now();
-      let lastSeg = -1;
-      spinning = true;
-
-      function frame(now) {
-        const t = Math.min(1, (now - t0) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        wheelAngle = start + (finalAngle - start) * eased;
-        drawWheel();
-        const seg = Math.floor((((wheelAngle % twoPi) + twoPi) % twoPi) / twoPi * prizes.length);
-        if (seg !== lastSeg) {
-          Sound.tick();
-          lastSeg = seg;
-        }
-        if (t < 1) {
-          requestAnimationFrame(frame);
-        } else {
-          wheelAngle = finalAngle;
-          drawWheel();
-          spinning = false;
-          done();
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
-    async function startSpin() {
-      if (spinning || STATE.spinDone) return;
-      const prizes = prizeList();
-      const btn = document.getElementById('btn-spin-now');
-      if (!prizes.length) {
-        showToast('Belum ada hadiah.');
-        return;
-      }
-
-      if (DATA.demo) {
-        if (btn) btn.disabled = true;
-        const idx = Math.floor(Math.random() * prizes.length);
-        animateWheelTo(idx, () => {
-          STATE.spinDone = true;
-          STATE.wonPrize = prizeName(prizes[idx]);
-          STATE.claimCode = 'DE-2026-' + Math.floor(1000 + Math.random() * 9000);
-          Sound.fanfare();
-          spawnHeartBurst(PLAYER.x, groundY - 60, 26);
-          if (btn) btn.textContent = '✅ HADIAH DIDAPATKAN!';
-          renderTicket();
-        });
-        return;
-      }
-
-      if (btn) btn.disabled = true;
-      try {
-        const response = await fetch(DATA.spin_url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'X-CSRF-TOKEN': DATA.csrf || document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
-          },
-          body: JSON.stringify({ token: DATA.token })
-        });
-        const json = await response.json();
-        if (!response.ok) {
-          showToast(json.message || 'Gagal memutar hadiah.');
-          if (btn) btn.disabled = false;
-          return;
-        }
-        if (Array.isArray(json.prizes) && json.prizes.length) STATE.spins = json.prizes;
-        if (json.status === 'no_stock' || !json.prize) {
-          showToast(json.message || 'Stok hadiah sedang habis.');
-          if (btn) btn.textContent = 'STOK HADIAH HABIS';
-          drawWheel();
-          return;
-        }
-        STATE.tokenState = Object.assign({}, STATE.tokenState, {
-          token_valid: true,
-          already_spun: true,
-          can_spin: false,
-          prize: json.prize,
-          claim_code: json.claim_code,
-          claimed: !!json.claimed,
-          prizes: STATE.spins
-        });
-        const current = prizeList();
-        let idx = current.findIndex(p => String(p.id) === String(json.prize.id));
-        if (idx < 0) idx = current.findIndex(p => p.name === json.prize.name);
-        if (idx < 0) idx = 0;
-        drawWheel();
-        animateWheelTo(idx, () => {
-          STATE.spinDone = true;
-          STATE.wonPrize = json.prize.name;
-          STATE.claimCode = json.claim_code;
-          Sound.fanfare();
-          spawnHeartBurst(PLAYER.x, groundY - 60, 26);
-          if (btn) btn.textContent = '✅ HADIAH DIDAPATKAN!';
-          renderTicket();
-        });
-      } catch (e) {
-        showToast('Koneksi gagal. Coba lagi.');
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    function renderTicket() {
-      const area = document.getElementById('ticket-area');
-      if (!area) return;
-      area.innerHTML = `
-        <div class="ticket-box">
-          <div class="pixel-title" style="font-size:10px; color:var(--pink-dark); margin-bottom:6px;">🎉 TIKET KLAIM MERCHANDISE</div>
-          <div>Selamat <b>${esc(STATE.guestName)}</b>! Kamu memenangkan:</div>
-          <div class="pixel-title" style="font-size:12px; color:var(--green-dark); margin:8px 0;">${esc(STATE.wonPrize)}</div>
-          <div style="background:#fff; border:2px solid var(--brown); padding:4px 10px; display:inline-block; font-family:var(--font-pixel); font-size:11px;">
-            KODE: ${esc(STATE.claimCode)}
-          </div>
-          <div style="font-size:17px; color:var(--brown-light); margin-top:6px;">Tunjukkan kode ini di meja souvenir resepsi!</div>
-        </div>
-      `;
-    }
-
-    /* =========================================================================
-       13. POS 5: PELAMINAN (RPG DIALOGUE & BUKU TAMU RSVP)
+       13. POS 4: PELAMINAN (RPG DIALOGUE & BUKU TAMU RSVP)
     ========================================================================= */
     let dialogueLines = [];
     let dialogueIdx = 0;
@@ -2632,11 +2290,7 @@
     function startPelaminanDialogue() {
       STATE.dialogueOpen = true;
       Sound.fanfare();
-      spawnHeartBurst(STATIONS[4].x, groundY - 120, 30);
-
-      const prizeMsg = STATE.wonPrize
-        ? `Wah, selamat juga ya sudah memenangkan ${STATE.wonPrize}! Jangan lupa ditukar di meja souvenir nanti!`
-        : `Jangan lupa mampir ke stan Putaran Hadiah tadi ya untuk ambil merchandise spesial dari kami!`;
+      spawnHeartBurst(STATIONS[3].x, groundY - 120, 30);
 
       const giftMsg = STATE.giftSent
         ? `Terima kasih banyak juga atas tanda kasih yang sudah kamu kirimkan. Semoga rezekinya makin berlimpah!`
@@ -2646,7 +2300,7 @@
         { speaker: DATA.couple.groom.toUpperCase(), portrait: 'groom', text: `Halo ${STATE.guestName}! Selamat datang di hari pernikahan kami! Senang sekali kamu sudah berjalan jauh sampai ke pelaminan.` },
         { speaker: DATA.couple.bride.toUpperCase(), portrait: 'bride', text: `Hai ${STATE.guestName}! Terima kasih sudah meluangkan waktu bermain dan merayakan momen spesial kami berdua ❤️` },
         { speaker: DATA.couple.groom.toUpperCase(), portrait: 'groom', text: giftMsg },
-        { speaker: DATA.couple.bride.toUpperCase(), portrait: 'bride', text: prizeMsg + ' Yuk isi Buku Tamu & Doa di bawah ini!' }
+        { speaker: DATA.couple.bride.toUpperCase(), portrait: 'bride', text: 'Yuk isi Buku Tamu & Doa di bawah ini!' }
       ];
 
       dialogueIdx = 0;

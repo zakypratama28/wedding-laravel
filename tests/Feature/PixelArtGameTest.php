@@ -51,8 +51,9 @@ class PixelArtGameTest extends TestCase
             ->assertSee('Elsa Maharani, S.Pd')
             ->assertSee('Grand Ballroom Taman Melati')
             ->assertSee('Pertemuan Pertama')
-            ->assertSee('Totebag Eksklusif')
-            ->assertSee('Coaster Kayu Ukir')
+            ->assertSee('4. Pelaminan')
+            ->assertDontSee('SPIN HADIAH')
+            ->assertDontSee('PUTARAN HADIAH')
             ->assertDontSee('"demo":false', false);
     }
 
@@ -74,7 +75,7 @@ class PixelArtGameTest extends TestCase
             ->assertDontSee('Grand Ballroom Taman Melati');
     }
 
-    public function test_live_invitation_includes_guest_wishes_and_token_urls(): void
+    public function test_live_invitation_includes_guest_wishes_and_rsvp_url(): void
     {
         $invitation = $this->publishedInvitation();
         $invitation->wishes()->create([
@@ -83,13 +84,11 @@ class PixelArtGameTest extends TestCase
             'is_approved' => true,
         ]);
 
-        $response = $this->get(route('invitation.show', ['code' => $invitation->invitation_code, 'token' => 'tok-art-123']))
+        $this->get(route('invitation.show', ['code' => $invitation->invitation_code]))
             ->assertOk()
             ->assertSee('Selamat menempuh hidup baru!')
-            ->assertSee('tok-art-123')
-            ->assertSee('\/v\/'.$invitation->invitation_code.'\/game\/state', false)
-            ->assertSee('\/v\/'.$invitation->invitation_code.'\/game\/spin', false);
-
-        $response->assertSee('\/v\/'.$invitation->invitation_code.'\/rsvp', false);
+            ->assertSee('\/v\/'.$invitation->invitation_code.'\/rsvp', false)
+            ->assertDontSee('\/game\/spin', false)
+            ->assertDontSee('\/game\/state', false);
     }
 }

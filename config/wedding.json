@@ -67,8 +67,14 @@
             "bride_title": "Elsa Maharani, S.Pd"
         },
         "events": {
-            "akad": { "date": "Minggu, 24 Mei 2026", "time": "08.00 - 10.00 WIB" },
-            "resepsi": { "date": "Minggu, 24 Mei 2026", "time": "11.00 - 15.00 WIB" }
+            "akad": {
+                "date": "Minggu, 24 Mei 2026",
+                "time": "08.00 - 10.00 WIB"
+            },
+            "resepsi": {
+                "date": "Minggu, 24 Mei 2026",
+                "time": "11.00 - 15.00 WIB"
+            }
         },
         "venue": {
             "name": "Grand Ballroom Taman Melati",
@@ -79,8 +85,18 @@
             "map_road": "Jl. Kapten A. Rivai"
         },
         "banks": [
-            { "bank": "BCA", "number": "8120 4567 89", "raw": "8120456789", "holder": "Dimas Pratama" },
-            { "bank": "MANDIRI", "number": "1130 0987 6543", "raw": "113009876543", "holder": "Elsa Maharani" }
+            {
+                "bank": "BCA",
+                "number": "8120 4567 89",
+                "raw": "8120456789",
+                "holder": "Dimas Pratama"
+            },
+            {
+                "bank": "MANDIRI",
+                "number": "1130 0987 6543",
+                "raw": "113009876543",
+                "holder": "Elsa Maharani"
+            }
         ],
         "ewallet": {
             "name": "GoPay / DANA / OVO",
@@ -88,26 +104,54 @@
             "raw": "081234567890",
             "holder": "Dimas & Elsa"
         },
-        "prizes": [
-            "Totebag Eksklusif D&E",
-            "Tumbler Estetik",
-            "Mug Couple Pixel",
-            "Gantungan Kunci Akrilik",
-            "Scented Candle",
-            "Pouch Kanvas",
-            "Kipas Lipat Elegan",
-            "Coaster Kayu Ukir"
-        ],
         "gallery": [
-            { "title": "Pertemuan Pertama", "date": "14 Februari 2022", "desc": "Berawal dari senyum canggung di kedai kopi hujan sore itu.", "bg": "#6ec1e4", "scene": 0 },
-            { "title": "Lamaran Romantis", "date": "10 Agustus 2025", "desc": "Di bawah langit senja, satu pertanyaan indah dijawab dengan \"Ya!\".", "bg": "#f4a261", "scene": 1 },
-            { "title": "Prewedding Taman", "date": "12 Januari 2026", "desc": "Berjalan bergandengan di taman bunga yang penuh tawa.", "bg": "#81b29a", "scene": 2 },
-            { "title": "Cincin Janji", "date": "20 Maret 2026", "desc": "Dua cincin sederhana sebagai simbol ikatan seumur hidup.", "bg": "#3d405b", "scene": 3 },
-            { "title": "Menuju Hari Bahagia", "date": "24 Mei 2026", "desc": "Langkah terakhir menuju pelaminan bersama doa orang tercinta.", "bg": "#ffafcc", "scene": 4 }
+            {
+                "title": "Pertemuan Pertama",
+                "date": "14 Februari 2022",
+                "desc": "Berawal dari senyum canggung di kedai kopi hujan sore itu.",
+                "bg": "#6ec1e4",
+                "scene": 0
+            },
+            {
+                "title": "Lamaran Romantis",
+                "date": "10 Agustus 2025",
+                "desc": "Di bawah langit senja, satu pertanyaan indah dijawab dengan \"Ya!\".",
+                "bg": "#f4a261",
+                "scene": 1
+            },
+            {
+                "title": "Prewedding Taman",
+                "date": "12 Januari 2026",
+                "desc": "Berjalan bergandengan di taman bunga yang penuh tawa.",
+                "bg": "#81b29a",
+                "scene": 2
+            },
+            {
+                "title": "Cincin Janji",
+                "date": "20 Maret 2026",
+                "desc": "Dua cincin sederhana sebagai simbol ikatan seumur hidup.",
+                "bg": "#3d405b",
+                "scene": 3
+            },
+            {
+                "title": "Menuju Hari Bahagia",
+                "date": "24 Mei 2026",
+                "desc": "Langkah terakhir menuju pelaminan bersama doa orang tercinta.",
+                "bg": "#ffafcc",
+                "scene": 4
+            }
         ],
         "rsvp_list": [
-            { "name": "Raka & Dinda", "status": "Hadir", "msg": "Selamat menempuh hidup baru Dimas & Elsa! Semoga samawa selalu ❤️" },
-            { "name": "Budi Santoso", "status": "Hadir", "msg": "Keren banget undangan gamenya! Sampai jumpa di resepsi ya!" }
+            {
+                "name": "Raka & Dinda",
+                "status": "Hadir",
+                "msg": "Selamat menempuh hidup baru Dimas & Elsa! Semoga samawa selalu ❤️"
+            },
+            {
+                "name": "Budi Santoso",
+                "status": "Hadir",
+                "msg": "Keren banget undangan gamenya! Sampai jumpa di resepsi ya!"
+            }
         ]
     }
 }
