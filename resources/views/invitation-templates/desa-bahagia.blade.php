@@ -52,7 +52,10 @@
         $welcome = $cfg['welcome'] ?? 'Selamat datang! Terima kasih sudah datang ke undangan pernikahan kami.';
         $huntMessage = $cfg['hunt_message'] ?? "Selamat! Kamu menemukan semua bunga tersembunyi.\nTerima kasih sudah menjelajahi Desa Bahagia kami.";
         $rsvpUrl = null;
-        $musicUrl = null;
+        $defaultMusic = ! empty($cfg['music_url'])
+            ? asset($cfg['music_url'])
+            : asset('music/Christina-Perri-A-Thousand-Years-The-Piano-Guys.m4a');
+        $musicUrl = $defaultMusic;
     } else {
         $parentDesc = function ($father, $mother, $childWord) {
             $formatParent = function ($role, $name) {
@@ -172,7 +175,7 @@
         $welcome = $cfg['welcome'] ?? 'Selamat datang! Terima kasih sudah datang ke undangan pernikahan kami.';
         $huntMessage = $cfg['hunt_message'] ?? "Selamat! Kamu menemukan semua bunga tersembunyi.\nTerima kasih sudah menjelajahi Desa Bahagia kami.";
         $rsvpUrl = $invitation->invitation_code ? route('invitation.rsvp', $invitation->invitation_code) : null;
-        $musicUrl = $invitation->background_music_url;
+        $musicUrl = $invitation->background_music_url ?: (! empty($cfg['music_url']) ? asset($cfg['music_url']) : null);
     }
 
     $desaData = [

@@ -138,6 +138,28 @@
         closeDialogue();
     }
 
+    function initMusic() {
+        if (!DATA.music_url || state.audio) return;
+        state.audio = new Audio(DATA.music_url);
+        state.audio.loop = true;
+        state.audio.preload = 'auto';
+        state.audio.volume = 0.65;
+    }
+
+    function playMusic() {
+        initMusic();
+        if (!state.audio || state.musicOn) return;
+        state.audio.play().then(() => {
+            state.musicOn = true;
+            updateMusicButton();
+        }).catch(() => {});
+    }
+
+    function updateMusicButton() {
+        const mb = $('#vbMusicBtn');
+        if (mb) mb.textContent = state.musicOn ? '🎵' : '🔇';
+    }
+
     /* ============================== COVER ============================== */
     function renderCover() {
         state.screen = 'cover';
@@ -160,7 +182,7 @@
                 </div>
             </div>`;
         const btn = $('#vbOpenBtn');
-        if (btn) btn.addEventListener('click', showChoose);
+        if (btn) btn.addEventListener('click', () => { playMusic(); showChoose(); });
     }
 
     /* ============================ CHOOSE ============================ */
@@ -194,6 +216,7 @@
                 const guest = GUESTS.find((g) => g.id === btn.getAttribute('data-char')) || GUESTS[0];
                 const name = (state.chooseName || '').trim().slice(0, 14);
                 try { if (name) localStorage.setItem('weddintation-desa-nick', name); } catch (e) {}
+                playMusic();
                 enterWorld(guest, name || state.guestName || 'Tamu Undangan');
             });
         });
@@ -277,12 +300,15 @@
             toast(remaining > 0 ? `Cari ${remaining} bunga lagi di sekitar jalan untuk membuka hadiah.` : 'Semua bunga sudah ditemukan!');
         });
         if (musicBtn) {
-            state.audio = new Audio(DATA.music_url);
-            state.audio.loop = true;
+            updateMusicButton();
             const mb = $('#vbMusicBtn');
             mb.addEventListener('click', () => {
-                if (state.musicOn) { state.audio.pause(); state.musicOn = false; mb.textContent = '🔇'; }
-                else { state.audio.play().then(() => { state.musicOn = true; mb.textContent = '🎵'; }).catch(() => {}); }
+                if (!state.audio) initMusic();
+                if (state.musicOn) {
+                    state.audio.pause(); state.musicOn = false; updateMusicButton();
+                } else {
+                    playMusic();
+                }
             });
         }
 
@@ -1166,5 +1192,6 @@
     };
 
     // Kick off.
+    initMusic();
     renderCover();
 })();

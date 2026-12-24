@@ -89,6 +89,7 @@ class DesaBahagiaTest extends TestCase
             ->assertSee('assets/themes/desa-bahagia/css/village.css', false)
             ->assertSee('assets/themes/desa-bahagia/js/game.js', false)
             ->assertSee('Gedung Serbaguna Desa Harmoni')
+            ->assertSee('Christina-Perri-A-Thousand-Years')
             ->assertSee('"demo":true', false);
     }
 
