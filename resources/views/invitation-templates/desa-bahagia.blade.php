@@ -207,9 +207,12 @@
     <meta name="theme-color" content="#241a12">
     <title>Undangan Pernikahan {{ $desaData['couple']['title'] }} - Desa Bahagia</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/logo-weddintation.svg') }}">
-    <link rel="stylesheet" href="{{ asset('assets/themes/desa-bahagia/css/tailwind.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/themes/desa-bahagia/css/global.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/themes/desa-bahagia/css/village.css') }}">
+    @php
+        $assetUrl = fn (string $path) => asset($path).'?v='.(@filemtime(public_path($path)) ?: '1');
+    @endphp
+    <link rel="stylesheet" href="{{ $assetUrl('assets/themes/desa-bahagia/css/tailwind.css') }}">
+    <link rel="stylesheet" href="{{ $assetUrl('assets/themes/desa-bahagia/css/global.css') }}">
+    <link rel="stylesheet" href="{{ $assetUrl('assets/themes/desa-bahagia/css/village.css') }}">
     <style>
         html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #241a12; }
         #desaBahagiaRoot { width: 100%; }
@@ -227,6 +230,6 @@
     <script>
         window.__DESA_BAHAGIA__ = @json($desaData);
     </script>
-    <script src="{{ asset('assets/themes/desa-bahagia/js/game.js') }}" defer></script>
+    <script src="{{ $assetUrl('assets/themes/desa-bahagia/js/game.js') }}" defer></script>
 </body>
 </html>
