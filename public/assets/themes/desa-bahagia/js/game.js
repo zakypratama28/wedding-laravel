@@ -116,6 +116,11 @@
         musicOn: false,
         audio: null,
         chooseName: '',
+        joystick: { active: false, x: 0, y: 0 },
+        keys: new Set(),
+        joyMoving: false,
+        hintShown: false,
+        hintTimer: null,
     };
 
     function toast(msg) {
@@ -207,6 +212,7 @@
                         <input id="game-nick" maxlength="14" placeholder="mis. Budi" class="w-full rounded-lg border-2 border-[color:var(--wood-dark)] bg-[color:var(--paper-3)] px-3 py-2 text-sm outline-none" value="${esc(state.chooseName)}">
                     </div>
                     <div class="grid min-h-0 grid-cols-4 gap-2 overflow-y-auto overscroll-contain pb-1">${charsHtml}</div>
+                    <p class="mt-2 text-[11px] leading-snug text-[color:var(--ink-soft)]">🕹️ Geser analog kiri bawah untuk berjalan, atau ketuk jalan / papan nama untuk langsung menuju pos.</p>
                 </div>
             </div>`;
         const input = $('#game-nick');
@@ -241,7 +247,7 @@
 
         const hotspots = HOTSPOTS.filter((h) => h.key !== 'galeri' || (DATA.gallery && DATA.gallery.length > 0));
         const labelsHtml = hotspots.map((h) => `
-            <div class="game-village_label__NjfOk game-village_fontPixel__fN5Hc" style="left:${4 * h.labelAt.x}px;top:${4 * h.labelAt.y}px;z-index:1000;">${ICONS.marker}${esc(h.label)}</div>`).join('');
+            <div class="game-village_label__NjfOk game-village_fontPixel__fN5Hc" data-hotspot="${h.key}" data-node="${h.node}" style="left:${4 * h.labelAt.x}px;top:${4 * h.labelAt.y}px;z-index:1000;pointer-events:auto;cursor:pointer;">${ICONS.marker}${esc(h.label)}</div>`).join('');
         const crittersHtml = DESA_CRITTERS.map((c) => {
             const cfg = CRITTERS[c.kind];
             return `<div class="game-village_critter__Akzja" style="left:${4 * c.at.x}px;top:${(c.at.y - cfg.unitH) * 4}px;z-index:${c.at.y};animation-duration:${c.duration}s;animation-delay:-${c.delay}s;--roam:${4 * c.roam}px;">
@@ -266,6 +272,14 @@
                 </div>
             </div>`;
 
+        viewport.querySelectorAll('[data-hotspot]').forEach((el) => {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (state.dialogue || state.panel || state.centerModal) return;
+                routeToNode(el.getAttribute('data-node'), el.getAttribute('data-hotspot'));
+            });
+        });
+
         const musicBtn = DATA.music_url
             ? `<button type="button" id="vbMusicBtn" class="game-village_panelBox__gyy3f grid size-10 place-items-center rounded-full text-lg" style="pointer-events:auto;" aria-label="Musik">🔇</button>`
             : '';
@@ -275,6 +289,13 @@
                 <button type="button" id="vbHuntBtn" class="game-village_panelBox__gyy3f flex h-9 items-center gap-1.5 !rounded-full px-3 text-xs font-semibold">🌼 0/5</button>
             </div>
             ${musicBtn ? `<div class="absolute right-3 top-16 z-30">${musicBtn}</div>` : ''}
+            <div id="vbMoveHint" class="game-village_panelBox__gyy3f game-village_fontPixel__fN5Hc" style="display:none;position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:36;padding:6px 10px;border-radius:9999px;font-size:9px;text-align:center;max-width:calc(100% - 24px);pointer-events:none;">🕹️ Geser analog kiri bawah / tombol arah / ketuk jalan</div>
+            <div id="vbJoystick" class="absolute left-4 z-30" style="bottom:90px;pointer-events:auto;">
+                <div id="vbJoyBase" style="width:112px;height:112px;border-radius:9999px;border:3px solid var(--wood-dark);background:rgba(255,250,240,.78);box-shadow:0 5px 0 var(--wood-dark),0 10px 22px rgba(0,0,0,.25);position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;">
+                    <div id="vbJoyKnob" style="position:absolute;left:50%;top:50%;width:48px;height:48px;border-radius:9999px;border:3px solid var(--wood-dark);background:var(--paper-2);box-shadow:0 3px 0 var(--wood-dark);transform:translate(-50%,-50%);pointer-events:none;"></div>
+                </div>
+                <div class="game-village_fontPixel__fN5Hc" style="margin-top:4px;text-align:center;font-size:9px;color:var(--cream);text-shadow:0 2px 0 rgba(0,0,0,.55);">GERAK</div>
+            </div>
             <div id="vbDialogWrap" class="absolute inset-x-3 bottom-[84px] z-30"></div>
             <div id="vbSheetWrap"></div>
             <div id="vbCenterWrap"></div>
@@ -312,11 +333,14 @@
             });
         }
 
+        initJoystick();
+        initKeyboard();
         initHunt();
         renderHuntItems();
         renderLanterns();
         updatePlayerDom(true);
         updateCamera(0, true);
+        updateJoystickVisibility();
         startLoop();
         showDialogue({ who: DATA.couple.title, lines: [DATA.welcome || 'Selamat datang! Terima kasih sudah datang ke undangan pernikahan kami.'], hotspot: null });
     }
@@ -477,6 +501,9 @@
     }
 
     function routeToNode(nodeKey, hotspotKey) {
+        hideMoveHint();
+        resetJoystick();
+        state.joyMoving = false;
         const start = nearestNode(state.player.x, state.player.y);
         const path = shortestNodePath(start, nodeKey);
         state.player.route = path.map((k) => ({ x: NODES[k].x, y: NODES[k].y }));
@@ -497,6 +524,9 @@
     }
 
     function routeToPoint(px, py) {
+        hideMoveHint();
+        resetJoystick();
+        state.joyMoving = false;
         py = Math.max(0, Math.min(398, py));
         px = Math.max(0, Math.min(238, px));
         const start = nearestNode(state.player.x, state.player.y);
@@ -524,12 +554,178 @@
         state.pendingHotspot = null;
     }
 
+    function closestGraphPoint(x, y) {
+        let best = { x, y, dist: Infinity };
+        EDGES.forEach(([a, b]) => {
+            const A = NODES[a], B = NODES[b];
+            const p = projectOnSeg(x, y, A.x, A.y, B.x, B.y);
+            const dist = Math.hypot(x - p.x, y - p.y);
+            if (dist < best.dist) best = { x: p.x, y: p.y, dist };
+        });
+        return best;
+    }
+
+    function resetJoystick() {
+        state.joystick = { active: false, x: 0, y: 0 };
+        const knob = $('#vbJoyKnob');
+        if (knob) knob.style.transform = 'translate(-50%, -50%)';
+    }
+
+    function hideMoveHint() {
+        clearTimeout(state.hintTimer);
+        const hint = $('#vbMoveHint');
+        if (hint) hint.style.display = 'none';
+    }
+
+    function showMoveHint() {
+        if (state.hintShown || state.screen !== 'play' || state.dialogue || state.panel || state.centerModal) return;
+        state.hintShown = true;
+        const hint = $('#vbMoveHint');
+        if (!hint) return;
+        hint.style.display = 'block';
+        clearTimeout(state.hintTimer);
+        state.hintTimer = setTimeout(hideMoveHint, 8000);
+    }
+
+    function updateJoystickVisibility() {
+        const joy = $('#vbJoystick');
+        if (!joy) return;
+        const hide = state.screen !== 'play' || !!state.dialogue || !!state.panel || !!state.centerModal;
+        joy.style.display = hide ? 'none' : 'block';
+        if (hide) {
+            resetJoystick();
+            state.joyMoving = false;
+        }
+    }
+
+    function initJoystick() {
+        const base = $('#vbJoyBase');
+        const knob = $('#vbJoyKnob');
+        if (!base || !knob) return;
+        let pid = null;
+        const maxR = 34;
+        const apply = (cx, cy) => {
+            const r = base.getBoundingClientRect();
+            const dx = cx - (r.left + r.width / 2);
+            const dy = cy - (r.top + r.height / 2);
+            const d = Math.hypot(dx, dy);
+            const f = d > maxR ? maxR / d : 1;
+            const kx = dx * f, ky = dy * f;
+            knob.style.transform = `translate(calc(-50% + ${kx}px), calc(-50% + ${ky}px))`;
+            state.joystick.x = kx / maxR;
+            state.joystick.y = ky / maxR;
+            state.joystick.active = Math.hypot(kx / maxR, ky / maxR) > 0.18;
+            if (state.joystick.active) {
+                state.player.route = [];
+                state.pendingHotspot = null;
+                hideMoveHint();
+            }
+        };
+        const end = (e) => {
+            if (pid === null || (e && e.pointerId !== pid)) return;
+            pid = null;
+            resetJoystick();
+        };
+        base.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            pid = e.pointerId;
+            try { base.setPointerCapture(pid); } catch (err) {}
+            state.player.route = [];
+            state.pendingHotspot = null;
+            hideMoveHint();
+            apply(e.clientX, e.clientY);
+        });
+        base.addEventListener('pointermove', (e) => {
+            if (pid === null || e.pointerId !== pid) return;
+            e.preventDefault();
+            apply(e.clientX, e.clientY);
+        });
+        base.addEventListener('pointerup', end);
+        base.addEventListener('pointercancel', end);
+        base.addEventListener('lostpointercapture', end);
+    }
+
+    const KEY_VECTORS = {
+        ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
+        ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
+    };
+    function initKeyboard() {
+        window.addEventListener('keydown', (e) => {
+            if (state.screen !== 'play' || state.dialogue || state.panel || state.centerModal) return;
+            if (!KEY_VECTORS[e.code]) return;
+            e.preventDefault();
+            state.keys.add(e.code);
+            state.player.route = [];
+            state.pendingHotspot = null;
+            hideMoveHint();
+        });
+        window.addEventListener('keyup', (e) => {
+            state.keys.delete(e.code);
+        });
+        window.addEventListener('blur', () => {
+            state.keys.clear();
+            resetJoystick();
+        });
+    }
+
+    function updateJoystickInput(dt) {
+        let x = 0, y = 0;
+        if (state.joystick.active) {
+            x = state.joystick.x;
+            y = state.joystick.y;
+        } else if (state.keys.size) {
+            state.keys.forEach((code) => {
+                const v = KEY_VECTORS[code];
+                if (v) { x += v[0]; y += v[1]; }
+            });
+            const len = Math.hypot(x, y);
+            if (len > 1) { x /= len; y /= len; }
+        }
+        const mag = Math.hypot(x, y);
+        if (mag < 0.16) {
+            if (state.joyMoving) {
+                state.joyMoving = false;
+                updatePlayerDom();
+            }
+            return;
+        }
+        hideMoveHint();
+        const p = state.player;
+        p.route = [];
+        state.pendingHotspot = null;
+        const nx = x / mag, ny = y / mag;
+        const step = 52 * Math.min(1, mag) * dt;
+        const cand = {
+            x: Math.max(8, Math.min(232, p.x + nx * step)),
+            y: Math.max(16, Math.min(392, p.y + ny * step)),
+        };
+        const proj = closestGraphPoint(cand.x, cand.y);
+        if (proj.dist <= 9.5) {
+            const moved = Math.hypot(proj.x - p.x, proj.y - p.y);
+            if (moved > 0.0005) {
+                p.x = proj.x;
+                p.y = proj.y;
+                if (Math.abs(x) > Math.abs(y)) p.facing = x < 0 ? 'left' : 'right';
+                else p.facing = y < 0 ? 'up' : 'down';
+                p.animTime += dt;
+                state.joyMoving = true;
+                updatePlayerDom();
+                return;
+            }
+        }
+        if (state.joyMoving) {
+            state.joyMoving = false;
+            updatePlayerDom();
+        }
+    }
+
     function updatePlayerDom(force) {
         const p = state.player;
         const outer = $('#vbPlayer');
         const inner = $('#vbPlayerSprite');
         if (!outer || !inner) return;
-        const moving = p.route.length > 0;
+        const moving = p.route.length > 0 || state.joyMoving;
         const frame = moving ? (Math.floor(p.animTime / 0.15) % 2 + 1) : 0;
         outer.style.transform = `translate3d(${4 * p.x - 32}px, ${4 * p.y - 104}px, 0)`;
         outer.style.zIndex = String(Math.round(p.y));
@@ -590,7 +786,10 @@
         if (state.screen !== 'play') { loopRunning = false; return; }
         const dt = Math.min(0.1, (ts - state.lastTs) / 1000);
         state.lastTs = ts;
-        if (!state.dialogue && !state.panel && !state.centerModal) updateMovement(dt);
+        if (!state.dialogue && !state.panel && !state.centerModal) {
+            updateJoystickInput(dt);
+            updateMovement(dt);
+        }
         updateCamera(dt);
         requestAnimationFrame(loop);
     }
@@ -706,12 +905,15 @@
         state.dialogue = null;
         const wrap = $('#vbDialogWrap');
         if (wrap) wrap.innerHTML = '';
+        updateJoystickVisibility();
+        if (!state.panel && !state.centerModal) showMoveHint();
     }
 
     /* Override showDialogue to start typing after initial render. */
     const baseShowDialogue = showDialogue;
     showDialogue = function (opts) {
         baseShowDialogue(opts);
+        updateJoystickVisibility();
         startDialogueTyping();
     };
 
@@ -720,17 +922,21 @@
         state.panel = null;
         const wrap = $('#vbSheetWrap');
         if (wrap) wrap.innerHTML = '';
+        updateJoystickVisibility();
     }
 
     function closeCenterModal() {
         state.centerModal = null;
         const wrap = $('#vbCenterWrap');
         if (wrap) wrap.innerHTML = '';
+        updateJoystickVisibility();
     }
 
     function openCenterModal(title, contentHtml, onMount) {
         closeCenterModal();
         state.centerModal = title;
+        updateJoystickVisibility();
+        hideMoveHint();
         const wrap = $('#vbCenterWrap');
         if (!wrap) return;
         wrap.innerHTML = `
@@ -751,8 +957,10 @@
 
     function openPanel(key) {
         closeCenterModal();
-        closeDialogue();
         state.panel = key;
+        closeDialogue();
+        hideMoveHint();
+        updateJoystickVisibility();
         const wrap = $('#vbSheetWrap');
         if (!wrap) return;
         let body = '';
